@@ -526,8 +526,8 @@ noncomputable def cliffordPolyMul (c : I₁ → J →₀ F) {a d : ℕ} (f : Cli
 variable (F J I₁) (c : I₁ → J →₀ F)
 instance instAddCommGroupCliffordTerm (n : ℕ) : AddCommGroup (CliffordExtPolyTerm F J I₁ c n) :=
  Equiv.addCommGroup ⟨(·.1), .mk, fun ⟨_⟩ => rfl, fun _ => rfl⟩
-instance instModuleCliffordTerm (n : ℕ) : Module F (CliffordExtPolyTerm F J I₁ c n) := Equiv.module
- F (⟨(·.1), .mk, fun _ => rfl, fun _ => rfl⟩ : CliffordExtPolyTerm F J I₁ c n ≃ ExtPolyTerm F J I₁ n)
+instance instModuleCliffordTerm (n : ℕ) : Module F (CliffordExtPolyTerm F J I₁ c n) :=
+ AddEquiv.module F (⟨⟨(·.1), .mk, fun _ => rfl, fun _ => rfl⟩, fun _ _ => rfl⟩ : CliffordExtPolyTerm F J I₁ c n ≃+ ExtPolyTerm F J I₁ n)
 variable {F J I₁} in
 lemma cpx : GAl (CliffordExtPolyTerm F J I₁ c) (fun a => ⟨fun _ => a⟩) (cliffordPolyMul c) ∧ ∀ x y :
  GradedMonoid (CliffordExtPolyTerm F J I₁ c), wB _ (cliffordPolyMul c x.2 y.2) = wB _
@@ -566,7 +566,7 @@ noncomputable instance instAddCommGroupAltMultiderivation (k F : Type u) [Field 
  Equiv.addCommGroup (altMultiderivEquiv k F n)
 noncomputable instance instModuleAltMultiderivation (k F : Type u) [Field k] [CommRing F]
   [Algebra k F] (n : ℕ) : Module F (AltMultiderivation k F n) :=
- Equiv.module F (altMultiderivEquiv k F n)
+ AddEquiv.module F ⟨altMultiderivEquiv k F n, fun _ _ => (altMultiderivEquiv k F n).apply_symm_apply _⟩
 section
 open KaehlerDifferential
 open Subsingleton (elim)
@@ -658,7 +658,7 @@ noncomputable instance instModuleImperfectionModule :
     Module F (ImperfectionModule k F p) := Submodule.module _
 end
 noncomputable def iEx {I₀ I' : Type u} {p : ℕ} [hp : Fact p.Prime] (α : {α : I₀ →₀ ℕ // IsPExp p α})
-  : {β : I₀ ⊕ I' →₀ ℕ // IsPExp p β} := ⟨α.1.mapDomain .inl, Sum.rec (fun i => (mapDomain_apply
+  : {β : I₀ ⊕ I' →₀ ℕ // IsPExp p β} := ⟨α.1.mapDomain .inl, Sum.rec (fun i => (mapDomain_apply_of_injective
   Sum.inl_injective α.1 i).symm ▸ α.2 i) fun j => (@mapDomain_of_notMem_range _ _ _ _ Sum.inl α.1
   (.inr j) fun ⟨_, h⟩ => Sum.inl_ne_inr h).symm ▸ hp.1.pos⟩
 lemma iEJ {I₀ I' : Type u} {p : ℕ} [Fact p.Prime] : Function.Injective (@iEx I₀ I' p _) := by sorry

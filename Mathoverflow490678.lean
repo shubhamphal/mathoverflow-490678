@@ -1556,7 +1556,7 @@ lemma epx [LinearOrder J] : GAl (ExtPolyTerm F J K) (fun c _ => c) extPolyMul :=
   by simp only [eM, vC, coeff_smul]; congr! 2; exact eK (p _) (q _)
  rw [pe (u := u) le_rfl, pe (u := u) le_rfl, c (fun _ _ l => (eC l ..).trans (pe l ..))
   fun _ _ _ => rfl, c (fun _ _ _ => rfl) fun _ _ l => (eC l ..).trans (pe l ..)]
- refine congrArg (coeff u) ?_
+ refine congrArg (·.coeff u) ?_
  simp only [eM, zsmul_eq_mul, sum_mul, mul_sum, sum_sigma']; push_cast
  refine sum_bij' (fun p _ => ⟨p.2, p.1 \ p.2⟩) (fun q _ => ⟨q.1 ∪ q.2, q.1⟩) (by grind) (by grind)
   (by simp [Sigma.ext_iff]) (by simp [Sigma.ext_iff]; grind) fun ⟨C, A⟩ h => ?_
@@ -2341,8 +2341,8 @@ end
 variable (F J I₁) (c : I₁ → J →₀ F)
 instance instAddCommGroupCliffordTerm (n : ℕ) : AddCommGroup (CliffordExtPolyTerm F J I₁ c n) :=
  Equiv.addCommGroup ⟨(·.1), .mk, fun ⟨_⟩ => rfl, fun _ => rfl⟩
-instance instModuleCliffordTerm (n : ℕ) : Module F (CliffordExtPolyTerm F J I₁ c n) := Equiv.module
- F (⟨(·.1), .mk, fun _ => rfl, fun _ => rfl⟩ : CliffordExtPolyTerm F J I₁ c n ≃ ExtPolyTerm F J I₁ n)
+instance instModuleCliffordTerm (n : ℕ) : Module F (CliffordExtPolyTerm F J I₁ c n) :=
+ AddEquiv.module F (⟨⟨(·.1), .mk, fun _ => rfl, fun _ => rfl⟩, fun _ _ => rfl⟩ : CliffordExtPolyTerm F J I₁ c n ≃+ ExtPolyTerm F J I₁ n)
 variable {F J I₁} in
 lemma cpx : GAl (CliffordExtPolyTerm F J I₁ c) (fun a => ⟨fun _ => a⟩) (cliffordPolyMul c) ∧ ∀ x y :
  GradedMonoid (CliffordExtPolyTerm F J I₁ c), wB _ (cliffordPolyMul c x.2 y.2) = wB _
@@ -2458,7 +2458,7 @@ noncomputable instance instAddCommGroupAltMultiderivation (k F : Type u) [Field 
 /-- Pointwise `F`-module structure on `AltMultiderivation k F n`. -/
 noncomputable instance instModuleAltMultiderivation (k F : Type u) [Field k] [CommRing F]
   [Algebra k F] (n : ℕ) : Module F (AltMultiderivation k F n) :=
- Equiv.module F (altMultiderivEquiv k F n)
+ AddEquiv.module F ⟨altMultiderivEquiv k F n, fun _ _ => (altMultiderivEquiv k F n).apply_symm_apply _⟩
 section
 open KaehlerDifferential
 open Subsingleton (elim)
@@ -2634,7 +2634,7 @@ private lemma bV {p} (h : 0 < p) {I} (a : I →₀ ℕ) : IsPExp p (d5 p a) :=
  fun _ => Nat.mod_lt _ h
 private noncomputable def kQ {p} {I J : Type u} (e : I ≃ J) : ff p I ≃ ff p J :=
   let f {A B} (g : A ≃ B) (a : ff p A) : ff p B := ⟨a.1.mapDomain g, fun j => by
-    simpa [mapDomain_apply g.injective] using g.apply_symm_apply j ▸ a.2 (g.symm j)⟩
+    simpa [mapDomain_apply_of_injective g.injective] using g.apply_symm_apply j ▸ a.2 (g.symm j)⟩
   ⟨f e, f e.symm, fun _ => en (by simp [f, ← mapDomain_comp]),
     fun _ => en (by simp [f, ← mapDomain_comp])⟩
 private lemma bg {K I : Type u} [CommRing K] (p) (v : I -> K) (a : I →₀ ℕ) :
@@ -2862,12 +2862,12 @@ noncomputable instance instModuleImperfectionModule :
 end
 private abbrev kt := @ImperfectionModule
 noncomputable def iEx {I₀ I' : Type u} {p : ℕ} [hp : Fact p.Prime] (α : {α : I₀ →₀ ℕ // IsPExp p α})
-  : {β : I₀ ⊕ I' →₀ ℕ // IsPExp p β} := ⟨α.1.mapDomain .inl, Sum.rec (fun i => (mapDomain_apply
+  : {β : I₀ ⊕ I' →₀ ℕ // IsPExp p β} := ⟨α.1.mapDomain .inl, Sum.rec (fun i => (mapDomain_apply_of_injective
   Sum.inl_injective α.1 i).symm ▸ α.2 i) fun j => (@mapDomain_of_notMem_range _ _ _ _ Sum.inl α.1
   (.inr j) fun ⟨_, h⟩ => Sum.inl_ne_inr h).symm ▸ hp.1.pos⟩
 lemma iEJ {I₀ I' : Type u} {p : ℕ} [Fact p.Prime] : Function.Injective (@iEx I₀ I' p _) :=
  fun _ _ h => en <| gD fun i => by
-  simpa [iEx, mapDomain_apply Sum.inl_injective] using congrArg (·.1 (.inl i)) h
+  simpa [iEx, mapDomain_apply_of_injective Sum.inl_injective] using congrArg (·.1 (.inl i)) h
 section
 variable {k F : Type u} [Field k] [Field F] [Algebra k F] {p : ℕ} [hp : Fact p.Prime]
   [CharP k p] [CharP F p]
@@ -7283,7 +7283,7 @@ private lemma pD (hb : b none = 1) z (df : A.J →₀ F)
  have M {a} (S : Finset a) (g : a -> ZE b ⧸ IE b) (h : ∀ x y, g x * g y = 0) :
   lP (∑ x ∈ S, g x) = ∏ x ∈ S, lP (g x) := ((p2 S 1 (fun x => C (g x) * Polynomial.X) fun _ _ => by
    let _ : CommRing (Polynomial (ZE b ⧸ IE b)) := Polynomial.commRing
-   rw [mul_mul_mul_comm, <- C_mul, h, C_0, zero_mul]).trans (by simp [lP, map_sum, fM])).symm
+   rw [mul_mul_mul_comm, <- C_mul, h, C_0, zero_mul]).trans (by simp only [lP, prod_const_one, mul_one, ← fM]; rw [C.map_sum])).symm
  have Q {x} (hx : W0 x ⊆ U) y := pDQ hb U hx y
  have B t : c1 0 t (u0 b) = g1 b (b (some t)) := aI b hb fun f fn => by
   simp only [g1, nK, pG hb fn, pS, one_mul]
