@@ -7283,7 +7283,7 @@ private lemma pD (hb : b none = 1) z (df : A.J →₀ F)
  have M {a} (S : Finset a) (g : a -> ZE b ⧸ IE b) (h : ∀ x y, g x * g y = 0) :
   lP (∑ x ∈ S, g x) = ∏ x ∈ S, lP (g x) := ((p2 S 1 (fun x => C (g x) * Polynomial.X) fun _ _ => by
    let _ : CommRing (Polynomial (ZE b ⧸ IE b)) := Polynomial.commRing
-   rw [mul_mul_mul_comm, <- C_mul, h, C_0, zero_mul]).trans (by let _ : Semiring (Polynomial (ZE b ⧸ IE b)) := Polynomial.semiring; simp only [lP, prod_const_one, mul_one, ← fM, map_sum (C : ZE b ⧸ IE b →+* Polynomial (ZE b ⧸ IE b))])).symm
+   rw [mul_mul_mul_comm, <- C_mul, h, C_0, zero_mul]).trans (by simp only [Pi.one_apply, prod_const_one, mul_one, lP, ← fM]; rw [show C (∑ x ∈ S, g x) = ∑ x ∈ S, C (g x) from S.induction_on C.map_zero' fun _ _ m e => by rw [sum_insert m, sum_insert m, C.map_add', e]])).symm
  have Q {x} (hx : W0 x ⊆ U) y := pDQ hb U hx y
  have B t : c1 0 t (u0 b) = g1 b (b (some t)) := aI b hb fun f fn => by
   simp only [g1, nK, pG hb fn, pS, one_mul]
