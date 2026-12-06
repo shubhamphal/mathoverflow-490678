@@ -1556,7 +1556,7 @@ lemma epx [LinearOrder J] : GAl (ExtPolyTerm F J K) (fun c _ => c) extPolyMul :=
   by simp only [eM, vC, coeff_smul]; congr! 2; exact eK (p _) (q _)
  rw [pe (u := u) le_rfl, pe (u := u) le_rfl, c (fun _ _ l => (eC l ..).trans (pe l ..))
   fun _ _ _ => rfl, c (fun _ _ _ => rfl) fun _ _ l => (eC l ..).trans (pe l ..)]
- refine congrArg (·.coeff u) ?_
+ refine congrArg (fun p : vM K F => p.coeff u) ?_
  simp only [eM, zsmul_eq_mul, sum_mul, mul_sum, sum_sigma']; push_cast
  refine sum_bij' (fun p _ => ⟨p.2, p.1 \ p.2⟩) (fun q _ => ⟨q.1 ∪ q.2, q.1⟩) (by grind) (by grind)
   (by simp [Sigma.ext_iff]) (by simp [Sigma.ext_iff]; grind) fun ⟨C, A⟩ h => ?_
@@ -2375,7 +2375,7 @@ lemma cpx : GAl (CliffordExtPolyTerm F J I₁ c) (fun a => ⟨fun _ => a⟩) (cl
    simp only [kU, vC]; exact vN rfl fun _ m => eK (fun _ l =>
     (eC l ..).trans (ce l (union_subset (qB.mp m) ((al l).trans qO)) ..)) fun _ _ => rfl
  rw [H]; conv_rhs => rw [O x.2, H, mU vU]
- simp only [kU, sum_mul, mul_sum]; rw [sum_comm]; refine qR _ <| vN rfl fun B m => ?_
+ simp only [kU, sum_mul, mul_sum]; rw [sum_comm]; refine qR (fun p : vM I₁ F => p.coeff u) <| vN rfl fun B m => ?_
  have d A (h : A ∈ U.powerset) := dp m (qB.mp h)
  refine sum_bij' (fun A _ => B ∆ A) (fun A _ => B ∆ A) d d (by simp) (by simp) fun A _ => ?_
  rw [show B ∆ A ∆ (B ∆ S) = A ∆ S by ext; simp [mem_symmDiff]; tauto]
@@ -2427,7 +2427,7 @@ variable {F J I₁} in
 lemma czm {a d} (f : CliffordExtPolyTerm F J I₁ 0 a) (g : CliffordExtPolyTerm F J I₁ 0 d) :
  (cliffordPolyMul 0 f g).coeff = extPolyMul f.coeff g.coeff := pI <| funext₂ fun S u => by
  classical rw [ce (u := u) (U := S) le_rfl (union_subset subset_rfl (by simp [cliffordActive])),
-  pe (u := u) le_rfl, kU, eM]; congr! 2 with _ m; have s := qB.mp m
+  pe (u := u) le_rfl, kU, eM]; congr! 3 with _ m; have s := qB.mp m
  simp [wU, sdiff_eq_empty_iff_subset.mpr s, symmDiff_of_le s, zsmul_eq_mul, CharTwo.neg_eq]
 /-- Eq. -/
 noncomputable def cliffordExtPolyEquivOfZero : CliffordExtPolySeries F J I₁ (0 : I₁ → J →₀ F) ≃ₐ[F]
@@ -7283,7 +7283,7 @@ private lemma pD (hb : b none = 1) z (df : A.J →₀ F)
  have M {a} (S : Finset a) (g : a -> ZE b ⧸ IE b) (h : ∀ x y, g x * g y = 0) :
   lP (∑ x ∈ S, g x) = ∏ x ∈ S, lP (g x) := ((p2 S 1 (fun x => C (g x) * Polynomial.X) fun _ _ => by
    let _ : CommRing (Polynomial (ZE b ⧸ IE b)) := Polynomial.commRing
-   rw [mul_mul_mul_comm, <- C_mul, h, C_0, zero_mul]).trans (by simp only [lP, prod_const_one, mul_one, ← fM]; rw [C.map_sum])).symm
+   rw [mul_mul_mul_comm, <- C_mul, h, C_0, zero_mul]).trans (by let _ : Semiring (Polynomial (ZE b ⧸ IE b)) := Polynomial.semiring; simp only [lP, prod_const_one, mul_one, ← fM, map_sum (C : ZE b ⧸ IE b →+* Polynomial (ZE b ⧸ IE b))])).symm
  have Q {x} (hx : W0 x ⊆ U) y := pDQ hb U hx y
  have B t : c1 0 t (u0 b) = g1 b (b (some t)) := aI b hb fun f fn => by
   simp only [g1, nK, pG hb fn, pS, one_mul]
