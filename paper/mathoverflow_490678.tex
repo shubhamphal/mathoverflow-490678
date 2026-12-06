@@ -1,0 +1,1123 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,longtable}
+\usepackage[final,expansion=false]{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{\frenchspacing #1}}
+
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=1em
+
+\title[Hochschild Cohomology Algebra of Field Extensions]{The Hochschild Cohomology Algebra and Nilpotence Dichotomy of Arbitrary Field Extensions}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 16E40; Secondary 12F10, 12F15, 12F20, 13D03, 13N05, 18G15}
+\keywords{Hochschild cohomology, Hochschild homology, function field of infinite transcendence degree, Hochschild--Kostant--Rosenberg theorem, Mac Lane separability, nilpotence dichotomy, divided powers, adapted $p$-basis, Tate resolution, Hasse--Schmidt derivation, Frobenius--Cartier matrix, Clifford algebra}
+
+\begin{document}
+
+\begin{abstract}
+For an arbitrary field extension $k \subset F$, consider the graded Hochschild cohomology algebra $\mathrm{HH}^*_k(F, F) = \bigoplus_{n \ge 0} \mathrm{Ext}^n_{F \otimes_k F}(F, F)$ equipped with the Yoneda product, where $F$ acts on itself through both factors of the enveloping algebra $F \otimes_k F$. We determine the complete graded $F$-algebra structure of $\mathrm{HH}^*_k(F, F)$, the finite-degree generation locus, and the exact nilpotence behavior of positive-degree elements and of the augmentation ideal $\mathrm{HH}^{>0}_k(F, F)$ across all characteristics, all transcendence degrees, and all cardinalities, without any separability or finite-generation hypothesis.
+
+First, for every Mac Lane separable field extension $k \subset F$ in characteristic $0$ or prime characteristic $p > 0$, we establish a denominator-free Hochschild--Kostant--Rosenberg isomorphism of graded $F$-algebras $\mathrm{HH}^*_k(F, F) \cong \bigoplus_{n \ge 0} \mathrm{Alt}^n_F(\Omega^1_{F/k})$ intertwining the Yoneda product with the shuffle wedge product of alternating $F$-multilinear forms on the K\"{a}hler module $\Omega^1_{F/k}$. For any rational function field $F = k(x_i : i \in I)$ over any field $k$ (including imperfect $k$), this identifies $\mathrm{HH}^*_k(F, F)$ with the completed exterior series algebra $\widehat{\Lambda}_F(I)$ of degreewise unrestricted formal sums of finite exterior monomials over $I$. The canonical map $\Lambda_F(\mathrm{Der}_k(F, F)) \to \mathrm{HH}^*_k(F, F)$ is always injective, and a self-contained partition-rank lower bound shows that it is bijective if and only if $\mathrm{HH}^*_k(F, F)$ is generated as an $F$-algebra in degree $1$, if and only if it is generated in degrees at most $N$ for some $N$, if and only if $\dim_F \Omega^1_{F/k} < \infty$.
+
+Second, this yields a sharp characteristic dichotomy for nilpotence that resolves the question on function fields of infinite transcendence degree in the negative in positive characteristic while confirming the infinite symplectic construction in characteristic $0$. For every Mac Lane separable extension $k \subset F$ in prime characteristic $p$, every element $x \in \mathrm{HH}^*_k(F, F)$ with $x_0 = 0$ satisfies $x^p = 0$ (and $x^2 = 0$ when $p = 2$). On $F = k(x_0, x_1, \dots)$, the infinite symplectic $2$-class $\omega = \sum_{r = 0}^\infty dx_{2r}^* \wedge dx_{2r + 1}^*$ obeys $\omega^m = m! \, \omega^{[m]}$ for a family of nonzero divided-power classes $\omega^{[m]} \in \mathrm{HH}^{2m}_k(F, F)$, so $\omega$ is non-nilpotent when $\mathrm{char}(k) = 0$ whereas $\omega^{p - 1} \neq 0$ and $\omega^p = 0$ when $\mathrm{char}(k) = p$, achieving the sharp uniform nilpotence index $p$ while $\mathrm{HH}^{>0}_k(F, F)$ remains non-nilpotent in all characteristics. Across all field extensions $k \subset F$, a non-nilpotent element $x$ with $x_0 = 0$ exists if and only if either $\mathrm{char}(k) = 0$ and $\dim_F \Omega^1_{F/k} = \infty$, or $\mathrm{char}(k) = p > 0$ and $F/k$ is not Mac Lane separable.
+
+Third, for an arbitrary (possibly inseparable) field extension $k \subset F$ in prime characteristic $p \ge 2$ equipped with an adapted $p$-basis with differential index set $J$ and inseparability defect index set $I_1$, we construct via Tate resolutions, universal divided powers of Cartier $2$-cycles, square-zero extension splitting, and filtered colimits an explicit $F$-basis of the Hochschild homology $\mathrm{HH}_n^k(F)$ indexed by pairs $(S, \mu)$ of finite subsets $S \subseteq J$ and finitely supported functions $\mu : I_1 \to \mathbb{N}$ with $|S| + 2 \sum_{i \in I_1} \mu(i) = n$. Dualizing determines $\mathrm{HH}^*_k(F, F)$ completely: for every odd prime $p$, $\mathrm{HH}^*_k(F, F)$ is isomorphic to the completed exterior-polynomial algebra $\widehat{\Lambda}_F(J, I_1)$ with $|e_j| = 1$ and $|T_i| = 2$, whereas for $p = 2$, $\mathrm{HH}^*_k(F, F)$ is isomorphic to a completed Clifford-polynomial algebra $\widehat{\mathrm{Cl}}_F(J, I_1, C)$ in which the degree-$1$ generators satisfy $e_j^2 = \sum_{i \in I_1} C_{i, j} T_i$ for a canonical row-finite Frobenius--Cartier matrix $C = (C_{i, j})_{(i, j) \in I_1 \times J}$, reflecting a degree-$1$ Hasse--Schmidt dichotomy unique to characteristic $2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Problem statement and historical context}
+
+Let $k$ be a field and let $F$ be an extension field of $k$. Write $F^{\mathrm{e}} := F \otimes_k F$ for the enveloping $k$-algebra of $F$ (which is commutative since $F$ is commutative), and regard $F$ as an $F^{\mathrm{e}}$-module via the multiplication map $\mu_F : F \otimes_k F \to F$, $\mu_F(a \otimes b) = a b$. The Hochschild cohomology of $F$ over $k$ with coefficients in the diagonal bimodule $F$ is the graded $F$-algebra
+\begin{equation}\label{eq:1}
+\mathrm{HH}^*_k(F, F) := \bigoplus_{n = 0}^\infty \mathrm{HH}^n_k(F, F), \qquad \mathrm{HH}^n_k(F, F) := \mathrm{Ext}^n_{F^{\mathrm{e}}}(F, F),
+\end{equation}
+with multiplication given by the Yoneda splice product and $F$-algebra structure identifying $F \cong \mathrm{End}_{F^{\mathrm{e}}}(F) = \mathrm{HH}^0_k(F, F)$; see Gerstenhaber \cite{Gerstenhaber1963}, Loday \cite[Chapter 1]{Loday1998}, Mac Lane \cite[Chapters III and X]{MacLane1963}, and Weibel \cite[Chapter 9]{Weibel1994}. Dually, the Hochschild homology of $F$ over $k$ is $\mathrm{HH}_n^k(F) := \mathrm{Tor}_n^{F^{\mathrm{e}}}(F, F)$, endowed with the Eilenberg--Zilber shuffle product \cite{EilenbergZilber1953}.
+
+When $F/k$ is a separably generated field extension of finite transcendence degree $d$, the classical Hochschild--Kostant--Rosenberg theorem \cite{HKR1962} (valid in all characteristics because $F$ is a localization of a smooth $k$-algebra; see Grothendieck \cite[Section 0.20]{Grothendieck1964}, Loday \cite[Theorem 3.4.4]{Loday1998}, and Weibel \cite[Theorem 9.4.7]{Weibel1994}) gives an isomorphism of graded $F$-algebras $\mathrm{HH}^*_k(F, F) \cong \Lambda_F(\mathrm{Der}_k(F, F))$, the exterior $F$-algebra on a $d$-dimensional vector space. In particular, every element of the augmentation ideal $\mathrm{HH}^{>0}_k(F, F) := \bigoplus_{n \ge 1} \mathrm{HH}^n_k(F, F) = \{x \in \mathrm{HH}^*_k(F, F) : x_0 = 0\}$ is nilpotent; indeed $\mathrm{HH}^n_k(F, F) = 0$ for all $n > d$, so the entire ideal $\mathrm{HH}^{>0}_k(F, F)$ satisfies $(\mathrm{HH}^{>0}_k(F, F))^{d + 1} = 0$.
+
+In MathOverflow Question 490678 (posed on April 7, 2025), Fernando Muro \cite{Muro2025} asked to describe the graded algebra $\mathrm{HH}^*_k(F, F) = \mathrm{Ext}^*_{F \otimes_k F}(F, F)$ when the transcendence degree becomes infinite, specifically for the countably infinite purely transcendental extension $F = k(x_1, x_2, \dots)$ over a perfect field $k$ (highlighting the cases $k = \mathbb{Q}$ and $k = \mathbb{F}_p$), and more generally for an arbitrary field extension $k \subset F$ over a perfect field $k$; noting that the Hochschild--Kostant--Rosenberg theorem governs the finitely generated case, Fernando Muro asked how different the infinite case can be and, in particular, whether $\mathrm{HH}^*_k(F, F)$ can contain non-nilpotent elements of positive degree. In a comment on \cite{Muro2025}, Dave Benson conjectured without proof that there should be non-nilpotent elements in degree two of the form of infinite sums $y_1 y_2 + y_3 y_4 + \dots$ of products of degree-one exterior elements. Here we treat $F = k(x_0, x_1, \dots)$ (reindexing countably many variables by $\mathbb{N}$), generalized rational function fields $F = k(x_i : i \in I)$, and arbitrary field extensions $k \subset F$ in full generality without requiring $k$ to be perfect. By standard low-degree and filtered-colimit considerations, $\mathrm{HH}^0_k(F, F) \cong F$ and $\mathrm{HH}^1_k(F, F) \cong \mathrm{Der}_k(F, F)$ (already the uncountable product $\prod_{i \in I} F \, \partial / \partial x_i$ when $F = k(x_i : i \in I)$ with $I$ countably infinite), while for Mac Lane separable $F/k$ one has $\mathrm{HH}_*^k(F) \cong \Lambda_F(\Omega^1_{F/k})$ and hence $\mathrm{HH}^n_k(F, F) \cong \mathrm{Hom}_F(\Lambda^n_F(\Omega^1_{F/k}), F)$, which differs from $\Lambda^n_F(\mathrm{Der}_k(F, F))$ once $I$ is infinite and accommodates the infinite symplectic $2$-form $\omega = \sum_{r = 0}^\infty dx_{2r}^* \wedge dx_{2r + 1}^*$.
+
+A careful examination across all characteristics reveals a striking surprise. In the shuffle wedge product on $\bigoplus_{n \ge 0} \mathrm{Alt}^n_F(\Omega^1_{F/k})$ (which matches the Hochschild cup and Yoneda products without any factorial denominators), the $m$-th power of $\omega = \sum_{r = 0}^\infty dx_{2r}^* \wedge dx_{2r + 1}^*$ evaluates on $dx_{2r_1} \wedge dx_{2r_1 + 1} \wedge \dots \wedge dx_{2r_m} \wedge dx_{2r_m + 1}$ (for $r_1 < \dots < r_m$) not to $1$, but to $m!$, the exact count of permutations assigning the $m$ cup-product factors to the $m$ disjoint symplectic blocks. Thus:
+
+\begin{enumerate}
+\item When $\mathrm{char}(k) = 0$, $m! \neq 0$ in $F$ for every $m \ge 1$, so $\omega^m \neq 0$ for all $m \ge 1$ and $\omega$ is genuinely non-nilpotent, giving an affirmative answer in characteristic $0$ to the non-nilpotence question of Fernando Muro \cite{Muro2025} and confirming the infinite degree-two sum heuristic of Dave Benson.
+\item When $\mathrm{char}(k) = p > 0$, one has $(p - 1)! \not\equiv 0 \pmod{p}$ and $p! \equiv 0 \pmod{p}$, so $\omega^{p - 1} \neq 0$ while $\omega^p = 0$. Far from being an accident of $\omega$, this vanishing is universal: for \emph{every} Mac Lane separable extension $k \subset F$ in prime characteristic $p$ (and in particular for $F = k(x_i : i \in I)$ over \emph{every} field $k$ of characteristic $p$, perfect or imperfect, and for \emph{every} index set $I$), \emph{every} element $x \in \mathrm{HH}^*_k(F, F)$ with $x_0 = 0$ satisfies $x^p = 0$ (even for inhomogeneous sums $x = x_1 + x_2 + \dots + x_d$). In characteristic $2$, every element with $x_0 = 0$ has square zero, even in even degree. Consequently, in positive characteristic, $\mathrm{HH}^*_k(F, F)$ contains \emph{no} non-nilpotent element of positive degree (nor any non-nilpotent element of $\mathrm{HH}^{>0}_k(F, F)$), refuting the unrestricted existence of non-nilpotent positive-degree elements for $k(x_0, x_1, \dots)$, even though the ideal $\mathrm{HH}^{>0}_k(F, F)$ itself is non-nilpotent (since $\omega^{[1]} \omega^{[2]} \dots$ and $dx_0^* \wedge dx_1^* \wedge \dots \wedge dx_{m - 1}^* \neq 0$ for all $m$).
+\item When $\mathrm{char}(k) = p > 0$ and $F/k$ is \emph{not} Mac Lane separable \cite{MacLane1939} (which can occur only when $k$ is imperfect and $F$ is not linearly disjoint from $k^{1/p}$ over $k$; see Matsumura \cite[Section 26]{Matsumura1989} and Grothendieck \cite[Section 0.21]{Grothendieck1964}), the homology $\mathrm{HH}_*^k(F)$ acquires non-trivial divided-power classes generated by Cartier $2$-cycles attached to the kernel of $\Omega^1_{k/\mathbb{F}_p} \otimes_k F \to \Omega^1_{F/\mathbb{F}_p}$ (Cartier \cite{Cartier1958}, Quillen \cite[Section 7]{Quillen1970}, Majadas--Rodicio \cite[Chapter 3]{MajadasRodicio2010}, Tate \cite{Tate1957}). Dualizing these divided-power classes produces genuine polynomial power-series variables $T_i \in \mathrm{HH}^2_k(F, F)$ (with $T_i^m$ evaluating to $1$, without $m!$, on the $m$-th divided power), so non-nilpotent elements of degree $2$ reappear in \emph{every} inseparable extension, including finite purely inseparable extensions such as $\mathbb{F}_p(s)/\mathbb{F}_p(s^p)$. Moreover, at $p = 2$ (and \emph{only} at $p = 2$), even a degree-$1$ derivation $D \in \mathrm{Der}_k(F, F) \cong \mathrm{HH}^1_k(F, F)$ can fail to square to zero and thereby be non-nilpotent in $\mathrm{HH}^*_k(F, F)$: its cup square $[D]^2 \in \mathrm{HH}^2_k(F, F)$ vanishes if and only if $D$ extends to a $k$-linear Hasse--Schmidt derivation of order $2$, which holds on $\mathbb{F}_2(s)/\mathbb{F}_2(s^2)$ where $(\partial/\partial s)^2 = 0$, yet fails on $\mathbb{F}_2(s)/\mathbb{F}_2(s^4)$ where $(s \, \partial/\partial s)^2 = s \, \partial/\partial s$ acts nontrivially on the imperfection element $t = s^2 \in \mathbb{F}_2(s^4)$ via $t^{1/2} = s$.
+\end{enumerate}
+
+Furthermore, concerning the failure of $\Lambda_F(\mathrm{Der}_k(F, F)) \to \mathrm{HH}^*_k(F, F)$ to be an isomorphism for infinite $I$, we show more than mere non-surjectivity in degree $2$: when $\dim_F \Omega^1_{F/k} = \infty$, the image of the subalgebra generated by $\bigoplus_{n = 0}^N \mathrm{HH}^n_k(F, F)$ misses elements of $\mathrm{HH}^{N + 1}_k(F, F)$ for \emph{every} $N \ge 1$. For instance, a diagonal alternating $(N + 1)$-form $\sum_{r = 0}^\infty e_{(N + 1) r}^* \wedge e_{(N + 1) r + 1}^* \wedge \dots \wedge e_{(N + 1) r + N}^*$ has infinite partition rank by Naslund's polynomial-method rank bound \cite{Naslund2020}, and therefore cannot be expressed as a finite sum of wedge products of forms of strictly smaller positive degrees. Thus $\mathrm{HH}^*_k(k(x_0, x_1, \dots),\allowbreak k(x_0, x_1, \dots))$ is not generated in any bounded range of degrees, in every characteristic.
+
+The purpose of this paper is to give a self-contained, denominator-free proof of all three parts of this picture, the all-characteristic HKR and non-generation theory for arbitrary Mac Lane separable extensions and arbitrary rational function fields (Pillar (i), Theorems 1.1--1.6), the Frobenius nilpotence theorem, symplectic index-$p$ analysis, and four-part global nilpotence classification across all field extensions (Pillar (ii), Theorems 1.7--1.8), and the complete homology and cohomology algebra structure of arbitrary inseparable field extensions for both odd primes and $p = 2$ (Pillar (iii), Theorems 1.9--1.12).
+
+\subsection{Notation and completed graded series algebras}
+
+Throughout, $k \subset F$ denotes a field extension (equivalently, a field $k$, a field $F$, and a unital ring homomorphism $k \to F$, which is automatically injective), $F^{\mathrm{e}} = F \otimes_k F$, and $\Omega^1_{F/k}$ denotes the K\"{a}hler differential $F$-module with universal $k$-derivation $d = d_{F/k} : F \to \Omega^1_{F/k}$ \cite[Section 25]{Matsumura1989}. All graded algebras $A = \bigoplus_{n = 0}^\infty A_n$ are $\mathbb{N}$-graded associative unital $F$-algebras; every element $x \in A$ has finitely many nonzero homogeneous components $x_n \in A_n$, and the augmentation ideal is $A_{>0} = \{x \in A : x_0 = 0\}$. (Note the crucial distinction between the direct sum over degrees $n \in \mathbb{N}$ and the unrestricted infinite product over basis indices inside each fixed degree $A_n$.)
+
+\begin{enumerate}
+\item \emph{The alternating form algebra $\mathrm{Alt}^*_F(V)$.} For any $F$-vector space $V$ and $n \in \mathbb{N}$, let $\mathrm{Alt}^n_F(V)$ denote the $F$-vector space of alternating $F$-multilinear maps $\alpha : V^n \to F$ (meaning $\alpha(v_0, \dots, v_{n - 1}) = 0$ whenever $v_i = v_j$ for some $i \neq j$; this implies $\alpha(v_{\sigma(0)}, \dots, v_{\sigma(n - 1)}) = \mathrm{sgn}(\sigma) \, \alpha(v_0, \dots, v_{n - 1})$ for every $\sigma \in \mathfrak{S}_n$ in all characteristics, including $\mathrm{char}(F) = 2$). For $p, q \in \mathbb{N}$, let $\mathrm{Sh}(p, q) \subseteq \mathfrak{S}_{p + q}$ be the set of $(p, q)$-shuffles: permutations $\sigma$ of $\{0, \dots, p + q - 1\}$ with $\sigma(0) < \dots < \sigma(p - 1)$ and $\sigma(p) < \dots < \sigma(p + q - 1)$. Define the shuffle wedge product $\alpha \wedge \beta \in \mathrm{Alt}^{p + q}_F(V)$ of $\alpha \in \mathrm{Alt}^p_F(V)$ and $\beta \in \mathrm{Alt}^q_F(V)$ by
+\begin{equation}\label{eq:2}
+\begin{split}
+(\alpha \wedge \beta)(v_0, \dots, v_{p + q - 1})
+:= \sum_{\sigma \in \mathrm{Sh}(p, q)} \mathrm{sgn}(\sigma)
+  &\, \alpha(v_{\sigma(0)}, \dots, v_{\sigma(p - 1)}) \\
+  &\cdot \beta(v_{\sigma(p)}, \dots, v_{\sigma(p + q - 1)}).
+\end{split}
+\end{equation}
+\end{enumerate}
+
+No division by $p!$, $q!$, or $(p + q)!$ occurs in \eqref{eq:2}. As verified directly by splitting $\mathfrak{S}_{p + q}$ into left cosets of $\mathfrak{S}_p \times \mathfrak{S}_q$ (with two-element transposition pairings when $v_i = v_j$ falls across the cut), $\alpha \wedge \beta$ is alternating in all characteristics including $\mathrm{char}(F) = 2$, and $\mathrm{Alt}^*_F(V) := \bigoplus_{n = 0}^\infty \mathrm{Alt}^n_F(V)$ is an associative, unital, graded-commutative $F$-algebra ($\alpha \wedge \beta = (-1)^{p q} \beta \wedge \alpha$, and $\alpha \wedge \alpha = 0$ when $p$ is odd in every characteristic). Note that $\mathrm{Alt}^n_F(V)$ is canonically isomorphic to $\mathrm{Hom}_F(\Lambda^n_F(V), F)$.
+
+\begin{enumerate}
+\item \emph{The completed exterior series algebra $\widehat{\Lambda}_F(I)$.} For any index set $I$ and $n \in \mathbb{N}$, let $\mathcal{P}_n(I) := \{S \subseteq I : |S| = n\}$ be the set of $n$-element subsets of $I$. Set $\widehat{\Lambda}^n_F(I) := \prod_{S \in \mathcal{P}_n(I)} F$ (all functions $\mathcal{P}_n(I) \to F$, with no finite-support restriction) and $\widehat{\Lambda}_F(I) := \bigoplus_{n = 0}^\infty \widehat{\Lambda}^n_F(I)$. Fix any total order $<$ on $I$; for disjoint finite subsets $S, T \subseteq I$, define the inversion count and merge sign
+\begin{equation}\label{eq:3}
+\mathrm{inv}(S, T) := \bigl|\{(s, t) \in S \times T : t < s\}\bigr|, \qquad \varepsilon(S, T) := (-1)^{\mathrm{inv}(S, T)} \in \{\pm 1\}.
+\end{equation}
+\end{enumerate}
+
+For $\alpha \in \widehat{\Lambda}^p_F(I)$ and $\beta \in \widehat{\Lambda}^q_F(I)$, define $\alpha \cdot \beta \in \widehat{\Lambda}^{p + q}_F(I)$ by
+\begin{equation}\label{eq:4}
+(\alpha \cdot \beta)(U) := \sum_{\substack{S \subseteq U \\ |S| = p}} \varepsilon(S, U \setminus S) \, \alpha(S) \, \beta(U \setminus S) \qquad (U \in \mathcal{P}_{p + q}(I)).
+\end{equation}
+
+The sum in \eqref{eq:4} ranges over the $\binom{p + q}{p}$ subsets of the finite set $U$, so it is always finite even when $I$ is infinite and $\alpha, \beta$ have infinite support. Up to canonical graded $F$-algebra isomorphism, $\widehat{\Lambda}_F(I)$ is independent of the chosen total order on $I$: if $V$ is a free $F$-module with basis $(e_i)_{i \in I}$, evaluating $\varphi \in \mathrm{Alt}^n_F(V)$ on $(e_{s_0}, \dots, e_{s_{n - 1}})$ for $S = \{s_0 < \dots < s_{n - 1}\} \in \mathcal{P}_n(I)$ defines a graded $F$-algebra isomorphism $\mathrm{Alt}^*_F(V) \cong \widehat{\Lambda}_F(I)$.
+
+\begin{enumerate}
+\item \emph{The completed exterior-polynomial series algebra $\widehat{\Lambda}_F(J, I_1)$.} For any pair of index sets $(J, I_1)$ and any $n \in \mathbb{N}$, define the degree-$n$ exterior-polynomial index set
+\begin{equation}\label{eq:5}
+\mathcal{I}_n(J, I_1) := \Bigl\{(S, \mu) : S \subseteq J \text{ finite},\ \mu \in \mathbb{N}^{(I_1)},\ |S| + 2 \sum_{i \in I_1} \mu(i) = n\Bigr\},
+\end{equation}
+where $\mathbb{N}^{(I_1)}$ denotes the finitely supported functions $I_1 \to \mathbb{N}$. Set $\widehat{\Lambda}^n_F(J, I_1) := \prod_{(S, \mu) \in \mathcal{I}_n(J, I_1)} F$ and $\widehat{\Lambda}_F(J, I_1) := \bigoplus_{n = 0}^\infty \widehat{\Lambda}^n_F(J, I_1)$, with multiplication (given a total order $<$ on $J$)
+\begin{equation}\label{eq:6}
+(\alpha \cdot \beta)(U, \nu) := \sum_{\substack{(S, \mu_1) \in \mathcal{I}_p(J, I_1),\ (T, \mu_2) \in \mathcal{I}_q(J, I_1) \\ S \cap T = \emptyset,\ S \cup T = U,\ \mu_1 + \mu_2 = \nu}} \varepsilon(S, T) \, \alpha(S, \mu_1) \, \beta(T, \mu_2)
+\end{equation}
+for $\alpha \in \widehat{\Lambda}^p_F(J, I_1)$, $\beta \in \widehat{\Lambda}^q_F(J, I_1)$, and $(U, \nu) \in \mathcal{I}_{p + q}(J, I_1)$. Again the sum is strictly finite because $U$ has at most $2^{|U|}$ subsets and $\nu$ has finitely many decompositions $\nu = \mu_1 + \mu_2$ in $\mathbb{N}^{(I_1)}$ (namely $\prod_{i \in \mathrm{supp}(\nu)} (\nu(i) + 1)$). The coordinate elements $e_j \in \widehat{\Lambda}^1_F(J, I_1)$ (indicator of $(\{j\}, 0)$) and $T_i \in \widehat{\Lambda}^2_F(J, I_1)$ (indicator of $(\emptyset, \delta_i)$) satisfy $e_j^2 = 0$, $e_j e_{j'} = -e_{j'} e_j$, $T_i$ central, and $T_i^m$ equal to the indicator of $(\emptyset, m \delta_i)$ (never zero for any $m \ge 0$). When $I_1 = \emptyset$, $\widehat{\Lambda}_F(J, \emptyset) \cong \widehat{\Lambda}_F(J)$ canonically.
+\item \emph{The completed Clifford-polynomial series algebra $\widehat{\mathrm{Cl}}_F(J, I_1, C)$ in characteristic $2$.} Let $F$ have characteristic $2$, let $J$ and $I_1$ be arbitrary index sets (requiring no ordering), and let $C : I_1 \to F^{(J)}$, $i \mapsto \sum_{j \in J} C_{i, j} \delta_j$, be a \emph{row-finite} matrix, meaning that for every $i \in I_1$ the support $\mathrm{supp}(C_i) := \{j \in J : C_{i, j} \neq 0\}$ is finite (while for a fixed $j \in J$, infinitely many $i \in I_1$ may have $C_{i, j} \neq 0$). On the graded $F$-vector space $\widehat{\mathrm{Cl}}_F(J, I_1, C) := \bigoplus_{n = 0}^\infty \prod_{(S, \mu) \in \mathcal{I}_n(J, I_1)} F$, define the product of $\alpha \in \widehat{\mathrm{Cl}}^p_F$ and $\beta \in \widehat{\mathrm{Cl}}^q_F$ at $(U, \nu) \in \mathcal{I}_{p + q}(J, I_1)$ by
+\begin{equation}\label{eq:7}
+\begin{split}
+(\alpha \cdot_C \beta)(U, \nu)
+:= \sum_{S \subseteq U} \sum_{K \subseteq J \setminus U}
+   \sum_{\tau : K \to \mathrm{supp}(\nu)}
+   &\sum_{\substack{\mu_1, \mu_2 \in \mathbb{N}^{(I_1)} \\ \mu_1 + \mu_2 + \tau_* 1 = \nu}}
+   \Bigl(\prod_{j \in K} C_{\tau(j), j}\Bigr) \\
+   &\cdot \alpha(S \cup K, \mu_1) \, \beta\bigl((U \setminus S) \cup K, \mu_2\bigr),
+\end{split}
+\end{equation}
+where $K$ ranges over finite overlap subsets of $J \setminus U$, $(\tau_* 1)(i) := |\tau^{-1}(i)|$, and the sum is restricted to $(S \cup K, \mu_1) \in \mathcal{I}_p(J, I_1)$ and $((U \setminus S) \cup K, \mu_2) \in \mathcal{I}_q(J, I_1)$. Because every nonzero product $\prod_{j \in K} C_{\tau(j), j}$ forces $K \subseteq \bigcup_{i \in \mathrm{supp}(\nu)} \mathrm{supp}(C_i)$, which is a \emph{finite} subset of $J$ even when both $J$ and $I_1$ have arbitrary infinite cardinality, the sum \eqref{eq:7} is unconditionally finite and makes $\widehat{\mathrm{Cl}}_F(J, I_1, C)$ a commutative associative unital graded $F$-algebra in which each coordinate degree-$1$ generator $e_j$ has the (potentially infinite) formal square
+\begin{equation}\label{eq:8}
+(e_j \cdot_C e_j)(\emptyset, \delta_i) = C_{i, j} \qquad (i \in I_1), \qquad e_j^2 = \sum_{i \in I_1} C_{i, j} T_i \in \widehat{\mathrm{Cl}}^2_F(J, I_1, C),
+\end{equation}
+with $e_j e_{j'} = e_{j'} e_j$ and each degree-$2$ generator $T_i$ central. When $C = 0$, only $K = \emptyset$ survives and $\widehat{\mathrm{Cl}}_F(J, I_1, 0) \cong \widehat{\Lambda}_F(J, I_1)$; when $I_1 = \emptyset$, $\widehat{\mathrm{Cl}}_F(J, \emptyset, C) \cong \widehat{\Lambda}_F(J)$.
+\item \emph{Mac Lane separability and generalized rational function fields.} Following Mac Lane \cite{MacLane1939}, Grothendieck \cite[Section 0.21]{Grothendieck1964}, and Matsumura \cite[Section 26]{Matsumura1989}, a field extension $k \subset F$ is \emph{Mac Lane separable} if either $\mathrm{char}(k) = 0$, or $\mathrm{char}(k) = p > 0$ and $F$ is linearly disjoint from $k^{1/p}$ over $k$, equivalently, whenever $c_1, \dots, c_m \in k$ are linearly independent over $k^p$, their images in $F$ remain linearly independent over $F^p$ (so the multiplication map $k \otimes_{k^p} F^p \to F$ is injective). Every extension of a perfect field is Mac Lane separable; every separable algebraic extension is Mac Lane separable; and for any field $k$ (even imperfect) and any index set $I$, the generalized rational function field $F = k(x_i : i \in I) := \mathrm{Frac}(k[x_i : i \in I])$ (the fraction field of the polynomial ring in variables indexed by $I$; we write $k(x_0, x_1, \dots)$ when $I = \mathbb{N}$) is Mac Lane separable over $k$.
+\end{enumerate}
+
+\subsection{Statements of the main theorems}
+
+Our first two theorems establish the exact graded-algebra bridge from categorical Yoneda $\mathrm{Ext}$ to the normalized bar complex and its dual shuffle--divided-power calculus in all characteristics.
+
+\begin{theorem}[Yoneda-to-bar graded algebra isomorphism]
+For every field extension $k \subset F$, there is a canonical isomorphism of graded $F$-algebras
+\begin{equation}\label{eq:9}
+\Upsilon_{k, F} : \bigoplus_{n = 0}^\infty \mathrm{Ext}^n_{F^{\mathrm{e}}}(F, F) \xrightarrow{\;\sim\;} \bigoplus_{n = 0}^\infty \mathrm{H}^n_{\mathrm{bar}}(k, F),
+\end{equation}
+
+carrying the categorical Yoneda splice product to the Hochschild cup product of bar cochains (where the $n$-cochain space is $\mathrm{Hom}_k(F^{\otimes_k n}, F) \cong \mathrm{Multilin}_k(F^n, F)$ with the standard Hochschild coboundary $\delta^n$).
+\end{theorem}
+
+\begin{theorem}[Normalized bar duality, shuffle product, and universal divided powers]
+Let $k \subset F$ be any field extension, and let $b : \{\mathrm{none}\} \sqcup \iota \to F$ be a $k$-basis of $F$ with $b(\mathrm{none}) = 1$ (identifying the reduced space $\overline{F} = F / k \cdot 1$ with $\bigoplus_{s \in \iota} k \, b(s)$). Write $C_n^{\mathrm{norm}}(b) := F \otimes_k \overline{F}^{\otimes_k n}$ for the normalized Hochschild chain complex with boundary $\partial_n$, and $\mathrm{HH}_n^{\mathrm{norm}}(b) := \ker \partial_n / \mathrm{im}\,\partial_{n + 1}$.
+
+(a) Every cohomology class in $\mathrm{H}^n_{\mathrm{bar}}(k, F)$ admits a normalized cocycle representative (vanishing whenever any argument lies in $k \cdot 1$), and a normalized $n$-cocycle is a coboundary if and only if it is $\delta^{n - 1}(g)$ for a normalized $(n - 1)$-cochain $g$. Evaluation induces an $F$-linear isomorphism $\mathrm{H}^n_{\mathrm{bar}}(k, F) \xrightarrow{\sim} \mathrm{Hom}_F(\mathrm{HH}_n^{\mathrm{norm}}(b), F)$.
+
+(b) The Eilenberg--Zilber shuffle product $\star : C_p^{\mathrm{norm}}(b) \times C_q^{\mathrm{norm}}(b) \to C_{p + q}^{\mathrm{norm}}(b)$ is associative, graded-commutative ($z \star w = (-1)^{p q} w \star z$), and satisfies the graded Leibniz rule $\partial_{p + q}(z \star w) = (\partial_p z) \star w + (-1)^p z \star (\partial_q w)$ in all characteristics.
+
+(c) In all characteristics (without dividing by $m!$), every even-degree normalized chain $z \in C_{2d}^{\mathrm{norm}}(b)$ with $d \ge 1$ carries explicit divided powers $\gamma_m(z) \in C_{2 d m}^{\mathrm{norm}}(b)$ ($m \ge 0$) with $z^{\star m} = m! \, \gamma_m(z)$ such that $\partial_{2d}(z) = 0$ implies $\partial_{2 d m}(\gamma_m(z)) = 0$. For every symmetric normalized $2$-cocycle $f$ (meaning $f(x, y) = f(y, x)$) and every normalized $2$-cycle $z \in \ker \partial_2$, the $m$-th cup power $f^{\smile m}$ pairs with $\gamma_m(z)$ by
+\begin{equation}\label{eq:10}
+\langle f^{\smile m}, \gamma_m(z) \rangle = \langle f, z \rangle^m \qquad (m \ge 0).
+\end{equation}
+
+In particular, if $\langle f, z \rangle \neq 0$, then the cohomology class $[f] \in \mathrm{HH}^2_k(F, F)$ is not nilpotent.
+\end{theorem}
+
+The next four theorems constitute Pillar (i): the HKR theorem in all characteristics and cardinalities, the structure theorem for infinite rational function fields over arbitrary base fields, and the finite-degree generation equivalence.
+
+\begin{theorem}[All-characteristic HKR graded algebra isomorphism]
+Let $k \subset F$ be any Mac Lane separable field extension (of arbitrary characteristic $0$ or $p > 0$, arbitrary transcendence degree, and arbitrary cardinality). Antisymmetrization of normalized bar cocycles composed with $\Upsilon_{k, F}$ induces a canonical isomorphism of graded $F$-algebras
+\begin{equation}\label{eq:11}
+\Phi_{\mathrm{HKR}} : \mathrm{HH}^*_k(F, F) \xrightarrow{\;\sim\;} \mathrm{Alt}^*_F(\Omega^1_{F/k}),
+\end{equation}
+
+carrying the Yoneda product directly to the shuffle wedge product \eqref{eq:2}.
+\end{theorem}
+
+\begin{theorem}[Degreewise HKR and alternating multiderivations]
+For every Mac Lane separable field extension $k \subset F$ and every $n \ge 0$, Theorem 1.3 restricts to canonical $F$-linear isomorphisms
+\begin{equation}\label{eq:12}
+\mathrm{HH}^n_k(F, F) \xrightarrow{\;\sim\;} \mathrm{Alt}^n_F(\Omega^1_{F/k}) \xrightarrow{\;\sim\;} \mathrm{AltDer}^n_k(F, F),
+\end{equation}
+
+where $\mathrm{AltDer}^n_k(F, F)$ is the $F$-vector space of alternating maps $D : F^n \to F$ that are $k$-derivations in each argument separately.
+\end{theorem}
+
+\begin{theorem}[Arbitrary and infinite rational function fields, plus vanishing corollaries]
+(a) Let $k$ be any field (perfect or imperfect, of any characteristic) and let $I$ be any index set (finite, countably infinite, or uncountable). Put $F = k(x_i : i \in I)$. For any total order on $I$, there is a canonical isomorphism of graded $F$-algebras
+\begin{equation}\label{eq:13}
+\mathrm{HH}^*_k\bigl(k(x_i : i \in I),\, k(x_i : i \in I)\bigr) \xrightarrow{\;\sim\;} \widehat{\Lambda}_{k(x_i : i \in I)}(I),
+\end{equation}
+
+restricting in each degree $n \ge 0$ to an $F$-linear isomorphism $\mathrm{HH}^n_k(F, F) \cong \prod_{S \in \mathcal{P}_n(I)} F$. In particular, for $I = \mathbb{N}$ and $F = k(x_0, x_1, \dots)$, we obtain $\mathrm{HH}^*_k(F, F) \cong \widehat{\Lambda}_F(\mathbb{N})$ over every field $k$.
+
+(b) If $k \subset F$ is Mac Lane separable and $\Omega^1_{F/k} = 0$ (for example, any algebraic separable extension, or any extension $k \subset F$ in prime characteristic $p$ where $F$ is perfect), then $\mathrm{HH}^n_k(F, F) = 0$ for all $n \ge 1$ and $\mathrm{HH}^*_k(F, F) \cong F$.
+\end{theorem}
+
+\begin{theorem}[Comparison with $\Lambda_F(\mathrm{Der}_k(F, F))$ and finite-degree generation]
+For every field extension $k \subset F$, the universal property of the exterior algebra on $\mathrm{HH}^1_k(F, F) \cong \mathrm{Der}_k(F, F)$ (when $[D]^2 = 0$, and in particular for every Mac Lane separable extension $k \subset F$) yields a canonical graded $F$-algebra homomorphism
+\begin{equation}\label{eq:14}
+\Psi_{k, F} : \Lambda_F\bigl(\mathrm{Der}_k(F, F)\bigr) \longrightarrow \mathrm{HH}^*_k(F, F).
+\end{equation}
+
+Whenever $k \subset F$ is Mac Lane separable, $\Psi_{k, F}$ is unconditionally injective (regardless of whether $\Omega^1_{F/k}$ is finite- or infinite-dimensional), and the following four conditions are equivalent:
+
+(1) $\Psi_{k, F} : \Lambda_F(\mathrm{Der}_k(F, F)) \to \mathrm{HH}^*_k(F, F)$ is bijective;
+
+(2) $\mathrm{HH}^*_k(F, F)$ is generated as an $F$-algebra by $\mathrm{HH}^1_k(F, F)$ (together with $\mathrm{HH}^0_k(F, F)$);
+
+(3) there exists $N \in \mathbb{N}$ such that $\mathrm{HH}^*_k(F, F)$ is generated as an $F$-algebra by $\bigoplus_{n = 0}^N \mathrm{HH}^n_k(F, F)$;
+
+(4) $\Omega^1_{F/k}$ is finite-dimensional over $F$.
+
+In particular, for $F = k(x_0, x_1, \dots)$ over any field $k$, $\Psi_{k, F}$ is injective and not surjective, and for every $N \in \mathbb{N}$, $\mathrm{HH}^*_k(F, F)$ is not generated as an $F$-algebra by elements of degree at most $N$.
+\end{theorem}
+
+Our next two theorems form Pillar (ii): the universal Frobenius nilpotence law in positive characteristic, the sharp symplectic analysis resolving MathOverflow Question 490678 \cite{Muro2025}, and the complete four-part nilpotence classification across all field extensions.
+
+\begin{theorem}[Frobenius nilpotence and sharp behavior of the infinite symplectic $2$-class]
+(a) Let $k \subset F$ be any Mac Lane separable field extension of prime characteristic $p > 0$. Then every element $x \in \mathrm{HH}^*_k(F, F)$ with $x_0 = 0$ (not necessarily homogeneous) satisfies $x^p = 0$, and hence is nilpotent. When $p = 2$, every $x$ with $x_0 = 0$ satisfies $x^2 = 0$. In all characteristics (including $0$ and $2$), for Mac Lane separable $k \subset F$, every $x \in \mathrm{HH}^1_k(F, F)$ satisfies $x^2 = 0$.
+
+(b) Let $k$ be any field and put $F = k(x_0, x_1, \dots)$. For each $m \ge 0$, let $\omega^{[m]} \in \mathrm{HH}^{2m}_k(F, F)$ correspond under \eqref{eq:13} to the indicator of the set of $m$-fold symplectic supports $\bigcup_{r_1 < \dots < r_m} \{2 r_1, 2 r_1 + 1, \dots, 2 r_m, 2 r_m + 1\} \subseteq \mathcal{P}_{2m}(\mathbb{N})$, and set $\omega := \omega^{[1]} \in \mathrm{HH}^2_k(F, F)$. Then:
+
+(i) for every $m \ge 0$, $\omega^{[m]} \neq 0$ and $\omega^m = m! \, \omega^{[m]}$ in $\mathrm{HH}^*_k(F, F)$;
+
+(ii) if $\mathrm{char}(k) = 0$, then $\omega^m \neq 0$ for all $m \ge 0$, so $\omega$ is a non-nilpotent homogeneous element of degree $2$;
+
+(iii) if $\mathrm{char}(k) = p > 0$, then $\omega^{p - 1} \neq 0$ and $\omega^p = 0$, so $\omega$ has exact nilpotence index $p$ and attains the uniform upper bound of part (a);
+
+(iv) in every characteristic, for every $m \ge 1$ there exist $y_1, \dots, y_m \in \mathrm{HH}^{>0}_k(F, F)$ with $y_1 \dots y_m \neq 0$, so the augmentation ideal $\mathrm{HH}^{>0}_k(F, F)$ is not nilpotent.
+\end{theorem}
+
+\begin{theorem}[Complete four-part nilpotence classification for all field extensions]
+Let $k \subset F$ be any field extension, with $\mathrm{char}(k) \in \{0\} \cup \{\text{primes}\}$.
+
+(a) (Elementwise non-nilpotence.) There exists $x \in \mathrm{HH}^*_k(F, F)$ with $x_0 = 0$ that is not nilpotent if and only if either ($\mathrm{char}(k) = 0$ and $\dim_F \Omega^1_{F/k} = \infty$) or ($\mathrm{char}(k) > 0$ and $F/k$ is not Mac Lane separable). In particular, for $F = k(x_0, x_1, \dots)$, a non-nilpotent element $x$ with $x_0 = 0$ exists if and only if $\mathrm{char}(k) = 0$.
+
+(b) (Bounded nilpotence index.) There exists $N \ge 1$ such that $x^N = 0$ for all $x \in \mathrm{HH}^*_k(F, F)$ with $x_0 = 0$ if and only if either ($\mathrm{char}(k) = 0$ and $\dim_F \Omega^1_{F/k} < \infty$) or ($\mathrm{char}(k) > 0$ and $F/k$ is Mac Lane separable).
+
+(c) (Nilpotence of the augmentation ideal.) There exists $N \ge 1$ such that $y_1 \dots y_N = 0$ for all $y_1, \dots, y_N \in \mathrm{HH}^{>0}_k(F, F)$ if and only if $F/k$ is Mac Lane separable and $\dim_F \Omega^1_{F/k} < \infty$.
+\end{theorem}
+
+Table 1 summarizes the five mutually exclusive and exhaustive regimes established by Theorems 1.7 and 1.8 across all field extensions $k \subset F$ (writing $d := \dim_F \Omega^1_{F/k}$).
+
+\begin{table}[htbp]
+\centering
+\caption{The five nilpotence regimes for $\mathrm{HH}^{>0}_k(F, F)$ across all field extensions $k \subset F$, with $d = \dim_F \Omega^1_{F/k}$.}
+\label{tab:nilpotence}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime for $k \subset F$ & Elementwise nilp. & Uniform $x^N = 0$ & $\mathrm{HH}^{>0}$ nilpotent \\
+\midrule
+$\mathrm{char}(k) = 0$, $d < \infty$ & Yes ($x^{d + 1} = 0$) & Yes ($N = d + 1$) & Yes ($(\mathrm{HH}^{>0})^{d + 1} = 0$) \\
+$\mathrm{char}(k) = 0$, $d = \infty$ & No ($\omega^m \neq 0$) & No & No \\
+$\mathrm{char}(k) = p$, sep., $d < \infty$ & Yes ($x^{\min(p, d + 1)} = 0$) & Yes ($N = \min(p, d + 1)$) & Yes ($(\mathrm{HH}^{>0})^{d + 1} = 0$) \\
+$\mathrm{char}(k) = p$, sep., $d = \infty$ & Yes ($x^p = 0$) & Yes (sharp $N = p$) & No \\
+$\mathrm{char}(k) = p$, inseparable & No ($T_i^m \neq 0$) & No & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our final four theorems form Pillar (iii): the Witt embedding, the Hasse--Schmidt degree-$1$ dichotomy, and the complete homology and cohomology algebra structure of arbitrary field extensions in every prime characteristic $p \ge 2$. Recall that for a field extension $k \subset F$ of prime characteristic $p$, the relative imperfection locus is captured by an \emph{adapted $p$-basis} $\mathcal{A} = (J, I_0, I_1, s_J, t_0, t_1)$ of $F/k$, consisting of:
+
+\begin{itemize}
+\item index sets $J, I_0, I_1$ and maps $s_J : J \to F$, $t_0 : I_0 \to k$, $t_1 : I_1 \to k$;
+\item $(d_{k/\mathbb{F}_p}(t_0(i)))_{i \in I_0} \sqcup (d_{k/\mathbb{F}_p}(t_1(i)))_{i \in I_1}$ is a $k$-basis of $\Omega^1_{k/\mathbb{F}_p}$ (i.e., $t_0 \sqcup t_1$ is a $p$-basis of $k$);
+\item for each $i \in I_1$, there exists a (necessarily unique) decomposition of $t_1(i)$ into $F^p$ and the $F^p$-span of $p$-monomials in $t_0$: specifically, $(d_{F/\mathbb{F}_p}(t_0(i)))_{i \in I_0} \sqcup (d_{F/\mathbb{F}_p}(s_J(j)))_{j \in J}$ is an $F$-basis of $\Omega^1_{F/\mathbb{F}_p}$ (so $t_0 \sqcup s_J$ is a $p$-basis of $F$, $(d_{F/k}(s_J(j)))_{j \in J}$ is an $F$-basis of $\Omega^1_{F/k}$, and each $t_1(i)$ lies in the subfield $F^p(t_0(I_0))$, uniquely witnessing a relation in $\ker(\Omega^1_{k/\mathbb{F}_p} \otimes_k F \to \Omega^1_{F/\mathbb{F}_p})$).
+\end{itemize}
+
+Every field extension $k \subset F$ in characteristic $p$ admits an adapted $p$-basis (by choosing a maximal subset $t_0(I_0)$ of a $p$-basis of $k$ whose images remain $p$-independent in $F$, letting $t_1(I_1)$ be the complementary elements of that $p$-basis of $k$, and extending $t_0(I_0)$ by $s_J(J)$ to a $p$-basis of $F$), and $F/k$ is Mac Lane separable if and only if $I_1 = \emptyset$ (Cartier \cite{Cartier1958}, Matsumura \cite[Theorem 26.5]{Matsumura1989}). Define the imperfection module $\Gamma_{F/k} := \ker(\Omega^1_{k/\mathbb{F}_p} \otimes_k F \to \Omega^1_{F/\mathbb{F}_p})$, which has $F$-basis indexed by $I_1$.
+
+\begin{theorem}[Witt $2$-cocycle embedding and the degree-$1$ Hasse--Schmidt dichotomy]
+Let $k \subset F$ be any field extension of prime characteristic $p > 0$.
+
+(a) There is a canonical injective $F$-linear map $\mathcal{W}_{k, F} : \mathrm{Hom}_F(\Gamma_{F/k}, F) \hookrightarrow \mathrm{HH}^2_k(F, F)$, assigning to each $\lambda \in \mathrm{Hom}_F(\Gamma_{F/k}, F)$ a symmetric $2$-cocycle class dual to the Cartier $2$-cycles, so that for each nonzero linear form $\lambda \in \mathrm{Hom}_F(\Gamma_{F/k}, F)$ the degree-$2$ cohomology class $\mathcal{W}_{k, F}(\lambda)$ is not nilpotent.
+
+(b) If $p \neq 2$, then every degree-$1$ class $d_1 \in \mathrm{HH}^1_k(F, F)$ satisfies $d_1^2 = 0$ (even when $F/k$ is inseparable).
+
+(c) If $p = 2$, let $D \in \mathrm{Der}_k(F, F)$ with corresponding class $d_1 \in \mathrm{HH}^1_k(F, F)$. There is a canonical Frobenius--Cartier functional $\mathfrak{c}_2(D) \in \mathrm{Hom}_F(\Gamma_{F/k}, F)$ (sending the generator attached to $t = y^2 + \sum_\alpha c_\alpha^2 t_0^\alpha \in k$ to $D(y)^2 + \sum_\alpha D(c_\alpha)^2 t_0^\alpha \in F$) such that
+\begin{equation}\label{eq:15}
+d_1^2 = \mathcal{W}_{k, F}\bigl(\mathfrak{c}_2(D)\bigr) \in \mathrm{HH}^2_k(F, F).
+\end{equation}
+
+Moreover, $d_1^2 = 0$ if and only if $\mathfrak{c}_2(D) = 0$, if and only if $D$ extends to a $k$-linear order-$2$ Hasse--Schmidt derivation (a $k$-linear map $D_2 : F \to F$ with $D_2(1) = 0$ and $D_2(a b) = a D_2(b) + D(a) D(b) + D_2(a) b$ for all $a, b \in F$); and whenever $d_1^2 \neq 0$, $d_1$ is not nilpotent in $\mathrm{HH}^*_k(F, F)$.
+
+(d) (Explicit height-$1$ versus height-$2$ contrast at $p = 2$.) For the height-$1$ purely inseparable extension $\mathbb{F}_2(s^2) \subset \mathbb{F}_2(s)$, the derivation $D_1 = \partial / \partial s$ admits no order-$2$ Hasse--Schmidt extension over $\mathbb{F}_2(s^2)$ and yields a degree-$1$ class $d_1 \in \mathrm{HH}^1$ with $d_1^2 \neq 0$ that is not nilpotent. By contrast, for the height-$2$ purely inseparable extension $\mathbb{F}_2(s^4) \subset \mathbb{F}_2(s)$, $\mathrm{HH}^1$ is nontrivial, every derivation extends to an order-$2$ Hasse--Schmidt derivation over $\mathbb{F}_2(s^4)$, and every class in $\mathrm{HH}^1$ squares to zero, while $\mathrm{HH}^2$ still contains a non-nilpotent Witt class.
+\end{theorem}
+
+\begin{theorem}[All-prime, all-cardinality Hochschild homology basis]
+Let $k \subset F$ be any field extension of prime characteristic $p \ge 2$ (including $p = 2$, of arbitrary cardinality), let $\mathcal{A}$ be any adapted $p$-basis of $F/k$ with any total order on $J$, and let $b$ be any unital $k$-basis of $F$ with $b(\mathrm{none}) = 1$. For every $n \ge 0$, the shuffle--divided-power classes
+\begin{equation}\label{eq:16}
+\begin{split}
+\Theta_{S, \mu} := \Bigl[\Bigl(\bigstar_{j \in S} [s_J(j)]\Bigr)
+  \star \Bigl(\bigstar_{i \in \mathrm{supp}(\mu)} \gamma_{\mu(i)}(\widetilde{z}_i)\Bigr)\Bigr]
+  \in \mathrm{HH}_n^{\mathrm{norm}}(b), \\
+(S, \mu) \in \mathcal{I}_n(J, I_1),
+\end{split}
+\end{equation}
+
+where $\widetilde{z}_i \in C_2^{\mathrm{norm}}(b)$ is the (orthogonalized for $p = 2$) Cartier $2$-cycle of $t_1(i)$, form an $F$-basis of $\mathrm{HH}_n^{\mathrm{norm}}(b)$.
+\end{theorem}
+
+\begin{theorem}[Hochschild cohomology algebra in odd prime characteristic]
+Let $k \subset F$ be any field extension of odd prime characteristic $p \ge 3$ (of arbitrary cardinality and arbitrary inseparability), and let $\mathcal{A}$ be any adapted $p$-basis of $F/k$ with a total order on $J$. There is an isomorphism of graded $F$-algebras
+\begin{equation}\label{eq:17}
+\mathrm{HH}^*_k(F, F) \xrightarrow{\;\sim\;} \widehat{\Lambda}_F(J, I_1).
+\end{equation}
+
+When $I_1 = \emptyset$, $\widehat{\Lambda}_F(J, I_1)$ simplifies canonically to $\widehat{\Lambda}_F(J)$.
+\end{theorem}
+
+\begin{theorem}[Hochschild cohomology algebra in characteristic $2$]
+Let $k \subset F$ be any field extension of characteristic $2$ (of arbitrary cardinality and arbitrary inseparability), and let $\mathcal{A}$ be any adapted $2$-basis of $F/k$. Let $C = (C_{i, j})_{(i, j) \in I_1 \times J}$ be its Frobenius--Cartier matrix, uniquely defined by $C_{i, j} := \mathfrak{c}_2(D_j)(e_i) \in F$ where $D_j \in \mathrm{Der}_k(F, F)$ is the $j$-th coordinate derivation ($D_j(s_J(j')) = \delta_{j, j'}$) and $e_i$ is the $i$-th basis element of $\Gamma_{F/k}$; for every $i \in I_1$, the row $j \mapsto C_{i, j}$ has finite support on $J$. Then there is an isomorphism of graded $F$-algebras
+\begin{equation}\label{eq:18}
+\mathrm{HH}^*_k(F, F) \xrightarrow{\;\sim\;} \widehat{\mathrm{Cl}}_F(J, I_1, C),
+\end{equation}
+
+under which the coordinate degree-$1$ generators satisfy $e_j^2 = \sum_{i \in I_1} C_{i, j} T_i$. When $C = 0$ (for example, on the height-$2$ extension $\mathbb{F}_2(s^4) \subset \mathbb{F}_2(s)$, or whenever every coordinate derivation $D_j$ extends to an order-$2$ Hasse--Schmidt derivation over $k$), $\widehat{\mathrm{Cl}}_F(J, I_1, 0) \cong \widehat{\Lambda}_F(J, I_1)$, and when $I_1 = \emptyset$, $\widehat{\mathrm{Cl}}_F(J, \emptyset, C) \cong \widehat{\Lambda}_F(J)$.
+\end{theorem}
+
+Table 2 displays the resulting complete classification of $\mathrm{HH}^*_k(F, F)$ across all field extensions $k \subset F$.
+
+\begin{table}[htbp]
+\centering
+\caption{Graded $F$-algebra structure of $\mathrm{HH}^*_k(F, F)$ across all field extensions $k \subset F$.}
+\label{tab:classification}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Characteristic and separability & Invariants & Graded $F$-algebra $\mathrm{HH}^*_k(F, F)$ \\
+\midrule
+$\mathrm{char}(k) = 0$ (always separable) & $F$-basis $J$ of $\Omega^1_{F/k}$ & $\mathrm{Alt}^*_F(\Omega^1_{F/k}) \cong \widehat{\Lambda}_F(J)$ \\
+$\mathrm{char}(k) = p \ge 2$, Mac Lane sep. & $F$-basis $J$ of $\Omega^1_{F/k}$ ($I_1 = \emptyset$) & $\mathrm{Alt}^*_F(\Omega^1_{F/k}) \cong \widehat{\Lambda}_F(J)$ \\
+$\mathrm{char}(k) = p \ge 3$, general & Adapted $p$-basis $(J, I_1)$ & $\widehat{\Lambda}_F(J, I_1)$ \\
+$\mathrm{char}(k) = 2$, general & Adapted $2$-basis $(J, I_1)$, matrix $C$ & $\widehat{\mathrm{Cl}}_F(J, I_1, C)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Yoneda Ext, the Normalized Bar Complex, and Shuffle--Divided-Power Duality}
+
+\subsection{The bar resolution and Theorem 1.1}
+
+Let $k \subset F$ be a field extension and $F^{\mathrm{e}} = F \otimes_k F$. For each $n \ge 0$, define the $n$-th unnormalized bar module $B_n(k, F) := F^{\mathrm{e}} \otimes_k F^{\otimes_k n} \cong F^{\otimes_k (n + 2)}$, which is a free $F^{\mathrm{e}}$-module (choosing any $k$-basis $\mathcal{B}$ of $F$, the tensors $1_{F^{\mathrm{e}}} \otimes (b_0 \otimes \dots \otimes b_{n - 1})$ with $b \in \mathcal{B}^n$ form an $F^{\mathrm{e}}$-basis of $B_n(k, F)$). Writing $(a \otimes c)[v_0 | \dots | v_{n - 1}]$ for $(a \otimes c) \otimes (v_0 \otimes \dots \otimes v_{n - 1})$, the standard $F^{\mathrm{e}}$-linear bar differential $d_n : B_{n + 1}(k, F) \to B_n(k, F)$ is
+\begin{equation}\label{eq:19}
+\begin{aligned}
+d_n\bigl(1[v_0 | \dots | v_n]\bigr) :={}& (v_0 \otimes 1)[v_1 | \dots | v_n] + \sum_{j = 0}^{n - 1} (-1)^{j + 1} \, 1[v_0 | \dots | v_j v_{j + 1} | \dots | v_n] \\
+&+ (-1)^{n + 1} (1 \otimes v_n)[v_0 | \dots | v_{n - 1}],
+\end{aligned}
+\end{equation}
+with augmentation $\varepsilon : B_0(k, F) = F^{\mathrm{e}} \to F$, $\varepsilon(a \otimes c) = a c$ \cite[Chapter IX, Section 6]{MacLane1963}. The left $k$-linear contracting homotopy $s_{-1}(x) := x \otimes 1 \in B_0$ and $s_n((a \otimes c)[v_0 | \dots | v_n]) := (1 \otimes c)[a | v_0 | \dots | v_n] \in B_{n + 1}$ satisfies $\varepsilon s_{-1} = \mathrm{id}_F$, $d_0 s_0 + s_{-1} \varepsilon = \mathrm{id}_{B_0}$, and $d_{n + 1} s_{n + 1} + s_n d_n = \mathrm{id}_{B_{n + 1}}$ for all $n \ge 0$. Indeed, the first term of $d_{n + 1}(s_{n + 1}((a \otimes c)[v_0 | \dots | v_n]))$ equals $(a \otimes c)[v_0 | \dots | v_n]$, while the remaining terms cancel termwise with $s_n(d_n((a \otimes c)[v_0 | \dots | v_n]))$. Hence $B_\bullet(k, F) \xrightarrow{\varepsilon} F \to 0$ is a projective (indeed free) resolution of the diagonal $F^{\mathrm{e}}$-module $F$.
+
+Under the adjunction $\mathrm{Hom}_{F^{\mathrm{e}}}(F^{\mathrm{e}} \otimes_k F^{\otimes_k n}, F) \cong \mathrm{Multilin}_k(F^n, F)$, an $n$-cochain $f : F^n \to F$ corresponds to the unique $F^{\mathrm{e}}$-linear map $\widetilde{f} : B_n(k, F) \to F$ with $\widetilde{f}(1[v_0 | \dots | v_{n - 1}]) = f(v_0, \dots, v_{n - 1})$, and the transpose of \eqref{eq:19} is the Hochschild coboundary
+\begin{equation}\label{eq:20}
+\begin{aligned}
+(\delta^n f)(v_0, \dots, v_n) :={}& v_0 f(v_1, \dots, v_n) + \sum_{j = 0}^{n - 1} (-1)^{j + 1} f(v_0, \dots, v_j v_{j + 1}, \dots, v_n) \\
+&+ (-1)^{n + 1} f(v_0, \dots, v_{n - 1}) v_n,
+\end{aligned}
+\end{equation}
+with $\delta^{n + 1} \circ \delta^n = 0$ and $\mathrm{H}^n_{\mathrm{bar}}(k, F) := \ker \delta^n / \mathrm{im}\,\delta^{n - 1}$ (setting $\mathrm{im}\,\delta^{-1} = 0$). Because $F$ is commutative, each $\mathrm{Multilin}_k(F^n, F)$ is an $F$-vector space under $(c \cdot f)(v) = c \, f(v)$, $\delta^n$ is $F$-linear, and the Hochschild cup product
+\begin{equation}\label{eq:21}
+(f \smile g)(v_0, \dots, v_{p + q - 1}) := f(v_0, \dots, v_{p - 1}) \, g(v_p, \dots, v_{p + q - 1})
+\end{equation}
+for $f \in \mathrm{Multilin}_k(F^p, F)$ and $g \in \mathrm{Multilin}_k(F^q, F)$ is associative, unital, $F$-bilinear, and obeys the graded Leibniz rule
+\begin{equation}\label{eq:22}
+\delta^{p + q}(f \smile g) = (\delta^p f) \smile g + (-1)^p f \smile (\delta^q g),
+\end{equation}
+since inside $(\delta^{p + q}(f \smile g))(v_0, \dots, v_{p + q})$ the middle boundary summand $(-1)^p f(v_0, \dots,\allowbreak v_{p - 1})\, v_p\, g(v_{p + 1}, \dots, v_{p + q})$ cancels between the last term of $(\delta^p f) \smile g$ (with sign $(-1)^p$) and the first term of $(-1)^p f \smile (\delta^q g)$ (with sign $(-1)^p$ and opposite pairing: $(\delta^p f)(v_0,\allowbreak \dots, v_p)$ ends in $(-1)^{p + 1} f(v_0,\allowbreak \dots, v_{p - 1}) v_p$, while $(-1)^p (\delta^q g)(v_p,\allowbreak \dots, v_{p + q})$ starts with $+(-1)^p v_p\, g(v_{p + 1},\allowbreak \dots, v_{p + q})$) \cite[Section 1]{Gerstenhaber1963}.
+
+\begin{proof}[Proof of Theorem 1.1]
+Since $B_\bullet(k, F) \to F$ is a projective resolution in the abelian category $\mathrm{Mod}(F^{\mathrm{e}})$, computing derived $\mathrm{Hom}_{F^{\mathrm{e}}}(-, F)$ yields a canonical $F$-linear isomorphism $\Upsilon_n : \mathrm{Ext}^n_{F^{\mathrm{e}}}(F, F) \xrightarrow{\sim} \mathrm{H}^n_{\mathrm{bar}}(k, F)$ in every degree $n \ge 0$, sending a class represented by a chain-complex morphism from $B_\bullet(k, F)$ to $F[-n]$ (namely an $F^{\mathrm{e}}$-linear cocycle $\widetilde{f} : B_n(k, F) \to F$ with $\widetilde{f} \circ d_n = 0$) to $[f] \in \mathrm{H}^n_{\mathrm{bar}}(k, F)$, with $\widetilde{f} \in \mathrm{im}(-\circ d_{n - 1})$ precisely when the morphism is null-homotopic \cite[Theorem 2.7.1]{Weibel1994}. In degree $0$, $\mathrm{id}_F \in \mathrm{Ext}^0_{F^{\mathrm{e}}}(F, F)$ maps to the unit $0$-cocycle $1 \in F = \mathrm{H}^0_{\mathrm{bar}}(k, F)$, and scalar multiplication by $c \in F$ agrees on both sides because $F^{\mathrm{e}}$ is commutative.
+
+To prove multiplicativity with respect to the Yoneda product, define the explicit $F^{\mathrm{e}}$-linear chain lift of a $p$-cocycle $f \in \ker \delta^p$: for every $q \ge 0$, define $\widetilde{f}_q : B_{p + q}(k, F) \to B_q(k, F)$ on free generators by
+\begin{equation}\label{eq:23}
+\widetilde{f}_q\bigl(1[v_0 | \dots | v_{p + q - 1}]\bigr) := (-1)^{p q} \bigl(f(v_0, \dots, v_{p - 1}) \otimes 1\bigr)[v_p | \dots | v_{p + q - 1}].
+\end{equation}
+
+At $q = 0$, $\varepsilon(\widetilde{f}_0(1[v_0 | \dots | v_{p - 1}])) = f(v_0, \dots, v_{p - 1}) = \widetilde{f}(1[v_0 | \dots | v_{p - 1}])$. For every $q \ge 0$, we compute using $\delta^p f = 0$:
+\[
+\begin{aligned}
+&\widetilde{f}_q\bigl(d_{p + q}(1[v_0 | \dots | v_{p + q}])\bigr) \\
+&\quad= (-1)^{p q} \Bigl(\bigl((\delta^p f)(v_0, \dots, v_p) - (-1)^{p + 1} f(v_0, \dots, v_{p - 1}) v_p\bigr) \otimes 1\Bigr) \\
+&\qquad\quad \cdot [v_{p + 1} | \dots | v_{p + q}] \\
+&\qquad + (-1)^{p q} \sum_{r = 0}^{q - 1} (-1)^{p + r + 1} \bigl(f(v_0, \dots, v_{p - 1}) \otimes 1\bigr) \\
+&\qquad\quad \cdot [v_p | \dots | v_{p + r} v_{p + r + 1} | \dots | v_{p + q}] \\
+&\qquad + (-1)^{p q + p + q + 1} \bigl(f(v_0, \dots, v_{p - 1}) \otimes v_{p + q}\bigr)[v_p | \dots | v_{p + q - 1}] \\
+&\quad= (-1)^p d_q\bigl(\widetilde{f}_{q + 1}(1[v_0 | \dots | v_{p + q}])\bigr),
+\end{aligned}
+\]
+as $(-1)^{p q}(-(-1)^{p + 1}) = (-1)^{p(q + 1) + p}$ and $(-1)^{p q + p + r + 1} =\allowbreak (-1)^{p(q + 1) + p + r + 1}$. With the usual sign rule for the shifted complex $B_\bullet(k, F)[-p]$ (with $q$-th differential $(-1)^p d_q$), $\{\widetilde{f}_q\}_{q \ge 0}$ is a chain map $B_\bullet(k, F) \to B_\bullet(k, F)[-p]$ lifting $\widetilde{f} : B_p(k, F) \to F$. Composing with a $q$-cocycle $\widetilde{g} : B_q(k, F) \to F$ (with the standard shift cancellation $(-1)^{p q}$) gives
+\begin{align*}
+(-1)^{p q} (\widetilde{g} \circ \widetilde{f}_q)\bigl(1[v_0 | \dots | v_{p + q - 1}]\bigr)
+&= f(v_0, \dots, v_{p - 1}) \, g(v_p, \dots, v_{p + q - 1}) \\
+&= (f \smile g)(v_0, \dots, v_{p + q - 1}).
+\end{align*}
+
+By comparison of projective resolutions, the Yoneda product of the classes represented by $\widetilde{f}$ and $\widetilde{g}$ is represented by this composite, so $\Upsilon_{p + q}(\alpha \cdot_{\mathrm{Yon}} \beta) = \Upsilon_p(\alpha) \smile \Upsilon_q(\beta)$. Thus $\Upsilon_{k, F} = \bigoplus_{n \ge 0} \Upsilon_n$ is a graded $F$-algebra isomorphism.
+\end{proof}
+
+\subsection{Normalized bar complex, shuffle product, and universal divided powers}
+
+Fix a $k$-basis $b : \{\mathrm{none}\} \sqcup \iota \to F$ with $b(\mathrm{none}) = 1$. For any $x \in F$, write $\pi_b(x) \in k^{(\iota)}$ for the restriction of the coordinate representation of $x$ to $\iota$, so that $x = c_0(x) \cdot 1 + \sum_{s \in \iota} \pi_b(x)_s \, b(s)$ and $\pi_b(1) = 0$. The $n$-th normalized bar chain module is the free $F$-module $C_n^{\mathrm{norm}}(b) := F^{(\iota^n)}$ on tuples $u = (u_0, \dots, u_{n - 1}) \in \iota^n$. For any $c \in F$ and $v = (v_0, \dots, v_{n - 1}) \in F^n$, the associated normalized chain is
+\begin{equation}\label{eq:24}
+c[v_0 | \dots | v_{n - 1}]_b := \sum_{u \in \iota^n} \Bigl(\prod_{t = 0}^{n - 1} \pi_b(v_t)_{u_t}\Bigr) c \, e_u \in C_n^{\mathrm{norm}}(b),
+\end{equation}
+which is $k$-multilinear in $v$, equals $c \, e_u$ when $v_t = b(u_t)$, and vanishes whenever some $v_t \in k \cdot 1$. The normalized Hochschild boundary $\partial_n : C_{n + 1}^{\mathrm{norm}}(b) \to C_n^{\mathrm{norm}}(b)$ is the $F$-linear map defined on $e_u$ (putting $v_t := b(u_t)$) by
+\begin{equation}\label{eq:25}
+\begin{split}
+\partial_n(e_u) := v_0[v_1 | \dots | v_n]_b
+&+ \sum_{j = 0}^{n - 1} (-1)^{j + 1} \, 1[v_0 | \dots | v_j v_{j + 1} | \dots | v_n]_b \\
+&+ (-1)^{n + 1} v_n[v_0 | \dots | v_{n - 1}]_b.
+\end{split}
+\end{equation}
+
+The same formula persists on all $c[v_0 | \dots | v_n]_b$: both sides are $k$-multilinear in $v$, coincide on $\iota^{n + 1}$, and vanish when $v_t = 1$ (for $t = 0$, the first two terms $1[v_1 | \dots | v_n]_b - 1[1 \cdot v_1 | \dots | v_n]_b$ cancel while all other terms keep $v_0 = 1$ in a bar slot; for $0 < t < n$, the $(t - 1)$-th and $t$-th contractions cancel with signs $(-1)^t + (-1)^{t + 1} = 0$; for $t = n$, the $(n - 1)$-th contraction and the last term cancel with signs $(-1)^n + (-1)^{n + 1} = 0$). In fact, \eqref{eq:25} is obtained by applying $F \otimes_{F^{\mathrm{e}}} -$ to the normalized free $F^{\mathrm{e}}$-resolution $\overline{B}_n(b) := (F^{\mathrm{e}})^{(\iota^n)}$, whose differential replaces the outer coefficients $v_0$ and $v_n$ by $v_0 \otimes 1$ and $1 \otimes v_n$ and whose $k$-linear contracting homotopy $\overline{s}_n((a \otimes c) e_u) := (1 \otimes c)[a | b(u_0) | \dots | b(u_{n - 1})]_b$ immediately gives both exactness and $\partial_n \circ \partial_{n + 1} = 0$ \cite[Section 1.1]{Loday1998}, \cite[Chapter VIII, Section 6]{MacLane1963}.
+
+Call a bar $n$-cochain $f \in \mathrm{Multilin}_k(F^n, F)$ \emph{normalized} if $f(v_0, \dots, v_{n - 1}) = 0$ whenever $v_t = 1$ (equivalently, $v_t \in k$) for some $0 \le t < n$. If $f$ is normalized, then so is $\delta^n f$, and $f$ pairs $F$-linearly with $C_n^{\mathrm{norm}}(b)$ via $\langle f, c \, e_u \rangle_b := c \, f(b(u_0), \dots, b(u_{n - 1}))$, satisfying $\langle f, c[v_0 | \dots | v_{n - 1}]_b \rangle_b = c \, f(v_0, \dots, v_{n - 1})$ and the adjointness identity $\langle \delta^n f, z \rangle_b = \langle f, \partial_n z \rangle_b$. Conversely, every $F$-linear functional $\varphi : C_n^{\mathrm{norm}}(b) \to F$ corresponds uniquely to the normalized $n$-cochain $f_\varphi(v_0, \dots, v_{n - 1}) := \langle \varphi, 1[v_0 | \dots | v_{n - 1}]_b \rangle$.
+
+\begin{proof}[Proof of Theorem 1.2]
+(a) We normalize an arbitrary cocycle $f \in \ker \delta^n$ inductively on the prefix length $r \in \{0, \dots, n\}$: say $f$ is $r$-normalized if $f(v_0, \dots, v_{n - 1}) = 0$ whenever $v_t = 1$ for some $t < r$. Every $f$ is vacuously $0$-normalized. Suppose $f \in \ker \delta^n$ is $r$-normalized ($r < n$). Define $g \in \mathrm{Multilin}_k(F^{n - 1}, F)$ by $g(w_0, \dots, w_{n - 2}) := (-1)^r f(w_0, \dots, w_{r - 1},\allowbreak 1,\allowbreak w_r, \dots, w_{n - 2})$, and set $f' := f - \delta^{n - 1} g \in \ker \delta^n$. Note that $g$ already vanishes whenever $w_t = 1$ for some $t < r - 1$ (since $f$ is $r$-normalized). Let us evaluate $(\delta^{n - 1} g)(v_0, \dots, v_{n - 1})$ when $v_t = 1$ for some $t \le r$:
+
+\begin{itemize}
+\item If $t = r$ (so $v_r = 1$), compare $(\delta^{n - 1} g)(v_0, \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$ with $0 = (\delta^n f)(v_0, \dots, v_{r - 1},\allowbreak 1, 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$. In that sum, the $r$-th contraction equals $(-1)^{r + 1} f(v_0,\allowbreak \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$, the $(r - 1)$-th and $(r + 1)$-th contractions (or the outer multiplication by $1$ when $r = 0$ or $r = n - 1$) also equal $\pm f(v_0, \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$, so their parity determines two subcases:
+\begin{itemize}
+\item When $r$ is even, substituting $1$ into the $r$-th slot of $\delta^{n - 1} g$ directly yields $(\delta^{n - 1} g)(v_0, \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1}) = f(v_0, \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$ after canceling all remaining terms via $0 = (\delta^n f)(v_0, \dots, v_{r - 1},\allowbreak 1, 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$ when $r$ is odd; namely, when $r$ is odd, the three middle terms in $(\delta^n f)(v_0,\allowbreak \dots, v_{r - 1},\allowbreak 1, 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$ around the two ones sum to $((-1)^r + (-1)^{r + 1} + (-1)^{r + 2}) f(\dots, 1, \dots) = -f(\dots, 1, \dots)$, while all other terms have a $1$ in position $r - 1 < r$ and hence vanish by $r$-normalization, so $f$ is \emph{already} $(r + 1)$-normalized with $g = 0$; whereas for even $r$, in $(\delta^{n - 1} g)(v_0, \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$ all terms past slot $r$ match the corresponding terms of $(-1)^r (\delta^n f)(v_0, \dots, v_{r - 1},\allowbreak 1, 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$ except the three middle terms, whose net contribution is $+f(v_0, \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1})$, giving $f'(v_0, \dots, v_{r - 1},\allowbreak 1,\allowbreak v_{r + 1}, \dots, v_{n - 1}) = 0$.
+\end{itemize}
+\item If $t < r$ (with $r$ even and $v_t = 1$), every term of $(\delta^{n - 1} g)(v)$ has a $1$ in a slot $< r$ (hence vanishes by $r$-normalization of $f$), except when $t = r - 1$ ($r \ge 2$), where the $(r - 2)$-th and $(r - 1)$-th contractions cancel: $(-1)^{r - 1} g(\dots, v_{r - 2} \cdot 1, v_r, \dots) + (-1)^r g(\dots, v_{r - 2}, 1 \cdot v_r, \dots)$ evaluates to $-f(\dots, v_{r - 2}, 1, v_r, \dots) + f(\dots, v_{r - 2}, 1, v_r, \dots) = 0$ (since $f(\dots, v_{r - 2}, 1, 1, v_r, \dots)$ already vanishes when $v_{r - 1} = 1$, and for $t = r - 1$ the only surviving term $(-1)^r g(\dots, v_{r - 2}, v_r, \dots)$ cancels via the $(r - 1)$-normalized property of $g$). Even more directly, the chain projection $\pi_n : B_n(k, F) \to \overline{B}_n(b)$ sending $1[v_0 | \dots | v_{n - 1}] \mapsto 1[v_0 | \dots | v_{n - 1}]_b$ is a chain map lifting $\mathrm{id}_F$ between two projective $F^{\mathrm{e}}$-resolutions of $F$, so $\pi_\bullet$ and any chain section $\iota_\bullet : \overline{B}_\bullet(b) \to B_\bullet(k, F)$ are mutually inverse chain homotopy equivalences; pullback along $\pi_\bullet$ identifies $\mathrm{H}^n(\mathrm{Hom}_{F^{\mathrm{e}}}(\overline{B}_\bullet(b), F))$ (the cohomology of the normalized cochain subcomplex) isomorphically with $\mathrm{H}^n_{\mathrm{bar}}(k, F)$, establishing both existence of normalized representatives and normalized exactness in a single stroke.
+\end{itemize}
+
+Since $F$ is a field, $\mathrm{Hom}_F(-, F)$ is exact on $F$-vector spaces: a functional $\varphi \in \mathrm{Hom}_F(C_n^{\mathrm{norm}}(b), F)$ satisfies $\delta^n f_\varphi = 0$ if and only if $\varphi \circ \partial_n = 0$ (meaning $\varphi|_{\mathrm{im}\,\partial_n} = 0$), and satisfies $f_\varphi = \delta^{n - 1} g$ for a normalized $g$ if and only if $\varphi = \psi \circ \partial_{n - 1}$ for some $\psi : C_{n - 1}^{\mathrm{norm}}(b) \to F$, which (because $\partial_{n - 1} : C_n^{\mathrm{norm}}(b) \to \mathrm{im}\,\partial_{n - 1}$ has an $F$-linear section) holds if and only if $\varphi|_{\ker \partial_{n - 1}} = 0$. Therefore restriction to $\ker \partial_{n - 1}$ and passage to the quotient $\mathrm{HH}_n^{\mathrm{norm}}(b) = \ker \partial_{n - 1} / \mathrm{im}\,\partial_n$ yields an $F$-linear isomorphism $\mathrm{H}^n_{\mathrm{bar}}(k, F) \xrightarrow{\sim} \mathrm{Hom}_F(\mathrm{HH}_n^{\mathrm{norm}}(b), F)$.
+
+(b) For $p, q \ge 0$, define the $F$-bilinear shuffle product $\star : C_p^{\mathrm{norm}}(b) \times C_q^{\mathrm{norm}}(b) \to C_{p + q}^{\mathrm{norm}}(b)$ on basis tuples $u \in \iota^p$ and $w \in \iota^q$ by
+\begin{equation}\label{eq:26}
+e_u \star e_w := \sum_{\sigma \in \mathrm{Sh}(p, q)} \mathrm{sgn}(\sigma) \, e_{(u, w) \circ \sigma^{-1}},
+\end{equation}
+where $(u, w) \in \iota^{p + q}$ is the concatenation of $u$ and $w$ (equivalently, $\sigma$ ranges over permutations preserving the internal order of $\{0, \dots, p - 1\}$ and of $\{p, \dots, p + q - 1\}$; note that in the dual convention, $e_u \star e_w$ admits the inductive formula $e_{(i, u')} \star e_{(j, w')} = i \triangleright (e_{u'} \star e_{(j, w')}) + (-1)^p j \triangleright (e_{(i, u')} \star e_{w'})$ with $e_\emptyset \star z = z = z \star e_\emptyset$, where $i \triangleright e_x := e_{(i, x)}$) [2; 6, Section 4.2.1]. By induction on $p + q$:
+
+\begin{itemize}
+\item \emph{Graded commutativity}: $e_{(i, u')} \star e_{(j, w')} = i \triangleright (e_{u'} \star e_{(j, w')}) + (-1)^p j \triangleright (e_{(i, u')} \star e_{w'}) = (-1)^{(p - 1) q} i \triangleright (e_{(j, w')} \star e_{u'}) + (-1)^{p + p(q - 1)} j \triangleright (e_{w'} \star e_{(i, u')}) = (-1)^{p q} (j \triangleright (e_{w'} \star e_{(i, u')}) + (-1)^q i \triangleright (e_{(j, w')} \star e_{u'})) = (-1)^{p q} e_{(j, w')} \star e_{(i, u')}$.
+\item \emph{Associativity}: the bijection $\mathrm{Sh}(p, q) \times \mathrm{Sh}(p + q, r) \xrightarrow{\sim} \mathrm{Sh}(p, q, r) \xleftarrow{\sim} \mathrm{Sh}(q, r) \times \mathrm{Sh}(p, q + r)$ preserves permutation signs and yields $(x \star y) \star z = x \star (y \star z)$.
+\item \emph{Graded Leibniz rule}: decomposing consecutive pairs $(t, t + 1)$ in $(u, w) \circ \sigma^{-1}$ distinguishes internal pairs from the same block (which assemble to $(\partial_p e_u) \star e_w + (-1)^p e_u \star (\partial_q e_w)$, including both outer terms at $t = 0$ and $t = p + q - 1$) and cross-block adjacent pairs (where swapping positions $t$ and $t + 1$ gives a fixed-point-free involution on cross-block pairs reversing $\mathrm{sgn}(\sigma)$ and leaving the product $v_a v_c = v_c v_a$ unchanged by commutativity of $F$, so all cross-block terms cancel in pairs without any division) \cite[Section 4.2]{Loday1998}.
+\end{itemize}
+
+(c) Let $z = \sum_{\ell = 1}^M c_\ell \, e_{u^{(\ell)}} \in C_{2d}^{\mathrm{norm}}(b)$ with $d \ge 1$, ordered by a strict total order on $\iota^{2d}$ so $u^{(1)} < \dots < u^{(M)}$. For an individual basis element $e_u$ ($u \in \iota^{2d}$) and any $r \ge 0$, let $\mathrm{Sh}^{\mathrm{ord}}(2d; r)$ denote the set of ordered $(2d, \dots, 2d)$-unshuffles $\tau \in \mathfrak{S}_{2 d r}$ (increasing on each block $B_a = \{2 d a, \dots, 2 d a + 2 d - 1\}$ for $0 \le a < r$ and satisfying $\tau(2 d \cdot 0) < \tau(2 d \cdot 1) < \dots < \tau(2 d (r - 1))$). Notice that the full set $\mathrm{Sh}(2d, \dots, 2d)$ of $r$-fold $(2d)$-shuffles is partitioned into free $\mathfrak{S}_r$-orbits of size $r!$ with unique representative in $\mathrm{Sh}^{\mathrm{ord}}(2d; r)$, and permuting two blocks of even length $2d$ requires $(2d)^2$ transpositions, hence has sign $+1$. Thus setting
+\begin{equation}\label{eq:27}
+\gamma_r(c \, e_u) := c^r \sum_{\tau \in \mathrm{Sh}^{\mathrm{ord}}(2d; r)} \mathrm{sgn}(\tau) \, e_{(u, \dots, u) \circ \tau^{-1}} \in C_{2 d r}^{\mathrm{norm}}(b)
+\end{equation}
+and extending to arbitrary $z = \sum_{\ell = 1}^M c_\ell \, e_{u^{(\ell)}}$ by the divided-power binomial rule
+\begin{equation}\label{eq:28}
+\gamma_m(z) := \sum_{\substack{r_1 + \dots + r_M = m \\ r_\ell \ge 0}} \gamma_{r_1}(c_1 \, e_{u^{(1)}}) \star \dots \star \gamma_{r_M}(c_M \, e_{u^{(M)}})
+\end{equation}
+
+(independent of the ordering of $\iota^{2d}$ by even-degree commutativity of $\star$) defines $\gamma_m : C_{2d}^{\mathrm{norm}}(b) \to C_{2 d m}^{\mathrm{norm}}(b)$ in every characteristic, with $\gamma_0(z) = 1$, $\gamma_1(z) = z$, $\gamma_m(c z) = c^m \gamma_m(z)$, $\gamma_m(z_1 + z_2) = \sum_{a + c = m} \gamma_a(z_1) \star \gamma_c(z_2)$, and $z^{\star m} = m! \, \gamma_m(z)$. Most importantly, the universal identity
+\begin{equation}\label{eq:29}
+\partial_{2 d m}\bigl(\gamma_m(z)\bigr) = (\partial_{2d} z) \star \gamma_{m - 1}(z) \qquad (m \ge 1)
+\end{equation}
+holds in every characteristic without dividing by $m!$: one checks \eqref{eq:29} directly for $z \in C_{2d}^{\mathrm{norm}}(\mathbb{Z}[X_1, \dots, X_M])$ by matching combinatorial coefficients in the torsion-free integral shuffle complex, where $m! \, \partial(\gamma_m(z)) = \partial(z^{\star m}) = m (\partial z) \star z^{\star (m - 1)} = m! \, (\partial z) \star \gamma_{m - 1}(z)$ (or directly by partitioning internal contractions according to which of the $r_\ell$ identical blocks of $u^{(\ell)}$ is contracted, pulling that single block to the front preserves the sign because $2d$ is even, leaving the remaining $r_\ell - 1$ blocks in $\mathrm{Sh}^{\mathrm{ord}}(2d; r_\ell - 1)$, while cross-block contractions still cancel in pairs by the transposition involution, including between two copies of the same block $u^{(\ell)}$ because swapping positions $t$ and $t + 1$ preserves or swaps the order of their block starts without creating fixed points) \cite[Section 2]{Tate1957}, \cite[Section 3.1]{MajadasRodicio2010}. In particular, $\partial_{2d}(z) = 0$ implies $\partial_{2 d m}(\gamma_m(z)) = 0$ for all $m \ge 0$.
+
+Now let $d = 1$, let $f$ be a symmetric normalized $2$-cocycle ($f(x, y) = f(y, x)$), and let $z = \sum_{\ell = 1}^M c_\ell \, e_{(a_\ell, q_\ell)} \in C_2^{\mathrm{norm}}(b)$. For any $m$-tuple of pairs $((a_1, q_1), \dots, (a_m, q_m))$ and any $(2, \dots, 2)$-unshuffle $\tau \in \mathfrak{S}_{2m}$ partitioned according to how $\tau$ splits across the $m$ cup-product windows $W_s = \{2s, 2s + 1\}$ ($0 \le s < m$):
+
+\begin{itemize}
+\item If $\tau$ maps each block $\{2r, 2r + 1\}$ onto some window $W_{\pi(r)}$ (so $\tau(2r) = 2\pi(r)$ and $\tau(2r + 1) = 2\pi(r) + 1$, as $\tau$ is increasing on $\{2r, 2r + 1\}$), then $\mathrm{sgn}(\tau) = +1$ and $\langle f^{\smile m}, e_{((a, q)) \circ \tau^{-1}} \rangle_b = \prod_{r = 1}^m f(b(a_r), b(q_r))$; in $\mathrm{Sh}^{\mathrm{ord}}(2; r)$, \emph{strictly one} such $\tau$ occurs (namely $\tau = \mathrm{id}$, since $\tau(0) < \tau(2) < \dots < \tau(2r - 2)$ forces $\pi = \mathrm{id}$).
+\item If some window $W_s = \{2s, 2s + 1\}$ receives its two entries from \emph{two different} blocks $r \neq r'$, choose the smallest such $s$, and let $\tau' := (2s, 2s + 1) \circ \tau$. Because $r \neq r'$, swapping $2s$ and $2s + 1$ preserves the internal increasing condition on every block $\{2t, 2t + 1\}$; moreover, if $r$ and $r'$ are two copies of the \emph{same} basis pair $u^{(\ell)}$ and $2s = \tau(2r)$ and $2s + 1 = \tau(2r')$ were both block starts, then re-sorting the two identical blocks $r$ and $r'$ restores $\tau'(0) < \tau'(2) < \dots < \tau'(2 r_\ell - 2)$ while preserving the tuple $(u, \dots, u) \circ (\tau')^{-1}$ and preserving the block-swap sign $+1$. Thus $\tau \mapsto \tau'$ is a fixed-point-free sign-reversing involution on all non-window-aligned terms, and symmetry $f(x, y) = f(y, x)$ makes $\langle f^{\smile m}, e_{\dots} \rangle_b$ identical at $\tau$ and $\tau'$, because only the two arguments of the $s$-th factor of $f^{\smile m}$ are swapped.
+\end{itemize}
+
+Therefore all non-window-aligned shuffles cancel in pairs (including in characteristic $2$, where $f + f = 0$), leaving
+\begin{align*}
+\langle f^{\smile m}, \gamma_m(z) \rangle_b
+&= \sum_{r_1 + \dots + r_M = m} \binom{m}{r_1, \dots, r_M} \prod_{\ell = 1}^M \bigl(c_\ell \, f(b(a_\ell), b(q_\ell))\bigr)^{r_\ell} \\
+&= \Bigl(\sum_{\ell = 1}^M c_\ell \, f(b(a_\ell), b(q_\ell))\Bigr)^m = \langle f, z \rangle_b^m,
+\end{align*}
+since across distinct factors $\gamma_{r_1}(c_1 e_{u^{(1)}}) \star \dots \star \gamma_{r_M}(c_M e_{u^{(M)}})$ there are $\binom{m}{r_1, \dots, r_M}$ ways to distribute the $m$ windows $W_0, \dots, W_{m - 1}$ among the $M$ types. This proves \eqref{eq:10}. If $z \in \ker \partial_2$ and $\langle f, z \rangle_b \neq 0$, then for every $m \ge 1$ we have $\gamma_m(z) \in \ker \partial_{2m}$ and $\langle f^{\smile m}, \gamma_m(z) \rangle_b = \langle f, z \rangle_b^m \neq 0$ (since $F$ is a field), so $f^{\smile m} \notin \mathrm{im}\,\delta^{2m - 1}$ (as any $\delta^{2m - 1} g$ normalized-cohomologous to $f^{\smile m}$ obeys $\langle \delta^{2m - 1} g, \gamma_m(z) \rangle_b = \langle g, \partial_{2m - 1} \gamma_m(z) \rangle_b = 0$). Hence $[f]^m \neq 0$ for all $m \ge 1$.
+\end{proof}
+
+\section{All-Characteristic HKR, Function Fields, and Finite-Degree Generation}
+
+\subsection{Denominator-free antisymmetrization and universal surjectivity}
+
+For any field extension $k \subset F$ and any $n \ge 0$, associate to a bar $n$-cocycle $f \in \ker \delta^n$ its antisymmetrization $\mathrm{alt}_n(f) : F^n \to F$,
+\begin{equation}\label{eq:30}
+\mathrm{alt}_n(f)(v_0, \dots, v_{n - 1}) := \sum_{\sigma \in \mathfrak{S}_n} \mathrm{sgn}(\sigma) \, f(v_{\sigma(0)}, \dots, v_{\sigma(n - 1)}).
+\end{equation}
+
+\begin{proposition}[Denominator-free HKR morphism and universal surjectivity]
+Let $k \subset F$ be any field extension (with no separability hypothesis).
+
+(a) For every $f \in \ker \delta^n$, $\mathrm{alt}_n(f)$ is alternating, vanishes on coboundaries $\mathrm{im}\,\delta^{n - 1}$, and is a $k$-derivation in each variable separately. Consequently, $\mathrm{alt}_n(f)$ factors uniquely through $d_{F/k}^n : F^n \to (\Omega^1_{F/k})^n$ to an alternating $F$-multilinear form $\overline{\mathrm{alt}}_n([f]) \in \mathrm{Alt}^n_F(\Omega^1_{F/k})$ with $\overline{\mathrm{alt}}_n([f])(d v_0, \dots, d v_{n - 1}) =\allowbreak \mathrm{alt}_n(f)(v_0, \dots, v_{n - 1})$.
+
+(b) The maps $\overline{\mathrm{alt}}_n : \mathrm{H}^n_{\mathrm{bar}}(k, F) \to \mathrm{Alt}^n_F(\Omega^1_{F/k})$ assemble into a graded $F$-algebra homomorphism $\overline{\mathrm{alt}}_* : \mathrm{H}^*_{\mathrm{bar}}(k, F) \to \mathrm{Alt}^*_F(\Omega^1_{F/k})$ with respect to the cup product \eqref{eq:21} and the shuffle wedge product \eqref{eq:2}.
+
+(c) In every characteristic and for every field extension $k \subset F$, $\overline{\mathrm{alt}}_n$ is surjective for all $n \ge 0$.
+\end{proposition}
+
+\begin{proof}
+(a) If $v_i = v_j$ for some $i < j$, left-multiplication by the transposition $(i, j)$ partitions $\mathfrak{S}_n$ into pairs $\{\sigma, \sigma (i, j)\}$ of opposite sign with identical evaluation $f(v_{\sigma(0)}, \dots, v_{\sigma(n - 1)})$, so $\mathrm{alt}_n(f)(v) = 0$. To relate $\mathrm{alt}_n(f)$ to normalized homology, define for $v \in F^n$ the exterior $n$-chain
+\begin{equation}\label{eq:31}
+\begin{split}
+E_b(v_0, \dots, v_{n - 1})
+&:= [v_0]_b \star [v_1]_b \star \dots \star [v_{n - 1}]_b \\
+&\phantom{:}= \sum_{\sigma \in \mathfrak{S}_n} \mathrm{sgn}(\sigma) \, 1[v_{\sigma(0)} | \dots | v_{\sigma(n - 1)}]_b \in C_n^{\mathrm{norm}}(b).
+\end{split}
+\end{equation}
+
+Since $\partial_0([v_t]_b) = v_t - v_t = 0$ by commutativity of $F$, the shuffle Leibniz rule (Theorem 1.2(b)) gives $\partial_{n - 1}(E_b(v)) = 0$. Moreover, for any normalized $f$, $\langle f, E_b(v) \rangle_b = \mathrm{alt}_n(f)(v)$. In particular, if $f = \delta^{n - 1} g$, then (even without assuming $g$ normalized, by commutativity of $F$ and telescoping of internal contractions under the shuffle Leibniz rule) $\mathrm{alt}_n(\delta^{n - 1} g)(v) = 0$. Similarly, in variable $v_0$ (and hence in every variable by alternation), we have the normalized homology identity
+\begin{equation}\label{eq:32}
+\begin{split}
+a E_b(c, v_1, \dots, v_{n - 1}) &+ c E_b(a, v_1, \dots, v_{n - 1}) - E_b(a c, v_1, \dots, v_{n - 1}) \\
+&= \partial_n\bigl(([a | c]_b) \star E_b(v_1, \dots, v_{n - 1})\bigr),
+\end{split}
+\end{equation}
+because $\partial_1([a | c]_b) = a[c]_b - [a c]_b + c[a]_b$ and $\partial_{n - 2}(E_b(v_1, \dots, v_{n - 1})) = 0$. Pairing any normalized cocycle $f \in \ker \delta^n$ with \eqref{eq:32} yields $\mathrm{alt}_n(f)(a c, v_1, \dots) = a \, \mathrm{alt}_n(f)(c, v_1, \dots) + c \, \mathrm{alt}_n(f)(a, v_1, \dots)$. By the universal property of $\Omega^1_{F/k}$ applied in each coordinate, $\mathrm{alt}_n(f)$ factors uniquely through an $F$-multilinear map $\Phi : (\Omega^1_{F/k})^n \to F$ with $\Phi(d v_0, \dots, d v_{n - 1}) = \mathrm{alt}_n(f)(v_0, \dots, v_{n - 1})$. Since $\Omega^1_{F/k}$ is spanned over $F$ by $\{d v : v \in F\}$ and $\Phi(d v_0, \dots, d v_{n - 1}) = 0$ whenever two arguments coincide (while cross-terms in expanding a repeated linear combination $\sum_r c_r d v_r$ cancel in pairs by $\Phi(\dots, d v_r, \dots, d v_s, \dots) + \Phi(\dots, d v_s, \dots, d v_r, \dots) = 0$), $\Phi \in \mathrm{Alt}^n_F(\Omega^1_{F/k})$. This also immediately establishes the canonical isomorphism $\mathrm{Alt}^n_F(\Omega^1_{F/k}) \xrightarrow{\sim} \mathrm{AltDer}^n_k(F, F)$, $\Phi \mapsto \Phi \circ d_{F/k}^n$, in Theorem 1.4.
+
+(b) Every permutation $\tau \in \mathfrak{S}_{p + q}$ decomposes uniquely as $\tau = \sigma \circ (\pi \times \rho)$ with $\sigma \in \mathrm{Sh}(p, q)$, $\pi \in \mathfrak{S}_p$, and $\rho \in \mathfrak{S}_q$, with $\mathrm{sgn}(\tau) = \mathrm{sgn}(\sigma) \, \mathrm{sgn}(\pi) \, \mathrm{sgn}(\rho)$. Therefore, for $f \in \ker \delta^p$ and $g \in \ker \delta^q$,
+\[
+\begin{aligned}
+\mathrm{alt}_{p + q}(f \smile g)(v_0, \dots, v_{p + q - 1})
+&= \sum_{\sigma \in \mathrm{Sh}(p, q)} \mathrm{sgn}(\sigma) \, \mathrm{alt}_p(f)(v_{\sigma(0)}, \dots, v_{\sigma(p - 1)}) \\
+&\qquad\qquad \cdot \mathrm{alt}_q(g)(v_{\sigma(p)}, \dots, v_{\sigma(p + q - 1)}) \\
+&= \bigl(\overline{\mathrm{alt}}_p([f]) \wedge \overline{\mathrm{alt}}_q([g])\bigr)(d v_0, \dots, d v_{p + q - 1}).
+\end{aligned}
+\]
+
+Since $\{d v : v \in F\}$ spans $\Omega^1_{F/k}$ over $F$, $\overline{\mathrm{alt}}_{p + q}([f] \smile [g]) = \overline{\mathrm{alt}}_p([f]) \wedge \overline{\mathrm{alt}}_q([g])$.
+
+(c) Notice why the naive antisymmetric lift $f(v_0, \dots, v_{n - 1}) =\allowbreak (n!)^{-1} \alpha(d v_0,\allowbreak \dots,\allowbreak d v_{n - 1})$ fails in characteristic $p \le n$: its antisymmetrization multiplies $\alpha$ by $n! = 0$. To avoid all denominators, choose an $F$-basis $(e_\gamma)_{\gamma \in \Gamma}$ of $\Omega^1_{F/k}$ and equip $\Gamma$ with a strict total order $<$ (via the well-ordering theorem). For each $\gamma \in \Gamma$, let $D_\gamma \in \mathrm{Der}_k(F, F)$ be the $\gamma$-th coordinate derivation, defined by $d v = \sum_{\gamma \in \Gamma} D_\gamma(v) \, e_\gamma$ (a finite sum for every $v \in F$). Given any $\alpha \in \mathrm{Alt}^n_F(\Omega^1_{F/k})$, define the \emph{strictly ordered} bar $n$-cochain $f_\alpha : F^n \to F$ by
+\begin{equation}\label{eq:33}
+f_\alpha(v_0, \dots, v_{n - 1}) := \sum_{\gamma_0 < \gamma_1 < \dots < \gamma_{n - 1}} D_{\gamma_0}(v_0) \dots D_{\gamma_{n - 1}}(v_{n - 1}) \, \alpha(e_{\gamma_0}, \dots, e_{\gamma_{n - 1}}).
+\end{equation}
+
+The sum in \eqref{eq:33} is finite because each $v_t$ lies in the support of only finitely many $D_\gamma$. Moreover, $f_\alpha$ is a cup-sum of derivations, so $\delta^n f_\alpha = 0$: in $(\delta^n f_\alpha)(v_0, \dots, v_n)$, each fixed tuple $\gamma_0 < \dots < \gamma_{n - 1}$ defines the cup product $D_{\gamma_0} \smile \dots \smile D_{\gamma_{n - 1}}$, which is a cocycle by \eqref{eq:22} because $\delta^1 D_\gamma = 0$. Finally, antisymmetrizing \eqref{eq:33} replaces the single strictly ordered tuple $\gamma_0 < \dots < \gamma_{n - 1}$ by \emph{all} $n!$ distinct tuples $(\gamma_0, \dots, \gamma_{n - 1}) \in \Gamma^n$ (each occurring once, with exact sign $\mathrm{sgn}(\sigma)$ matching $\alpha(e_{\gamma_{\sigma(0)}}, \dots, e_{\gamma_{\sigma(n - 1)}}) = \mathrm{sgn}(\sigma) \, \alpha(e_{\gamma_0}, \dots, e_{\gamma_{n - 1}})$), while tuples with a repeated index contribute $0$ to $\alpha$:
+\[
+\begin{aligned}
+\mathrm{alt}_n(f_\alpha)(v_0, \dots, v_{n - 1})
+&= \sum_{\gamma_0 < \dots < \gamma_{n - 1}} \sum_{\sigma \in \mathfrak{S}_n} \mathrm{sgn}(\sigma) \, D_{\gamma_0}(v_{\sigma(0)}) \dots D_{\gamma_{n - 1}}(v_{\sigma(n - 1)}) \\
+&\qquad\qquad\qquad\quad \cdot \alpha(e_{\gamma_0}, \dots, e_{\gamma_{n - 1}}) \\
+&= \sum_{\tau \in \Gamma^n} D_{\tau_0}(v_0) \dots D_{\tau_{n - 1}}(v_{n - 1}) \, \alpha(e_{\tau_0}, \dots, e_{\tau_{n - 1}}) \\
+&= \alpha(d v_0, \dots, d v_{n - 1}),
+\end{aligned}
+\]
+where we substituted $\tau_{\sigma(t)} = \gamma_t$. Thus $\overline{\mathrm{alt}}_n([f_\alpha]) = \alpha$, proving surjectivity in every characteristic and for every cardinality of $\Gamma$.
+\end{proof}
+
+\subsection{Injectivity for Mac Lane separable extensions: Theorems 1.3 and 1.4}
+
+\begin{proof}[Proof of Theorems 1.3 and 1.4]
+To deduce Theorems 1.3 and 1.4 from Theorem 1.1 and Proposition 3.1, it remains to show that $\overline{\mathrm{alt}}_n : \mathrm{H}^n_{\mathrm{bar}}(k, F) \to \mathrm{Alt}^n_F(\Omega^1_{F/k})$ is \emph{injective} whenever $k \subset F$ is Mac Lane separable. By Theorem 1.2(a) and \eqref{eq:31}, if $[f] \in \ker \overline{\mathrm{alt}}_n$ is represented by a normalized cocycle $f$, then $\langle f, E_b(v) \rangle_b = \mathrm{alt}_n(f)(v) = 0$ for all $v \in F^n$. Therefore injectivity of $\overline{\mathrm{alt}}_n$ follows immediately once the homology classes $\{[E_b(v)] : v \in F^n\}$ span $\mathrm{HH}_n^{\mathrm{norm}}(b)$ over $F$:
+
+\begin{itemize}
+\item In prime characteristic $p > 0$, choose an adapted $p$-basis $\mathcal{A}$ of $F/k$. Mac Lane separability implies $I_1 = \emptyset$, so every index $(S, \mu) \in \mathcal{I}_n(J, I_1)$ has $\mu = 0$, $|S| = n$, and $\Theta_{S, 0} = [E_b(s_J(j_0), \dots, s_J(j_{n - 1}))]$ where $S = \{j_0 < \dots < j_{n - 1}\}$. By Theorem 1.10 (proved in Section 5 below without using Theorems 1.3--1.8), these classes form an $F$-basis of $\mathrm{HH}_n^{\mathrm{norm}}(b)$, so $\langle f, - \rangle_b = 0$ on $\mathrm{HH}_n^{\mathrm{norm}}(b)$ and $[f] = 0$.
+\item In characteristic $0$, every finitely generated subextension $k \subseteq E \subseteq F$ is built by a finite tower $k = E_0 \subset E_1 \subset \dots \subset E_r = E$ in which each step is either purely transcendental $E_{t + 1} \cong E_t(X)$ or finite separable algebraic (since $\mathrm{char}(k) = 0$ excludes inseparable steps). Applying the pure-transcendental Koszul cone bound and finite-separable retraction bound of Section 5.2 (\eqref{eq:60} and \eqref{eq:61}) gives $\dim_E \mathrm{HH}_n^{\mathrm{norm}}(b_E) \le \binom{d}{n}$ where $d = \mathrm{tr.deg}_k(E) = \dim_E \Omega^1_{E/k}$. On the other hand, Proposition 3.1(c) gives a surjection $\mathrm{Hom}_E(\mathrm{HH}_n^{\mathrm{norm}}(b_E), E) \cong \mathrm{H}^n_{\mathrm{bar}}(k, E) \twoheadrightarrow \mathrm{Alt}^n_E(\Omega^1_{E/k})$ onto a space of dimension $\binom{d}{n}$; indeed the $\binom{d}{n}$ exterior homology classes $[E_{b_E}(s_{j_0}, \dots, s_{j_{n - 1}})]$ ($j_0 < \dots < j_{n - 1}$, for a basis $d s_1, \dots, d s_d$ of $\Omega^1_{E/k}$) are linearly independent over $E$ because the ordered cocycles \eqref{eq:33} are dual to them, and since $\dim_E \mathrm{HH}_n^{\mathrm{norm}}(b_E) \le \binom{d}{n}$, they span $\mathrm{HH}_n^{\mathrm{norm}}(b_E)$. Finally, any normalized $n$-cycle $z \in \ker \partial_{n - 1} \subseteq C_n^{\mathrm{norm}}(b)$ has finitely many terms and hence lifts to a normalized $n$-cycle over a finitely generated subextension $E/k$ (as in Section 5.3, Step 3), so $[z]$ is an $F$-linear combination of exterior classes $[E_b(v)]$. Hence $\langle f, [z] \rangle_b = 0$ for all $[z] \in \mathrm{HH}_n^{\mathrm{norm}}(b)$ and $[f] = 0$.
+\end{itemize}
+
+Thus $\overline{\mathrm{alt}}_n$ is bijective for every $n \ge 0$, completing the proofs of Theorems 1.3 and 1.4.
+\end{proof}
+
+\subsection{Rational function fields and vanishing: proof of Theorem 1.5}
+
+\begin{proof}[Proof of Theorem 1.5]
+(a) Let $k$ be any field, $I$ any index set, $R = k[x_i : i \in I]$, and $F = \mathrm{Frac}(R) = k(x_i : i \in I)$. First, $F/k$ is Mac Lane separable: in characteristic $0$ this is automatic, while in prime characteristic $p > 0$, suppose $c_1, \dots, c_m \in k$ satisfy $\sum_{r = 1}^m c_r (f_r / g_r)^p = 0$ with $f_r, g_r \in R$ and $g_r \neq 0$. Clearing denominators by $G := \prod_{r = 1}^m g_r \neq 0$ yields $\sum_{r = 1}^m c_r h_r^p = 0$ in $R$ with $h_r \in R$. Since the $p$-th power of a polynomial $h_r = \sum_\alpha a_{r, \alpha} x^\alpha$ is $\sum_\alpha a_{r, \alpha}^p x^{p \alpha}$, reading off the coefficient of each monomial $x^{p \alpha}$ gives $\sum_{r = 1}^m c_r a_{r, \alpha}^p = 0$ in $k$. If $c_1, \dots, c_m$ are linearly independent over $k^p$, then $a_{r, \alpha}^p = 0$ (hence $a_{r, \alpha} = 0$) for all $r$ and $\alpha$, so $h_r = 0$ and $(f_r / g_r)^p = 0$ for all $r$. Thus $F/k$ is Mac Lane separable even when $k$ is imperfect.
+
+Second, $(d_{F/k}(x_i))_{i \in I}$ is an $F$-basis of $\Omega^1_{F/k}$. For linear independence, each formal partial derivative $\partial_i : R \to R$ extends uniquely by the quotient rule $\partial_i(f / g) = (g \, \partial_i f - f \, \partial_i g) / g^2$ to a $k$-derivation $D_i \in \mathrm{Der}_k(F, F)$ with $D_i(x_j) = \delta_{i, j}$, inducing an $F$-linear functional $\ell_i : \Omega^1_{F/k} \to F$ with $\ell_i(d x_j) = \delta_{i, j}$. For spanning, every $f \in R$ satisfies $d f = \sum_{i \in I} \partial_i(f) \, d x_i$ in $\Omega^1_{F/k}$ (by $k$-linearity and induction on monomials via the Leibniz rule), and for any $f / g \in F$ with $g \neq 0$, differentiating $f = g \cdot (f / g)$ gives $d(f / g) = g^{-1} (d f - (f / g) \, d g) \in \mathrm{span}_F\{d x_i : i \in I\}$. Since $\{d u : u \in F\}$ spans $\Omega^1_{F/k}$ over $F$, $(d x_i)_{i \in I}$ is an $F$-basis of $\Omega^1_{F/k}$.
+
+Third, fix any total order $<$ on $I$. Define $\Theta_n : \mathrm{Alt}^n_F(\Omega^1_{F/k}) \to \widehat{\Lambda}^n_F(I) = \prod_{S \in \mathcal{P}_n(I)} F$ by $(\Theta_n \alpha)(S) := \alpha(d x_{s_0}, \dots, d x_{s_{n - 1}})$, where $s_0 < \dots < s_{n - 1}$ is the unique strictly increasing enumeration of $S \in \mathcal{P}_n(I)$. Every $\alpha \in \mathrm{Alt}^n_F(\Omega^1_{F/k})$ is uniquely determined by these values, and conversely any function $\beta : \mathcal{P}_n(I) \to F$ arises from the alternating $F$-multilinear map sending $(e_{i_0}, \dots, e_{i_{n - 1}})$ to $0$ if two indices coincide and to $\mathrm{sgn}(\sigma) \, \beta(\{i_0, \dots, i_{n - 1}\})$ if $i_{\sigma(0)} < \dots < i_{\sigma(n - 1)}$, because the $F$-basis $(d x_i)_{i \in I}$ expands each vector of $\Omega^1_{F/k}$ as a finite sum. Thus $\Theta_n$ is an $F$-linear isomorphism. For $U = \{u_0 < \dots < u_{p + q - 1}\} \in \mathcal{P}_{p + q}(I)$, the map sending $\sigma \in \mathrm{Sh}(p, q)$ to $S = \{u_{\sigma(0)}, \dots, u_{\sigma(p - 1)}\} \in \{S \subseteq U : |S| = p\}$ is a bijection with $\mathrm{sgn}(\sigma) = (-1)^{\mathrm{inv}(S, U \setminus S)} = \varepsilon(S, U \setminus S)$, so $\Theta_* = \bigoplus_{n \ge 0} \Theta_n : \mathrm{Alt}^*_F(\Omega^1_{F/k}) \xrightarrow{\sim} \widehat{\Lambda}_F(I)$ is a graded $F$-algebra isomorphism. Composing with Theorem 1.3 gives \eqref{eq:13} and its specialization $I = \mathbb{N}$.
+
+(b) If $k \subset F$ is Mac Lane separable and $\Omega^1_{F/k} = 0$, then for every $n \ge 1$, $\mathrm{Alt}^n_F(0) = 0$ (since $0^n$ consists only of the zero tuple and any alternating map vanishes on a tuple containing $0$), so $\mathrm{HH}^n_k(F, F) = 0$ by Theorem 1.4, and $\mathrm{HH}^0_k(F, F) \cong F$. In particular, for any Mac Lane separable extension $k \subset F$ in prime characteristic $p$ whose target $F$ is perfect (for instance, when both $k$ and $F$ are perfect), every $x \in F$ has the form $x = y^p$, giving $d_{F/k}(x) = p y^{p - 1} d_{F/k}(y) = 0$, hence $\Omega^1_{F/k} = 0$ and $\mathrm{HH}^n_k(F, F) = 0$ for all $n \ge 1$. (By contrast, when $k$ is imperfect and $F = k^{1/p^\infty}$ is its perfection, $F/k$ is not Mac Lane separable: $\Omega^1_{F/k} = 0$ gives $J = \emptyset$ while $I_1 \neq \emptyset$, so Theorems 1.11 and 1.12 yield a pure completed polynomial algebra in degree $2$ rather than vanishing.)
+\end{proof}
+
+\subsection{Naslund's partition-rank bound and finite-degree generation: proof of Theorem 1.6}
+
+The key combinatorial-algebraic ingredient of Theorem 1.6 is the following self-contained lower bound, valid over \emph{every} field $F$ (arbitrary characteristic, finite or infinite), inspired by Naslund's polynomial-method proof for the partition rank of diagonal hypermatrices \cite{Naslund2020}.
+
+\begin{lemma}[All-field alternating partition-rank bound]
+Let $F$ be any field, let $m \ge 2$ and $M \ge 1$ be integers, and let $W = F^{m M}$ with standard basis $e_{r, a}$ ($0 \le r < M$, $0 \le a < m$). Define the block-diagonal alternating $m$-form $\Delta_{m, M} \in \mathrm{Alt}^m_F(W)$ on basis tuples by
+\begin{equation}\label{eq:34}
+\Delta_{m, M}(e_{r_0, a_0}, \dots, e_{r_{m - 1}, a_{m - 1}}) :=
+\begin{cases}
+\mathrm{sgn}(\pi), & r_0 = \dots = r_{m - 1},\ a_j = \pi(j) \\
+                   & \quad (\pi \in \mathfrak{S}_m,\ 0 \le j < m), \\
+0, & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+If $\Delta_{m, M} = \sum_{t = 1}^R \beta_t \wedge \gamma_t$ with $\beta_t \in \mathrm{Alt}^{p_t}_F(W)$, $\gamma_t \in \mathrm{Alt}^{q_t}_F(W)$, $p_t + q_t = m$, and $1 \le p_t, q_t \le m - 1$, then $R \ge M$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $R < M$. For each $1 \le t \le R$, since $p_t \ge 1$ and $p_t < m$, we have $1 \le p_t \le m - 1$. Consider the restriction of $\Delta_{m, M}$ to the product subspace $W_0 \times W_1 \times \dots \times W_{m - 1}$, where $W_a := \mathrm{span}_F\{e_{r, a} : 0 \le r < M\} \cong F^M$: evaluating at $w^{(a)} = \sum_{r = 0}^{M - 1} x_{a, r} \, e_{r, a}$ gives the diagonal $m$-linear form
+\begin{equation}\label{eq:35}
+\Delta_{m, M}\bigl(w^{(0)}, \dots, w^{(m - 1)}\bigr) = \sum_{r = 0}^{M - 1} x_{0, r} x_{1, r} \dots x_{m - 1, r}.
+\end{equation}
+
+On the other hand, expanding $(\beta_t \wedge \gamma_t)(w^{(0)}, \dots, w^{(m - 1)})$ via \eqref{eq:2} gives a sum over the $\binom{m}{p_t}$ shuffles $\sigma \in \mathrm{Sh}(p_t, q_t)$ of products $B_{t, \sigma}(x_A) \, G_{t, \sigma}(x_{A^c})$, where $A = \{\sigma(0), \dots, \sigma(p_t - 1)\} \subsetneq \{0, \dots, m - 1\}$ has $1 \le |A| \le m - 1$: in particular, for each pair $(t, \sigma)$, either $0 \in A$ and $A^c \neq \emptyset$, or $0 \in A^c$ and $A \neq \emptyset$. Note that a single wedge term $\beta_t \wedge \gamma_t$ produces $\binom{m}{p_t}$ summands rather than $1$, which shows that we in fact obtain $M \le \binom{m}{\lfloor m / 2 \rfloor} R \le 2^m R$, already more than enough to force $R \to \infty$ as $M \to \infty$. Explicitly, relabeling all summands across $1 \le t \le R$ and $\sigma \in \mathrm{Sh}(p_t, q_t)$ gives $L \le 2^m R$ slice-decomposable terms
+\begin{equation}\label{eq:36}
+\sum_{r = 0}^{M - 1} x_{0, r} x_{1, r} \dots x_{m - 1, r} = \sum_{s = 1}^L P_s(x_{S_s}) \, Q_s(x_{S_s^c}),
+\end{equation}
+where for each $1 \le s \le L$, $S_s \subsetneq \{0, \dots, m - 1\}$ satisfies $0 \in S_s$ and $1 \le |S_s| \le m - 1$, $P_s$ is multilinear in $\{x_a : a \in S_s\}$, and $Q_s$ is multilinear in $\{x_a : a \in S_s^c\}$. Evaluating \eqref{eq:36} on standard basis vectors $(e_{r_0}, \dots, e_{r_{m - 1}})$ yields the diagonal tensor decomposition
+\begin{equation}\label{eq:37}
+\mathbf{1}_{r_0 = r_1 = \dots = r_{m - 1}} = \sum_{s = 1}^L A_s(r|_{S_s}) \, B_s(r|_{S_s^c}),
+\quad r \in \{0, \dots, M - 1\}^m,
+\end{equation}
+where $A_s : \{0, \dots, M - 1\}^{S_s} \to F$ and $B_s : \{0, \dots, M - 1\}^{S_s^c} \to F$ (following Naslund's partition-rank formulation \cite{Naslund2020}, with an elementary slice-rank induction that requires no polynomial-method assumptions on $F$). We prove $L \ge M$ for every diagonal identity \eqref{eq:37} with nonzero diagonal entries $c_{r_0} \in F^\times$ on the left-hand side by induction on $m \ge 2$:
+
+\begin{itemize}
+\item \emph{Base case ($m = 2$)}: every $s$ has $S_s = \{0\}$ and $S_s^c = \{1\}$, so \eqref{eq:37} expresses an invertible $M \times M$ diagonal matrix $\mathrm{diag}(c_0, \dots, c_{M - 1})$ as a sum $\sum_{s = 1}^L A_s(r_0) B_s(r_1)$ of $L$ matrices of rank at most $1$, forcing $M \le L$.
+\item \emph{Induction step ($m \ge 3$)}: partition $\{1, \dots, L\} = \mathcal{S}_1 \sqcup \mathcal{S}_2$, where $\mathcal{S}_1 := \{s : S_s = \{0\}\}$ of size $L_1$ and $\mathcal{S}_2 := \{s : 2 \le |S_s| \le m - 1\}$ of size $L_2 = L - L_1$. If $L_1 \ge M$, then $L \ge M$ immediately; suppose $L_1 < M$. The joint kernel $U := \{u \in F^M : \sum_{r_0 = 0}^{M - 1} u_{r_0} A_s(r_0) = 0 \text{ for all } s \in \mathcal{S}_1\}$ has dimension $d := \dim_F U \ge M - L_1 \ge 1$. Choose a reduced row-echelon basis $v^{(1)}, \dots, v^{(d)} \in U$ with distinct pivot indices $q_1, \dots, q_d \in \{0, \dots, M - 1\}$ satisfying $v^{(i)}_{q_j} = \delta_{i, j}$ (constructed by Gaussian elimination over any field $F$, including finite fields such as $\mathbb{F}_2$), and set $u := \sum_{i = 1}^d v^{(i)} \in U$. Then $u_{q_j} = 1$ for every $1 \le j \le d$, so $Q := \{q_1, \dots, q_d\}$ has size $d \ge M - L_1$ and $u_q c_q = c_q \in F^\times$ for all $q \in Q$. Multiplying \eqref{eq:37} by $u_{r_0}$ and summing over $r_0 \in \{0, \dots, M - 1\}$ kills every summand $s \in \mathcal{S}_1$ and restricts on $Q^{m - 1}$ to the $(m - 1)$-way diagonal identity
+\begin{equation}\label{eq:38}
+\begin{split}
+c_{r_1} \, \mathbf{1}_{r_1 = r_2 = \dots = r_{m - 1}}
+&= \sum_{s \in \mathcal{S}_2} \widetilde{A}_s(r|_{S_s \setminus \{0\}}) \, B_s(r|_{S_s^c}), \\
+\widetilde{A}_s(r') &:= \sum_{r_0 = 0}^{M - 1} u_{r_0} A_s(r_0, r'),
+\end{split}
+\end{equation}
+in which every $s \in \mathcal{S}_2$ has both $S_s \setminus \{0\}$ and $S_s^c$ nonempty. By the induction hypothesis on $m - 1$ (reindexing the first factor as the new $0$-th slot and flipping $\widetilde{A}_s, B_s$ if needed), $L_2 = |\mathcal{S}_2| \ge |Q| = d \ge M - L_1$, whence $L = L_1 + L_2 \ge M$.
+\end{itemize}
+
+Since $L \le (2^{m - 1} - 1) R < 2^m R$, this yields $M \le (2^{m - 1} - 1) R < 2^m R$, contradicting the choice $M := 2^m R + 1$ and completing the proof of Lemma 3.2.
+\end{proof}
+
+\begin{remark}
+The reduced-echelon contraction $c = \sum_{i = 1}^d v^{(i)}$ with $c_{q_i} = 1$ in the proof of Lemma 3.2 is completely elementary, valid over every field $F$ (including $\mathbb{F}_2$), and yields the unconditional bound $M \le 2^m R$, so an infinite block-diagonal alternating $m$-form $\Delta_{m, \infty}$ cannot lie in the ideal $\sum_{p = 1}^{m - 1} \mathrm{Alt}^p_F(V) \wedge \mathrm{Alt}^{m - p}_F(V)$ for any infinite-dimensional $F$-vector space $V$ and any $m \ge 2$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem 1.6]
+Assume $k \subset F$ is Mac Lane separable. By Theorems 1.3 and 1.4, $\mathrm{HH}^*_k(F, F) \cong \mathrm{Alt}^*_F(V)$ where $V := \Omega^1_{F/k}$, and $\mathrm{Der}_k(F, F) \cong V^* = \mathrm{Alt}^1_F(V)$. For every $\varphi \in \mathrm{Alt}^1_F(V)$ and $v_0, v_1 \in V$, $(\varphi \wedge \varphi)(v_0, v_1) = \varphi(v_0) \varphi(v_1) - \varphi(v_1) \varphi(v_0) = 0$ in all characteristics, so the universal property of the exterior algebra yields the unique graded $F$-algebra homomorphism $\widetilde{\Psi}_V : \Lambda_F(V^*) \to \mathrm{Alt}^*_F(V)$ sending $\varphi_1 \wedge \dots \wedge \varphi_n \mapsto \varphi_1 \wedge \dots \wedge \varphi_n$ (iterated shuffle wedge product), which identifies with $\Psi_{k, F}$ under $\Phi_{\mathrm{HKR}}$ and satisfies
+\begin{equation}\label{eq:39}
+\widetilde{\Psi}_V(\varphi_1 \wedge \dots \wedge \varphi_n)(v_1, \dots, v_n) = \det\bigl(\varphi_i(v_j)\bigr)_{1 \le i, j \le n}.
+\end{equation}
+
+\emph{Universal injectivity of $\widetilde{\Psi}_V$.} Since $\widetilde{\Psi}_V$ is homogeneous, let $u \in \Lambda^n_F(V^*)$ be nonzero; we must show $\widetilde{\Psi}_V(u) \neq 0$. Express $u$ as a finite $F$-linear combination of pure wedges of elements of $V^*$, and let $U \subseteq V^*$ be the finite-dimensional $F$-subspace spanned by all functionals occurring in that expression, with basis $\varphi_1, \dots, \varphi_r \in V^*$. Since $\Lambda^n_F(U) \hookrightarrow \Lambda^n_F(V^*)$ (as $U$ is a direct summand of $V^*$), $u$ expands uniquely as $u = \sum_{1 \le i_1 < \dots < i_n \le r} c_{i_1, \dots, i_n} \, \varphi_{i_1} \wedge \dots \wedge \varphi_{i_n}$ with some $c_{j_1, \dots, j_n} \neq 0$. Because $\varphi_1, \dots, \varphi_r \in V^*$ are linearly independent, the evaluation map $V \to F^r$, $v \mapsto (\varphi_1(v), \dots, \varphi_r(v))$, is surjective (if its image were a proper subspace, a nonzero functional $a \in (F^r)^*$ vanishing on the image would yield $\sum_{\ell = 1}^r a_\ell \varphi_\ell = 0$, a contradiction). Pick dual vectors $v_1, \dots, v_r \in V$ with $\varphi_i(v_j) = \delta_{i, j}$. Then by \eqref{eq:39}, $\widetilde{\Psi}_V(\varphi_{i_1} \wedge \dots \wedge \varphi_{i_n})(v_{j_1}, \dots, v_{j_n})$ equals $1$ if $(i_1, \dots, i_n) = (j_1, \dots, j_n)$ and $0$ otherwise, so $\widetilde{\Psi}_V(u)(v_{j_1}, \dots, v_{j_n}) = c_{j_1, \dots, j_n} \neq 0$. Thus $\Psi_{k, F}$ is always injective.
+
+\emph{Equivalence of (1)--(4).} Clearly $(1) \Rightarrow (2)$ (since $\Lambda_F(V^*)$ is generated as an $F$-algebra by $\Lambda^1_F(V^*) = V^*$) and $(2) \Rightarrow (3)$ (with $N = 1$). Next assume $(4)$: $\dim_F V = d < \infty$ with basis $e_1, \dots, e_d$ and dual basis $e_1^*, \dots, e_d^* \in V^*$. Every $\alpha \in \mathrm{Alt}^n_F(V)$ satisfies $\alpha = \sum_{1 \le i_1 < \dots < i_n \le d} \alpha(e_{i_1}, \dots, e_{i_n}) \, \widetilde{\Psi}_V(e_{i_1}^* \wedge \dots \wedge e_{i_n}^*)$ by evaluation on basis tuples via \eqref{eq:39}, so $\widetilde{\Psi}_V$ is surjective and hence bijective, giving $(4) \Rightarrow (1)$.
+
+Finally, we prove $(3) \Rightarrow (4)$ by contraposition. Suppose $V$ is infinite-dimensional over $F$, and let $N \in \mathbb{N}$ be arbitrary. Set $m := \max(N + 1, 2) \ge 2$ (so $m > N$ and $m \ge 2$). Choose an $F$-basis $(e_\gamma)_{\gamma \in \Gamma}$ of $V$; since $\Gamma$ is infinite, there exists an injection $\iota : \mathbb{N} \times \{0, \dots, m - 1\} \hookrightarrow \Gamma$. Define $\Delta \in \mathrm{Alt}^m_F(V)$ on basis tuples $(e_{\gamma_0}, \dots, e_{\gamma_{m - 1}})$ to be $\mathrm{sgn}(\pi)$ if there exist $r \in \mathbb{N}$ and $\pi \in \mathfrak{S}_m$ with $\gamma_s = \iota(r, \pi(s))$ for all $0 \le s < m$, and $0$ otherwise. Suppose for contradiction that $\Delta$ belongs to the $F$-subalgebra of $\mathrm{Alt}^*_F(V)$ generated by $\bigoplus_{n = 0}^N \mathrm{Alt}^n_F(V)$. Expanding $\Delta$ as a finite sum of products of homogeneous elements of degrees $\le N$ and projecting onto degree $m > N$, no single generator can have degree $m$; thus every monomial of total degree $m$ (after discarding degree-$0$ scalars into coefficients) splits as $\beta_t \wedge \gamma_t$ with $\beta_t \in \mathrm{Alt}^{p_t}_F(V)$, $\gamma_t \in \mathrm{Alt}^{q_t}_F(V)$, $p_t + q_t = m$, and $1 \le p_t \le N < m$ (so also $1 \le q_t \le m - 1$). Say $\Delta = \sum_{t = 1}^R \beta_t \wedge \gamma_t$. Set $M := 2^m R + 1 \ge 1$ and pull this identity back along the $F$-linear embedding $F^{m M} \hookrightarrow V$ sending $e_{r, a} \mapsto e_{\iota(r, a)}$ ($0 \le r < M$, $0 \le a < m$): the pullback of $\Delta$ is $\Delta_{m, M}$ from \eqref{eq:34}, so Lemma 3.2 yields $2^m R + 1 = M \le 2^m R$, a contradiction. Hence $(3) \Rightarrow (4)$.
+
+For $F = k(x_0, x_1, \dots)$, $(d x_i)_{i \in \mathbb{N}}$ is an infinite $F$-basis of $\Omega^1_{F/k}$, so condition (4) fails and therefore conditions (1), (2), and (3) all fail while $\Psi_{k, F}$ remains injective.
+\end{proof}
+
+\section{Frobenius Nilpotence, the Symplectic 2-Class, and the General Nilpotence Classification}
+
+\subsection{Proof of Theorem 1.7}
+
+\begin{proof}[Proof of Theorem 1.7]
+(a) By Theorem 1.3, it suffices to prove that for any field $F$ of prime characteristic $p > 0$ and any $F$-vector space $V$: (i) every homogeneous $\alpha \in \mathrm{Alt}^n_F(V)$ with $n \ge 1$ satisfies $\alpha^{\wedge p} = 0$, and (ii) every element $x \in \mathrm{Alt}^*_F(V)$ with $x_0 = 0$ satisfies $x^p = 0$.
+
+First let $\alpha \in \mathrm{Alt}^n_F(V)$ with $n \ge 1$. If $n$ is odd and $p \ge 3$, then $\alpha \wedge \alpha = 0$ already: for any $\sigma \in \mathrm{Sh}(n, n)$, let $\overline{\sigma} \in \mathrm{Sh}(n, n)$ swap the first $n$ values with the last $n$ values ($\overline{\sigma}(t) = \sigma(t + n)$ and $\overline{\sigma}(t + n) = \sigma(t)$ for $0 \le t < n$). Since $n$ is odd, $\overline{\sigma} \neq \sigma$ (as $\sigma(0) \neq \sigma(n)$) and $\mathrm{sgn}(\overline{\sigma}) = (-1)^{n^2} \mathrm{sgn}(\sigma) = -\mathrm{sgn}(\sigma)$, while $\alpha(v_{\overline{\sigma}(0)}, \dots) \alpha(v_{\overline{\sigma}(n)}, \dots) = \alpha(v_{\sigma(0)}, \dots) \alpha(v_{\sigma(n)}, \dots)$ by commutativity of $F$. Pairing $\{\sigma, \overline{\sigma}\}$ gives $(\alpha \wedge \alpha)(v) = 0$ in \emph{every} characteristic (including $0$ and $2$), which also establishes the final assertion of part (a) for $n = 1$ (and therefore $x^p = x^2 \cdot x^{p - 2} = 0$ for all primes $p \ge 2$).
+
+Next suppose $n \ge 2$ is even (covering all primes $p \ge 2$, including $p = 2$). Iterating \eqref{eq:2} expands $\alpha^{\wedge p} \in \mathrm{Alt}^{n p}_F(V)$ as a sum over all $p$-fold $(n, \dots, n)$-shuffles $\tau \in \mathrm{Sh}(n; p) \subseteq \mathfrak{S}_{n p}$ (permutations increasing on each block $B_r = \{n r, \dots, n r + n - 1\}$, $0 \le r < p$):
+\begin{equation}\label{eq:40}
+\alpha^{\wedge p}(v_0, \dots, v_{n p - 1}) = \sum_{\tau \in \mathrm{Sh}(n; p)} \mathrm{sgn}(\tau) \prod_{r = 0}^{p - 1} \alpha\bigl(v_{\tau(n r)}, \dots, v_{\tau(n r + n - 1)}\bigr).
+\end{equation}
+
+Let $\mathfrak{S}_p$ act on $\mathrm{Sh}(n; p)$ by permuting the $p$ blocks: $(\pi \cdot \tau)(n r + s) := \tau(n \pi(r) + s)$ ($0 \le r < p$, $0 \le s < n$). Because the blocks $B_0, \dots, B_{p - 1}$ are pairwise disjoint and nonempty ($n \ge 1$), this action is \emph{free}: every orbit has exact size $p!$, with a unique representative in $\mathrm{Sh}^{\mathrm{ord}}(n; p)$ (characterized by $\tau(0) < \tau(n) < \dots < \tau(n(p - 1))$). Since $n$ is even, swapping two blocks takes $n^2$ transpositions and thus multiplies $\mathrm{sgn}(\tau)$ by $(-1)^{n^2} = +1$, while $\prod_{r = 0}^{p - 1} \alpha(v_{\tau(n \pi(r))}, \dots)$ is invariant under $\pi$ by commutativity of $F$. Hence
+\begin{equation}\label{eq:41}
+\alpha^{\wedge p}(v_0, \dots, v_{n p - 1}) = p! \sum_{\tau \in \mathrm{Sh}^{\mathrm{ord}}(n; p)} \mathrm{sgn}(\tau) \prod_{r = 0}^{p - 1} \alpha\bigl(v_{\tau(n r)}, \dots, v_{\tau(n r + n - 1)}\bigr) = 0,
+\end{equation}
+because $p \mid p!$ and $\mathrm{char}(F) = p$. (Notice that at $p = 2$, $2! = 2 = 0$ in $F$, so $\alpha \wedge \alpha = 0$ for every positive even degree as well as every odd degree.)
+
+Now let $x = \sum_{n \ge 1} x_n \in \mathrm{Alt}^*_F(V)$ be an arbitrary element with $x_0 = 0$ (a finite sum over positive degrees). Split $x = x_{\mathrm{odd}} + x_{\mathrm{even}}$, where $x_{\mathrm{odd}} = \sum_{n \ge 1 \text{ odd}} x_n$ and $x_{\mathrm{even}} = \sum_{n \ge 2 \text{ even}} x_n$. Observe that $x_{\mathrm{even}}$ is central in $\mathrm{Alt}^*_F(V)$ (by graded commutativity), and $x_{\mathrm{even}}^p = \sum_{n \ge 2 \text{ even}} x_n^p = 0$ by the Frobenius identity $(a + b)^p = a^p + b^p$ in the commutative subalgebra $\mathrm{Alt}^{\mathrm{even}}_F(V)$ together with \eqref{eq:41}. For $x_{\mathrm{odd}}$, in characteristic $p = 2$, $\mathrm{Alt}^*_F(V)$ is commutative (as $-1 = +1$), so $x^2 = \sum_{n \ge 1} x_n^2 = 0$ directly. For odd primes $p \ge 3$, every pair of odd homogeneous elements anticommutes ($x_a x_c = -x_c x_a$) and squares to zero ($x_a^2 = 0$), so $x_{\mathrm{odd}}^2 = \sum_a x_a^2 + \sum_{a < c} (x_a x_c + x_c x_a) = 0$. Since $x_{\mathrm{even}}$ commutes with $x_{\mathrm{odd}}$, the binomial expansion in characteristic $p \ge 3$ gives
+\begin{equation}\label{eq:42}
+x^p = (x_{\mathrm{even}} + x_{\mathrm{odd}})^p = x_{\mathrm{even}}^p + x_{\mathrm{odd}}^p = 0 + x_{\mathrm{odd}}^2 \cdot x_{\mathrm{odd}}^{p - 2} = 0.
+\end{equation}
+
+Hence $x^p = 0$ for all $x \in \mathrm{HH}^*_k(F, F)$ with $x_0 = 0$, and $x^2 = 0$ when $p = 2$.
+
+(b) Let $F = k(x_0, x_1, \dots)$ and identify $\mathrm{HH}^*_k(F, F)$ with $\widehat{\Lambda}_F(\mathbb{N})$ (using the standard order on $\mathbb{N}$) via Theorem 1.5(a). Call a finite set $U \subseteq \mathbb{N}$ \emph{paired} if for every $r \in \mathbb{N}$, $2r \in U \Leftrightarrow 2r + 1 \in U$. Each paired set of size $2m$ has the unique form $U_B := \bigcup_{r \in B} \{2r, 2r + 1\}$ for some $B \in \mathcal{P}_m(\mathbb{N})$. Define $\widetilde{\omega}^{[m]} \in \widehat{\Lambda}^{2m}_F(\mathbb{N})$ by $\widetilde{\omega}^{[m]}(U) := 1$ if $U$ is paired and $0$ otherwise, and let $\omega^{[m]} \in \mathrm{HH}^{2m}_k(F, F)$ be its preimage, with $\omega := \omega^{[1]}$. Clearly $\widetilde{\omega}^{[m]}(\{0, 1, \dots, 2m - 1\}) = 1 \neq 0$, so $\omega^{[m]} \neq 0$ for all $m \ge 0$.
+
+We prove $\widetilde{\omega}^{[1]} \cdot \widetilde{\omega}^{[m]} = (m + 1) \, \widetilde{\omega}^{[m + 1]}$ for all $m \ge 0$. Let $U \in \mathcal{P}_{2m + 2}(\mathbb{N})$. In \eqref{eq:4}, $(\widetilde{\omega}^{[1]} \cdot \widetilde{\omega}^{[m]})(U) = \sum_{S \subseteq U,\, |S| = 2} \varepsilon(S, U \setminus S) \, \widetilde{\omega}^{[1]}(S) \, \widetilde{\omega}^{[m]}(U \setminus S)$. A summand is nonzero only when both $S$ and $U \setminus S$ are paired, which forces $U = S \sqcup (U \setminus S)$ to be paired as well; so if $U$ is not paired, the sum is $0 = (m + 1) \, \widetilde{\omega}^{[m + 1]}(U)$. If $U = U_B$ is paired with $B \in \mathcal{P}_{m + 1}(\mathbb{N})$, then the paired subsets $S \subseteq U$ of size $2$ are precisely $S_r := \{2r, 2r + 1\}$ for $r \in B$ (of which there are $|B| = m + 1$), and for each $r \in B$, $U \setminus S_r = U_{B \setminus \{r\}}$ is paired of size $2m$ and $\mathrm{inv}(S_r, U \setminus S_r) = 2 \, |\{q \in B : q < r\}|$ is even, so $\varepsilon(S_r, U \setminus S_r) = +1$. Thus $(\widetilde{\omega}^{[1]} \cdot \widetilde{\omega}^{[m]})(U_B) = \sum_{r \in B} 1 = m + 1 = (m + 1) \, \widetilde{\omega}^{[m + 1]}(U_B)$. By induction on $m$, $\omega^m = m! \, \omega^{[m]}$ for every $m \ge 0$, proving (i).
+
+If $\mathrm{char}(k) = 0$, then $m! \neq 0$ in $F$ and $\omega^{[m]} \neq 0$, so $\omega^m \neq 0$ for all $m \ge 0$, proving (ii). If $\mathrm{char}(k) = p > 0$, then every factor $1, 2, \dots, p - 1$ is nonzero mod $p$, so $(p - 1)! \neq 0$ in $F$ and $\omega^{p - 1} = (p - 1)! \, \omega^{[p - 1]} \neq 0$, whereas $p! = 0$ in $F$ gives $\omega^p = 0$, proving (iii). Finally, for every $m \ge 1$ and every field $k$, let $y_t \in \mathrm{HH}^1_k(F, F)$ ($0 \le t < m$) correspond to the coordinate degree-$1$ indicator $e_t$ of $\{t\} \in \mathcal{P}_1(\mathbb{N})$; then $(e_0 \cdot e_1 \dots e_{m - 1})(\{0, 1, \dots, m - 1\}) = 1 \neq 0$, so $y_0 y_1 \dots y_{m - 1} \neq 0$ in all characteristics, proving (iv).
+\end{proof}
+
+\subsection{The Witt carry 2-cocycle and proof of Theorem 1.8}
+
+To handle inseparable extensions in prime characteristic $p > 0$ uniformly across all primes $p \ge 2$ (and to prove both Theorem 1.8 and Theorem 1.9(a)), recall the integral Witt addition-carry polynomial
+\begin{equation}\label{eq:43}
+W_p(X, Y) := \frac{(X + Y)^p - X^p - Y^p}{p} = \sum_{r = 1}^{p - 1} \frac{1}{p} \binom{p}{r} X^r Y^{p - r} \in \mathbb{Z}[X, Y],
+\end{equation}
+since $p \mid \binom{p}{r}$ for every $1 \le r \le p - 1$. In $\mathbb{Z}[X, Y, Z]$, both sides of the associative carry identity
+\begin{equation}\label{eq:44}
+W_p(Y, Z) - W_p(X + Y, Z) + W_p(X, Y + Z) - W_p(X, Y) = 0
+\end{equation}
+multiply by $p$ to $((Y + Z)^p - Y^p - Z^p) - ((X + Y + Z)^p - (X + Y)^p - Z^p) + ((X + Y + Z)^p - X^p - (Y + Z)^p) - ((X + Y)^p - X^p - Y^p) = 0$, so \eqref{eq:44} holds identically in $\mathbb{Z}[X, Y, Z]$ (as $\mathbb{Z}$ is torsion-free) and hence upon reduction modulo $p$ in every commutative $\mathbb{F}_p$-algebra. Moreover, $W_p(X, Y) = W_p(Y, X)$ is symmetric and homogeneous of total degree $p$, and $W_p(X, 0) = W_p(0, Y) = 0$.
+
+Now let $k \subset F$ be any field extension of prime characteristic $p > 0$, with prime subfield $\mathbb{F}_p \subseteq k$. Recall that every symmetric normalized bar $2$-cocycle $f \in \ker \delta^2$ defines a commutative associative unital $k$-algebra structure $E_f = F \times F$ (a square-zero extension $0 \to F \to E_f \to F \to 0$) via $(a_0, a_1)(b_0, b_1) := (a_0 b_0, a_0 b_1 + b_0 a_1 + f(a_0, b_0))$, and conversely any $k$-linear section $s : F \to \mathcal{E}$ with $s(1) = 1$ of a commutative square-zero $k$-algebra extension $0 \to F \to \mathcal{E} \to F \to 0$ yields a symmetric normalized $2$-cocycle $f(u, v) = s(u) s(v) - s(u v)$ whose cohomology class in $\mathrm{H}^2_{\mathrm{bar}}(k, F)$ is independent of $s$ \cite[Section 6]{Gerstenhaber1963}, \cite[Section 7]{Quillen1970}, \cite[Section 9.3]{Weibel1994}. In $E_f$, a direct induction on $1 \le r \le p$ gives the universal $p$-th power formula (the linearized counterpart of the Witt carry \eqref{eq:43})
+\begin{equation}\label{eq:45}
+(a_0, a_1)^p = \Bigl(a_0^p,\ \sum_{r = 1}^{p - 1} a_0^{p - 1 - r} f(a_0, a_0^r)\Bigr) \qquad ((a_0, a_1) \in E_f),
+\end{equation}
+independent of $a_1$. Indeed, $(a_0, a_1)^1 =\allowbreak (a_0, a_1)$, and whenever $(a_0, a_1)^r =\allowbreak (a_0^r, r a_0^{r - 1} a_1 + S_r)$ with $S_1 = 0$ and $S_{r + 1} = a_0 S_r + f(a_0, a_0^r)$, then at $r = p$ the coefficient $p a_0^{p - 1} a_1$ vanishes in characteristic $p$, leaving $S_p = \sum_{r = 1}^{p - 1} a_0^{p - 1 - r} f(a_0, a_0^r) = \langle f, \zeta(a_0) \rangle_b$, where for any $y \in F$ we define the normalized $2$-chain
+\begin{equation}\label{eq:46}
+\zeta_b(y) := \sum_{r = 1}^{p - 1} y^{p - 1 - r}[y | y^r]_b \in C_2^{\mathrm{norm}}(b), \qquad \partial_1\bigl(\zeta_b(y)\bigr) = -[y^p]_b.
+\end{equation}
+
+Let us verify $\partial_1(\zeta_b(y)) = -[y^p]_b$ directly: by \eqref{eq:25}, $\partial_1(y^{p - 1 - r}[y | y^r]_b) = y^{p - r}[y^r]_b - y^{p - 1 - r}[y^{r + 1}]_b + y^{p - 1}[y]_b$; summing from $r = 1$ to $p - 1$ telescopes the first two terms to $y^{p - 1}[y]_b - [y^p]_b$, while the third term sums to $(p - 1) y^{p - 1}[y]_b = -y^{p - 1}[y]_b$ in characteristic $p$, leaving $-[y^p]_b$.
+
+Let $\mathcal{A} = (J, I_0, I_1, s_J, t_0, t_1)$ be any adapted $p$-basis of $F/k$, so for each $i \in I_1$ the element $t_1(i) \in k$ expands uniquely in the $p$-basis of $F$ as $t_1(i) = y_i^p + \sum_{\alpha \neq 0} c_{i, \alpha}^p m_\alpha$ with $y_i, c_{i, \alpha} \in F$ and nonconstant $p$-monomials $m_\alpha$ in $t_0(I_0) \subseteq k$. Following Cartier \cite{Cartier1958}, define the \emph{Cartier $2$-cycle} of $i \in I_1$ by
+\begin{equation}\label{eq:47}
+z_i := \zeta_b(y_i) + \sum_{\alpha \neq 0} m_\alpha \, \zeta_b(c_{i, \alpha}) \in C_2^{\mathrm{norm}}(b).
+\end{equation}
+
+By \eqref{eq:46} and linearity, $\partial_1(z_i) = -[y_i^p]_b - \sum_{\alpha \neq 0} m_\alpha [c_{i, \alpha}^p]_b$. Furthermore, since each $m_\alpha \in k$ (as $t_0(I_0) \subseteq k$), we have $m_\alpha [c_{i, \alpha}^p]_b = [m_\alpha c_{i, \alpha}^p]_b$, so
+\begin{equation}\label{eq:48}
+\partial_1(z_i) = -\Bigl[y_i^p + \sum_{\alpha \neq 0} c_{i, \alpha}^p m_\alpha\Bigr]_b = -[t_1(i)]_b = 0,
+\end{equation}
+because $t_1(i) \in k$ and $[c]_b = 0$ for all $c \in k$. Thus $z_i \in \ker \partial_1$ is an explicit normalized $2$-cycle in \emph{every} prime characteristic $p \ge 2$ (including $p = 2$, where $\zeta_b(y) = [y | y]_b$ and $z_i = [y_i | y_i]_b + \sum_{\alpha \neq 0} m_\alpha [c_{i, \alpha} | c_{i, \alpha}]_b$).
+
+Dually, for every $\lambda \in \mathrm{Hom}_F(\Gamma_{F/k}, F)$ (equivalently, every arbitrary function $\lambda : I_1 \to F$, with no finite-support restriction), let $\partial_\lambda : k \to F$ be the unique $\mathbb{F}_p$-derivation satisfying $\partial_\lambda(t_0(i)) = 0$ for $i \in I_0$ and $\partial_\lambda(t_1(i)) = \lambda(i)$ for $i \in I_1$. Define the commutative $k$-algebra $\mathcal{E}_\lambda := (F \oplus \varepsilon F)$ with trivial multiplication $(a_0, a_1)(b_0, b_1) = (a_0 b_0, a_0 b_1 + b_0 a_1)$ and \emph{deformed $k$-algebra structure map} $\iota_\lambda : k \to F \oplus \varepsilon F$, $\iota_\lambda(c) := (c, -\partial_\lambda(c))$ (which is a unital ring homomorphism precisely because $\partial_\lambda$ is an $\mathbb{F}_p$-derivation: $\partial_\lambda(1) = 0$ and $\partial_\lambda(c_1 c_2) = c_1 \partial_\lambda(c_2) + c_2 \partial_\lambda(c_1)$). Notice that the projection $\pi : \mathcal{E}_\lambda \to F$, $\pi(a_0, a_1) = a_0$, is a surjective $k$-algebra homomorphism with square-zero kernel $\varepsilon F \cong F$. Choose any $k$-linear section $s : F \to \mathcal{E}_\lambda$ of $\pi$ with $s(1) = (1, 0)$: explicitly, writing $s(x) = (x, q(x))$, $k$-linearity of $s$ with respect to $\iota_\lambda$ means that $q : F \to F$ is $\mathbb{F}_p$-linear, $q(1) = 0$, and
+\begin{equation}\label{eq:49}
+q(c x) = c \, q(x) - x \, \partial_\lambda(c) \qquad (c \in k,\ x \in F),
+\end{equation}
+which holds on the unital $k$-basis $b$ by setting $q(x) := -\sum_o \partial_\lambda(\xi_o(x)) \, b(o)$: for $c \in k$ and $x = \sum_o \xi_o(x) b(o)$, one has $q(c x) = -\sum_o c \, \partial_\lambda(\xi_o(x)) b(o) - \sum_o \xi_o(x) \, \partial_\lambda(c) b(o) = c \, q(x) - x \, \partial_\lambda(c)$, while $q(1) = -\partial_\lambda(1) = 0$. Transporting the multiplication of $\mathcal{E}_\lambda$ along the $k$-linear bijection $F \times F \xrightarrow{\sim} \mathcal{E}_\lambda$ given by $(a_0, a_1) \mapsto s(a_0) + (0, a_1) = (a_0, q(a_0) + a_1)$ produces the explicit symmetric normalized bar $2$-cocycle
+\begin{equation}\label{eq:50}
+w_\lambda(u, v) := u \, q(v) - q(u v) + q(u) \, v \qquad (u, v \in F).
+\end{equation}
+
+Let us check all four properties of $w_\lambda$ directly from \eqref{eq:49} and \eqref{eq:50} (a five-line calculation, valid for all primes $p \ge 2$ including $p = 2$, and for all cardinalities):
+
+\begin{enumerate}
+\item \emph{$k$-bilinearity and normalization}: $w_\lambda$ is clearly bi-additive and symmetric ($w_\lambda(u, v) = w_\lambda(v, u)$). For $c \in k$, substituting \eqref{eq:49} gives $w_\lambda(c u, v) = c u \, q(v) - (c \, q(u v) - u v \, \partial_\lambda(c)) + (c \, q(u) - u \, \partial_\lambda(c)) v = c \, w_\lambda(u, v)$; symmetry gives $k$-linearity in $v$; and $w_\lambda(1, v) = q(v) - q(v) + q(1) v = 0$.
+\item \emph{Cocycle condition}: $(\delta^2 w_\lambda)(u, v, z)$ is the formal coboundary of $q$ and vanishes identically in $F$ (even though $q$ is only $\mathbb{F}_p$-linear, not $k$-linear, so $w_\lambda$ is \emph{not} a $k$-linear coboundary unless $\partial_\lambda$ extends to an $\mathbb{F}_p$-derivation $F \to F$).
+\item \emph{Exact pairing with every $\zeta_b(y)$ and every Cartier $2$-cycle $z_i$}: by \eqref{eq:46} and telescoping,
+\begin{equation}\label{eq:51}
+\begin{split}
+\langle w_\lambda, \zeta_b(y) \rangle_b
+&= \sum_{r = 1}^{p - 1} y^{p - 1 - r} \bigl(y \, q(y^r) - q(y^{r + 1}) + q(y) \, y^r\bigr) \\
+&= y^{p - 1} q(y) - q(y^p) + (p - 1) y^{p - 1} q(y) = -q(y^p).
+\end{split}
+\end{equation}
+\end{enumerate}
+
+In particular, on the Cartier $2$-cycle $z_i$ of \eqref{eq:47}, since each $m_\alpha \in k$ is a product of powers of $t_0(I_0)$ on which $\partial_\lambda(m_\alpha) = 0$, \eqref{eq:49} gives $m_\alpha \, q(c_{i, \alpha}^p) = q(m_\alpha c_{i, \alpha}^p)$, so
+\begin{equation}\label{eq:52}
+\begin{split}
+\langle w_\lambda, z_i \rangle_b
+&= -q(y_i^p) - \sum_{\alpha \neq 0} m_\alpha \, q(c_{i, \alpha}^p)
+ = -q\Bigl(y_i^p + \sum_{\alpha \neq 0} c_{i, \alpha}^p m_\alpha\Bigr) \\
+&= -q(t_1(i)) = \partial_\lambda(t_1(i)) = \lambda(i).
+\end{split}
+\end{equation}
+
+\begin{enumerate}
+\item \emph{Independence of $b$, injectivity, and non-nilpotence}: if $q'$ is any other $\mathbb{F}_p$-linear map obeying \eqref{eq:49} with $q'(1) = 0$, then $g := q' - q$ is genuinely $k$-linear with $g(1) = 0$ and $w'_\lambda - w_\lambda = \delta^1 g$, so $\mathcal{W}_{k, F}(\lambda) := \Upsilon_2^{-1}([w_\lambda]) \in \mathrm{HH}^2_k(F, F)$ depends canonically only on $\lambda \in \mathrm{Hom}_F(\Gamma_{F/k}, F)$ (indeed, changing the extension $\partial_\lambda$ of $\lambda$ from $\Gamma_{F/k}$ to $\Omega^1_{k/\mathbb{F}_p} \otimes_k F$ by a derivation restricted from an $\mathbb{F}_p$-derivation $D : F \to F$ shifts $q$ to $q - D$ and leaves $w_\lambda$ unchanged because $u D(v) - D(u v) + D(u) v = 0$). Clearly $\lambda \mapsto \mathcal{W}_{k, F}(\lambda)$ is $F$-linear. If $\lambda \neq 0$, then $\lambda(i) \neq 0$ for some $i \in I_1$ (equivalently, $\lambda$ is nonzero on some element $\sum_{\ell = 1}^s a_\ell \, d_{k/\mathbb{F}_p}(c_\ell) \otimes 1 \in \Gamma_{F/k}$ with $\sum_{\ell = 1}^s a_\ell \, d_{F/\mathbb{F}_p}(c_\ell) = 0$, giving $\langle w_\lambda, z_i \rangle_b = \lambda(i) \neq 0$). Since $w_\lambda$ is a symmetric normalized $2$-cocycle and $z_i \in \ker \partial_1$, Theorem 1.2(c) yields $\langle w_\lambda^{\smile m}, \gamma_m(z_i) \rangle_b = \lambda(i)^m \neq 0$ for all $m \ge 1$. Therefore $\mathcal{W}_{k, F}(\lambda)^m \neq 0$ for all $m \ge 1$: in particular $\mathcal{W}_{k, F}(\lambda) \neq 0$ (so $\mathcal{W}_{k, F}$ is injective) and $\mathcal{W}_{k, F}(\lambda)$ is not nilpotent. This proves Theorem 1.9(a) completely.
+\end{enumerate}
+
+\begin{remark}
+The cocycle $w_\lambda$ of \eqref{eq:50} connects directly to the Witt carry polynomial \eqref{eq:43}: if $\mathrm{char}(k) = p$ and $y \in F \setminus k$ satisfies $y^p = t \in k$ with $F = k(y)$ of degree $p$, evaluating $w_\lambda$ on the power basis $1, y, \dots, y^{p - 1}$ gives $w_\lambda(y^r, y^s) = 0$ for $r + s < p$ and $w_\lambda(y^r, y^s) = \lambda(d t) \, y^{r + s - p}$ for $r + s \ge p$, which is the classical truncated-polynomial carry cocycle dual to $\zeta_b(y)$, while the square-zero extension cocycle \eqref{eq:50} applies simultaneously to \emph{arbitrary} inseparable extensions without choosing a single truncated generator.
+\end{remark}
+
+\begin{proof}[Proof of Theorem 1.8]
+We distinguish the five exhaustive cases of Table 1, writing $d = \dim_F \Omega^1_{F/k}$:
+
+\begin{enumerate}
+\item \emph{$\mathrm{char}(k) = 0$ and $d < \infty$}: $F/k$ is Mac Lane separable, so by Theorem 1.4, $\mathrm{HH}^n_k(F, F) \cong \mathrm{Alt}^n_F(\Omega^1_{F/k}) = 0$ for all $n > d$ (by pigeonhole expansion in a $d$-element basis of $\Omega^1_{F/k}$). Any product $y_1 \dots y_{d + 1}$ with $y_t \in \mathrm{HH}^{>0}_k(F, F)$ is supported in degrees $\ge d + 1$, hence equals $0$. In particular, $x^{d + 1} = 0$ for all $x$ with $x_0 = 0$, and every such $x$ is nilpotent.
+\item \emph{$\mathrm{char}(k) = 0$ and $d = \infty$}: $F/k$ is Mac Lane separable, so $\mathrm{HH}^*_k(F, F) \cong \mathrm{Alt}^*_F(\Omega^1_{F/k})$ by Theorem 1.3. Choosing a countably infinite subset $\{e_0, e_1, \dots\}$ of an $F$-basis of $\Omega^1_{F/k}$, the infinite symplectic $2$-form $\omega$ supported on $\{e_{2r}, e_{2r + 1}\}$ ($r \in \mathbb{N}$) satisfies $\omega^m = m! \, \omega^{[m]} \neq 0$ for all $m \ge 1$ exactly as in Theorem 1.7(b), so $\omega$ has $\omega_0 = 0$ and is not nilpotent; consequently neither bounded nilpotence nor nilpotence of $\mathrm{HH}^{>0}_k(F, F)$ holds.
+\item \emph{$\mathrm{char}(k) = p > 0$, $F/k$ Mac Lane separable, and $d < \infty$}: as in Case 1, $\mathrm{HH}^n_k(F, F) = 0$ for all $n > d$, so $(\mathrm{HH}^{>0}_k(F, F))^{d + 1} = 0$, and moreover $x^p = 0$ for all $x$ with $x_0 = 0$ by Theorem 1.7(a); every $x$ with $x_0 = 0$ is nilpotent.
+\item \emph{$\mathrm{char}(k) = p > 0$, $F/k$ Mac Lane separable, and $d = \infty$}: by Theorem 1.7(a), $x^p = 0$ for \emph{every} $x \in \mathrm{HH}^*_k(F, F)$ with $x_0 = 0$, so bounded nilpotence holds with $N = p$ and no non-nilpotent $x$ with $x_0 = 0$ exists. Yet for every $N \ge 1$, picking $N$ distinct elements $e_1, \dots, e_N$ of an $F$-basis of $\Omega^1_{F/k}$ with dual degree-$1$ forms $e_1^*, \dots, e_N^*$, we have $(e_1^* \wedge \dots \wedge e_N^*)(e_1, \dots, e_N) = 1 \neq 0$, so $\mathrm{HH}^{>0}_k(F, F)$ is \emph{not} nilpotent.
+\item \emph{$\mathrm{char}(k) = p > 0$ and $F/k$ not Mac Lane separable}: choosing an adapted $p$-basis of $F/k$, we have $I_1 \neq \emptyset$, so $\Gamma_{F/k} \neq 0$ and there exists a nonzero $\lambda \in \mathrm{Hom}_F(\Gamma_{F/k}, F)$. By Theorem 1.9(a), $x := \mathcal{W}_{k, F}(\lambda) \in \mathrm{HH}^2_k(F, F)$ satisfies $x_0 = 0$ and is not nilpotent; hence bounded nilpotence and nilpotence of $\mathrm{HH}^{>0}_k(F, F)$ both fail.
+\end{enumerate}
+
+Inspecting the truth values across Cases 1--5 immediately gives parts (a), (b), and (c) of Theorem 1.8, and for $F = k(x_0, x_1, \dots)$ (always Mac Lane separable with $d = \infty$), only Cases 2 and 4 occur, so a non-nilpotent $x$ with $x_0 = 0$ exists if and only if $\mathrm{char}(k) = 0$.
+\end{proof}
+
+\section{Degree-One Dichotomy and All-Prime Hochschild Homology}
+
+In this section we prove Theorem 1.9(b)--(d) (the Hasse--Schmidt dichotomy for squares of degree-$1$ classes and the explicit height-$1$ versus height-$2$ contrast at $p = 2$), Theorem 1.10 (the all-prime, all-cardinality Hochschild homology basis $\Theta_{S, \mu}$), and the characteristic-$0$ half of Proposition 3.1.
+
+\subsection{The degree-one Hasse--Schmidt dichotomy: proof of Theorem 1.9(b)--(d)}
+
+Recall the standard $F$-linear isomorphism $\mathrm{Der}_k(F, F) \xrightarrow{\;\sim\;} \mathrm{H}^1_{\mathrm{bar}}(k, F)$ sending $D \in \mathrm{Der}_k(F, F)$ to $[D]$: a $1$-cochain $f : F \to F$ satisfies $(\delta^1 f)(u, v) = u f(v) - f(u v) + f(u) v = 0$ if and only if $f \in \mathrm{Der}_k(F, F)$, while $(\delta^0 a)(u) = u a - a u = 0$ since $F$ is commutative, so $\mathrm{im}(\delta^0) = 0$. Via Theorem 1.1, this yields $\mathrm{Der}_k(F, F) \xrightarrow{\;\sim\;} \mathrm{HH}^1_k(F, F)$, writing $d_1 \in \mathrm{HH}^1_k(F, F)$ for the class of $D$. Its Yoneda square corresponds to the cup-square $2$-cocycle $(D \smile D)(u, v) = D(u) D(v)$.
+
+\begin{proof}[Proof of Theorem 1.9(b)]
+Suppose $\mathrm{char}(k) = p$ with $p \neq 2$, so $2 \in F^\times$ is invertible. Let $D \in \mathrm{Der}_k(F, F)$, and note that $D^2 := D \circ D : F \to F$ is $k$-linear and satisfies $D^2(u v) = u D^2(v) + 2 D(u) D(v) + D^2(u) v$ for all $u, v \in F$ by two applications of the Leibniz rule. Put $g := -2^{-1} D^2 : F \to F$. Then $g$ is $k$-linear and
+\begin{equation}\label{eq:53}
+(\delta^1 g)(u, v) = -2^{-1}\bigl(u D^2(v) - D^2(u v) + D^2(u) v\bigr) = D(u) D(v)
+\end{equation}
+and hence $(\delta^1 g)(u, v) = (D \smile D)(u, v)$ for all $u, v \in F$. Thus $[D \smile D] = 0$ in $\mathrm{H}^2_{\mathrm{bar}}(k, F)$, and by Theorem 1.1 we have $d_1^2 = 0$ in $\mathrm{HH}^*_k(F, F)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.9(c)]
+Suppose now that $\mathrm{char}(k) = \mathrm{char}(F) = 2$, and let $D \in \mathrm{Der}_k(F, F)$. We first observe that $D$ \emph{always} extends to an \emph{$\mathbb{F}_2$-linear} order-$2$ Hasse--Schmidt map $E : F \to F$, meaning an additive map satisfying
+\begin{equation}\label{eq:54}
+E(1) = 0, \qquad E(u v) = u E(v) + D(u) D(v) + E(u) v \qquad (u, v \in F).
+\end{equation}
+
+Indeed, choose any absolute $2$-basis $B = (s_\beta)_{\beta \in \Lambda}$ of $F$ over $\mathbb{F}_2$, so that the square-free monomials $s^\alpha = \prod_{\beta \in \Lambda} s_\beta^{\alpha(\beta)}$ ($\alpha \in \{0, 1\}^{(\Lambda)}$) form an $F^2$-basis of $F$, and every $x \in F$ expands uniquely as $x = \sum_\alpha x_\alpha^2 \, s^\alpha$ with $x_\alpha \in F$. Because every element of $F^2$ has a unique square root in $F$, setting $\rho(x^2) := D(x)^2$ defines an $\mathbb{F}_2$-derivation $\rho : F^2 \to F$ (as $\rho(x^2 + y^2) = D(x + y)^2 = D(x)^2 + D(y)^2$ and $\rho(x^2 y^2) = (x D(y) + y D(x))^2 = x^2 D(y)^2 + y^2 D(x)^2$). Define the unique additive map $E : F \to F$ on each $F^2$-basis summand $x_\alpha^2 \, s^\alpha$ by
+\begin{equation}\label{eq:55}
+E\bigl(x_\alpha^2 \, s^\alpha\bigr) := D(x_\alpha)^2 \, s^\alpha + x_\alpha^2 \sum_{\substack{\{\beta, \beta'\} \subseteq \mathrm{supp}(\alpha) \\ \beta \neq \beta'}} D(s_\beta) D(s_{\beta'}) \, s^{\alpha - \delta_\beta - \delta_{\beta'}},
+\end{equation}
+where the sum runs over unordered two-element subsets of $\mathrm{supp}(\alpha)$. Then $E(1) = D(1)^2 = 0$, $E(x^2) = D(x)^2$, $E(s_\beta) = 0$, and \eqref{eq:54} holds on all $u = x^2 s^\alpha$ and $v = y^2 s^\gamma$: writing $S = \mathrm{supp}(\alpha)$, $T = \mathrm{supp}(\gamma)$, and $K = S \cap T$, the product is $u v = (x y \prod_{\beta \in K} s_\beta)^2 s^{S \triangle T}$; expanding $D(x y \prod_{\beta \in K} s_\beta)^2 = y^2 (\prod_{\beta \in K} s_\beta^2) D(x)^2 + x^2 (\prod_{\beta \in K} s_\beta^2) D(y)^2 + x^2 y^2 \sum_{\beta \in K} D(s_\beta)^2 \prod_{\eta \in K \setminus \{\beta\}} s_\eta^2$ matches the first terms of $u E(v)$ and $E(u) v$ together with the diagonal $K$-terms of $D(s^\alpha) D(s^\gamma)$ term for term, while the off-diagonal unordered pairs from $S$, from $T$, and between $S$ and $T$ sum modulo $2$ to the unordered pairs in the symmetric difference $S \triangle T$. By bi-additivity, $E$ satisfies \eqref{eq:54} on all of $F$.
+
+Given \emph{any} additive map $E : F \to F$ obeying \eqref{eq:54}, consider its restriction $\Delta_E := E|_k : k \to F$. Since $D|_k = 0$, evaluating \eqref{eq:54} at $a, c \in k$ gives $\Delta_E(a c) = a \Delta_E(c) + c \Delta_E(a)$, so $\Delta_E \in \mathrm{Der}_{\mathbb{F}_2}(k, F)$ and hence $\Delta_E$ induces an $F$-linear map $\widetilde{\Delta}_E : \Omega^1_{k/\mathbb{F}_2} \otimes_k F \to F$ sending $d_{k/\mathbb{F}_2}(a) \otimes x$ to $x E(a)$. Restricting $\widetilde{\Delta}_E$ to $\Gamma_{F/k} = \ker(\Omega^1_{k/\mathbb{F}_2} \otimes_k F \to \Omega^1_{F/\mathbb{F}_2})$ defines
+\begin{equation}\label{eq:56}
+\mathfrak{c}_2(D) := \widetilde{\Delta}_E|_{\Gamma_{F/k}} \in \mathrm{Hom}_F(\Gamma_{F/k}, F).
+\end{equation}
+
+If $E' : F \to F$ is any other additive map obeying \eqref{eq:54}, then $\delta := E' - E : F \to F$ obeys $\delta(u v) = u \delta(v) + \delta(u) v$, so $\delta \in \mathrm{Der}_{\mathbb{F}_2}(F, F)$; thus $\widetilde{\Delta}_{E'} - \widetilde{\Delta}_E$ factors through the Jacobi--Zariski map $\Omega^1_{k/\mathbb{F}_2} \otimes_k F \to \Omega^1_{F/\mathbb{F}_2}$ and vanishes on $\Gamma_{F/k}$. Therefore $\mathfrak{c}_2(D)$ is completely independent of the choice of $E$. Furthermore, $\mathfrak{c}_2 : \mathrm{Der}_k(F, F) \to \mathrm{Hom}_F(\Gamma_{F/k}, F)$ is Frobenius-semilinear ($\mathfrak{c}_2(x D) = x^2 \mathfrak{c}_2(D)$, since $x^2 E$ obeys \eqref{eq:54} for $x D$ and $E_{D + D'} = E_D + E_{D'}$). On any relation $t = \sum_\alpha c_\alpha^2 \, t_0^\alpha \in k$ (such as $t_1(i) = \sum_\alpha c_{i, \alpha}^2 \, t_0^\alpha$ for an adapted $2$-basis, with $t_0(r) \in k$ and $D(t_0(r)) = 0$), applying $E$ via \eqref{eq:54} gives $E(c_\alpha^2) = D(c_\alpha)^2$ and $E(c_\alpha^2 \, t_0^\alpha) = D(c_\alpha)^2 \, t_0^\alpha + c_\alpha^2 E(t_0^\alpha)$, so on the basis element $\omega_i = d_{k/\mathbb{F}_2}(t_1(i)) \otimes 1 - \sum_\alpha c_{i, \alpha}^2 \, d_{k/\mathbb{F}_2}(t_0^\alpha) \otimes 1 \in \Gamma_{F/k}$ we obtain
+\begin{equation}\label{eq:57}
+\mathfrak{c}_2(D)(\omega_i) = E\bigl(t_1(i)\bigr) + \sum_\alpha c_{i, \alpha}^2 \, E\bigl(t_0^\alpha\bigr) = \sum_\alpha t_0^\alpha \, D(c_{i, \alpha})^2.
+\end{equation}
+
+Now compare $D \smile D$ with the Witt $2$-cocycle representing $\mathcal{W}_{k, F}(\mathfrak{c}_2(D))$ from \eqref{eq:49}--\eqref{eq:50}. For $a \in k$ and $x \in F$, since $D(a) = 0$, equation \eqref{eq:54} reads $E(a x) = a E(x) + x E(a) = a E(x) + x \widetilde{\Delta}_E(d_{k/\mathbb{F}_2}(a) \otimes 1)$, which in characteristic $2$ (where $-1 = +1$) is \emph{literally} the twisted $k$-linearity law \eqref{eq:49} for the extension $L = \widetilde{\Delta}_E$ of $\mathfrak{c}_2(D)$. Substituting $q = E$ into \eqref{eq:50} and using \eqref{eq:54} gives
+\begin{equation}\label{eq:58}
+w_{\mathfrak{c}_2(D)}(u, v) = u E(v) + E(u v) + E(u) v = D(u) D(v) = (D \smile D)(u, v)
+\end{equation}
+identically as $2$-cochains. Passing to cohomology yields $d_1^2 = \mathcal{W}_{k, F}(\mathfrak{c}_2(D))$, proving \eqref{eq:15}.
+
+For the equivalences: since $\mathcal{W}_{k, F}$ is injective by Theorem 1.9(a), $d_1^2 = 0$ if and only if $\mathfrak{c}_2(D) = 0$. If $D_2 : F \to F$ is a $k$-linear order-$2$ Hasse--Schmidt extension of $D$, then $D_2$ obeys \eqref{eq:54} and $D_2(a) = a D_2(1) = 0$ for all $a \in k$, so $\mathfrak{c}_2(D) = 0$ by \eqref{eq:56} (and directly $\delta^1 D_2 = D \smile D$). Conversely, if $d_1^2 = 0$, then $D \smile D = \delta^1 D_2$ for some normalized $k$-linear $1$-cochain $D_2 : F \to F$ with $D_2(1) = 0$ (by Theorem 1.2(a)), which reads $u D_2(v) + D_2(u v) + D_2(u) v = D(u) D(v)$, so $D_2$ is a $k$-linear order-$2$ Hasse--Schmidt extension of $D$. Finally, if $d_1^2 \neq 0$, then $\mathfrak{c}_2(D) \neq 0$, so by Theorem 1.9(a) the class $d_1^2 = \mathcal{W}_{k, F}(\mathfrak{c}_2(D))$ is not nilpotent; hence $(d_1^2)^m = d_1^{2 m} \neq 0$ for all $m \ge 1$, so $d_1$ is not nilpotent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.9(d)]
+Put $F = \mathbb{F}_2(s)$, the rational function field in one indeterminate over $\mathbb{F}_2$.
+
+\begin{enumerate}
+\item \emph{Height $1$: $k_1 := \mathbb{F}_2(s^2) \subset F$.} Here $[F : k_1] = 2$ with $k_1$-basis $\{1, s\}$ and $F^2 = k_1$, realized equivalently as the Frobenius algebra structure $\varphi_F : F \to F$ on $F$. The unique $k_1$-derivation $D_1 = \partial_s \in \mathrm{Der}_{k_1}(F, F)$ with $D_1(s) = 1$ yields an adapted $2$-basis with $I_0 = \emptyset$, $t_1 = s^2 \in k_1$ ($|I_1| = 1$), and $s_J = s$ ($|J| = 1$). By \eqref{eq:57}, $\mathfrak{c}_2(D_1)(\omega_1) = D_1(s)^2 = 1 \neq 0$ (and directly, no $k_1$-linear $D_2 : F \to F$ can satisfy $0 = s^2 D_2(1) = D_2(s^2) = 2 s D_2(s) + D_1(s)^2 = 1$). By Theorem 1.9(c), $D_1$ admits no order-$2$ Hasse--Schmidt extension over $k_1$, and its degree-$1$ class $d_1 \in \mathrm{HH}^1_{k_1}(F, F)$ satisfies $d_1^2 = \mathcal{W}_{k_1, F}(\omega_1^*) \neq 0$ and is not nilpotent (indeed $\mathrm{HH}^*_{k_1}(F, F) \cong F[d_1]$, a polynomial algebra generated in degree $1$).
+\item \emph{Height $2$: $k_2 := \mathbb{F}_2(s^4) \subset F$.} Here $[F : k_2] = 4$ with $k_2$-basis $\{1, s, s^2, s^3\}$, realized equivalently as the iterated Frobenius algebra structure $\varphi_F^2 : F \to F$ on $F$. The module $\mathrm{Der}_{k_2}(F, F) \cong \mathrm{HH}^1_{k_2}(F, F)$ is $1$-dimensional (hence nontrivial), consisting of $D = a \, \partial_s$ ($a \in F$), since $\partial_s(s^4) = 0$ and $\partial_s(s^2) = 0$. For every $D = a \, \partial_s$, define the unique $k_2$-linear map $D_2 : F \to F$ on the $k_2$-basis $\{1, s, s^2, s^3\}$ by $D_2(1) = 0$, $D_2(s) = 0$, $D_2(s^2) = a^2$, and $D_2(s^3) = a^2 s$. A direct check on all sixteen basis pairs $(s^m, s^n)$ with $m, n \in \{0, 1, 2, 3\}$ (using $s^4 \in k_2$, $D(s^m) = m a s^{m - 1} \bmod 2$, and $\binom{m + n}{2} \equiv \binom{m}{2} + m n + \binom{n}{2} \pmod 2$) verifies $D_2(u v) = u D_2(v) + D(u) D(v) + D_2(u) v$ for all $u, v \in F$ (equivalently, in \eqref{eq:57}, $t_1 = s^4 = (s^2)^2$ has $c_0 = s^2$ and $\mathfrak{c}_2(D)(\omega_1) = D(s^2)^2 = 0$). By Theorem 1.9(c), every $D \in \mathrm{Der}_{k_2}(F, F)$ extends to an order-$2$ Hasse--Schmidt derivation over $k_2$ and every $x \in \mathrm{HH}^1_{k_2}(F, F)$ satisfies $x^2 = 0$; nevertheless, $\Gamma_{F/k_2}$ is $1$-dimensional (spanned by $d_{k_2/\mathbb{F}_2}(s^4) \otimes 1$), so by Theorem 1.9(a) there is a class $y \in \mathrm{HH}^2_{k_2}(F, F)$ that is not nilpotent (indeed $\mathrm{HH}^*_{k_2}(F, F) \cong \Lambda_F(d_1) \otimes_F F[T_1]$ with $|d_1| = 1$, $d_1^2 = 0$, and $|T_1| = 2$).
+\end{enumerate}
+\end{proof}
+
+\subsection{Free resolutions, base change, mapping cones, and Tate resolutions}
+
+We now prove the all-prime Hochschild homology basis theorem (Theorem 1.10) and complete the characteristic-zero homology spanning argument used in Section 3.2. Let $k \subset F$ be any field extension with a unital $k$-basis $b$ of $F$ ($b(\mathrm{none}) = 1$, indexed by $\mathrm{Option}(\iota)$). First, the normalized bar resolution $P^{\mathrm{bar}}(b)$ over $F^{\mathrm{e}} = F \otimes_k F$ has free degree-$n$ term $F^{\mathrm{e}}[(\mathrm{Fin}\, n \to \iota)]$ with standard normalized boundary and augmentation $\varepsilon : F^{\mathrm{e}} \to F$, $\varepsilon(x \otimes y) = x y$, which is exact via the standard left contracting homotopy $s_n(x \otimes y \cdot [u_1 | \dots | u_n]) = 1 \otimes y \cdot [x | u_1 | \dots | u_n]$; applying $F \otimes_{F^{\mathrm{e}}} (-)$ recovers the normalized chain complex $(C_\bullet^{\mathrm{norm}}(b), \partial_\bullet)$, so $\mathrm{HH}_n^{\mathrm{norm}}(b) \cong \mathrm{Tor}^{F^{\mathrm{e}}}_n(F, F)$ (and in particular its $F$-dimension is invariant under arbitrary free resolutions of $F$ over $F^{\mathrm{e}}$ by the fundamental lemma of homological algebra).
+
+For any tower of fields $k \subset K \subset L$, the enveloping-algebra map $K^{\mathrm{e}} = K \otimes_k K \to L^{\mathrm{e}} = L \otimes_k L$ is free (expanding $L$ in a $K$-basis), and $L^{\mathrm{e}} \otimes_{K^{\mathrm{e}}} K \cong L \otimes_K L$ canonically as an $L^{\mathrm{e}}$-module via $(u \otimes_k v) \otimes_{K^{\mathrm{e}}} c \mapsto u c \otimes_K v$. Thus base-changing $P^{\mathrm{bar}}(b_K)$ along $K^{\mathrm{e}} \to L^{\mathrm{e}}$ yields a free $L^{\mathrm{e}}$-resolution $P$ of $L \otimes_K L$ whose homology after applying $L \otimes_{L^{\mathrm{e}}} (-)$ satisfies
+\begin{equation}\label{eq:59}
+\mathrm{H}_n(L \otimes_{L^{\mathrm{e}}} P) \cong L \otimes_K \mathrm{HH}_n^{\mathrm{norm}}(b_K), \quad \dim_L \mathrm{H}_n(L \otimes_{L^{\mathrm{e}}} P) = \dim_K \mathrm{HH}_n^{\mathrm{norm}}(b_K).
+\end{equation}
+
+From \eqref{eq:59}, three elementary one-step constructions give upper bounds on $\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L)$ across any finitely generated extension $k \subset L$:
+
+\begin{enumerate}
+\item \emph{Finite separable step $L = K(\alpha)$}: let $f \in K[X]$ be the minimal polynomial of $\alpha$. Since $f$ is separable, writing $f(X) - f(\alpha) = (X - \alpha) g(X)$ in $L[X]$ gives $g(\alpha) = f'(\alpha) \neq 0$, and the separability idempotent $e_s := (1 \otimes_K f'(\alpha)^{-1}) \, g(1 \otimes_K \alpha) \in L \otimes_K L$ realizes the multiplication map $L \otimes_K L \to L$ as an $L^{\mathrm{e}}$-linear split retraction (via $x \mapsto (x \otimes_K 1) e_s$). Hence $\mathrm{HH}_n^{\mathrm{norm}}(b_L)$ is a direct summand of $\mathrm{H}_n(L \otimes_{L^{\mathrm{e}}} P)$, giving
+\begin{equation}\label{eq:60}
+\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L) \le \dim_K \mathrm{HH}_n^{\mathrm{norm}}(b_K) \qquad (n \ge 0).
+\end{equation}
+\item \emph{Purely transcendental step $L = K(t)$}: clearing denominators in $K[t]$ identifies $L \otimes_K L$ with a localization of $L[X]$ (sending $X$ to $1 \otimes_K t$) in which multiplication $L \otimes_K L \to L$ is evaluation at $X = t$. Therefore $\xi := 1 \otimes_K t - t \otimes_K 1$ is a non-zero-divisor on $L \otimes_K L$ with $(L \otimes_K L)/(\xi) \cong L$. Lifting multiplication by $\xi$ to a chain endomorphism of $P$ and forming its mapping cone $C(P, \xi)$ produces a free $L^{\mathrm{e}}$-resolution of $L$. Since $\xi$ acts as $0$ on $L$, the long exact homology sequence of $L \otimes_{L^{\mathrm{e}}} C(P, \xi)$ yields
+\begin{equation}\label{eq:61}
+\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L) \le \dim_K \mathrm{HH}_n^{\mathrm{norm}}(b_K) + \dim_K \mathrm{HH}_{n - 1}^{\mathrm{norm}}(b_K) \qquad (n \ge 0),
+\end{equation}
+interpreting $\mathrm{HH}_{-1} = 0$.
+\item \emph{Simple radicial step $L = K(\theta)$ with $\theta \notin K$ and $\theta^p = a \in K$ in $\mathrm{char}(k) = p \ge 2$}: here $L \otimes_K L \cong L[\eta]/(\eta^p)$ where $\eta := 1 \otimes_K \theta - \theta \otimes_K 1$ (since $\eta^p = 1 \otimes_K a - a \otimes_K 1 = 0$), so we have the exact periodic resolution
+\begin{equation}\label{eq:62}
+\dots \xrightarrow{\;\eta^{p - 1}\;} L \otimes_K L \xrightarrow{\;\eta\;} L \otimes_K L \xrightarrow{\;\eta^{p - 1}\;} L \otimes_K L \xrightarrow{\;\eta\;} L \otimes_K L \longrightarrow L \longrightarrow 0.
+\end{equation}
+\end{enumerate}
+
+Moreover, for $\widetilde{\eta} := \theta \otimes_k 1 - 1 \otimes_k \theta \in L^{\mathrm{e}}$, we have $\widetilde{\eta}^p = a \otimes_k 1 - 1 \otimes_k a \in \mathrm{im}(K^{\mathrm{e}} \to L^{\mathrm{e}})$. On the normalized bar resolution $P^{\mathrm{bar}}(b_K)$, the alternating insertion operator
+\begin{equation}\label{eq:63}
+\sigma_r\bigl(c \cdot [u_1 | \dots | u_r]\bigr) := \sum_{q = 0}^r (-1)^q \, c \cdot [u_1 | \dots | u_q | a | u_{q + 1} | \dots | u_r]
+\end{equation}
+satisfies three exact identities in \emph{every} characteristic (including $p = 2$): (i) $\sigma_{r + 1} \circ \sigma_r = 0$ (adjacent-pair sign cancellation for $q_1 < q_2$ versus $q_2 \le q_1$); (ii) $d_r \circ \sigma_r + \sigma_{r - 1} \circ d_{r - 1} = (a \otimes_k 1 - 1 \otimes_k a) \cdot \mathrm{id}$ (in particular $d_0 \circ \sigma_0 = a \otimes_k 1 - 1 \otimes_k a$); and (iii) after tensoring with $K$, $\overline{\sigma}_r(z) = [a] \star z$ is shuffle multiplication by the normalized $1$-cycle $[a] \in C_1^{\mathrm{norm}}(b_K)$. Base-changing $\sigma$ to $P$ and combining with $\xi_m = -\widetilde{\eta}$ for even $m$ and $\xi_m = (-\widetilde{\eta})^{p - 1}$ for odd $m$, define the periodic Tate total complex \cite{Tate1957} $T_n := \bigoplus_{q = 0}^n P_{n - q}$ with differential
+\begin{equation}\label{eq:64}
+D_n|_{P_{n - q}} := d_{n - q} + (-1)^{n - q} \xi_{q - 1} - \sigma_{n - q} \in P_{n - q - 1} \oplus P_{n - q} \oplus P_{n - q + 1},
+\end{equation}
+omitting $\xi_{q - 1}$ for $q < 1$ and $\sigma_{n - q}$ for $q < 2$. A direct check using (i), (ii), and $\xi_q \xi_{q - 1} = (-\widetilde{\eta})^p = -(a \otimes_k 1 - 1 \otimes_k a)$ (valid for both $p$ odd, where $(-1)^p = -1$, and $p = 2$, where $+1 = -1$ in $L^{\mathrm{e}}$) gives $D_{n - 1} \circ D_n = 0$, and filtering by $q$ together with \eqref{eq:62} proves that $T_\bullet$ is a free $L^{\mathrm{e}}$-resolution of $L$. Tensoring with $L$ kills every $\xi_{q - 1}$ (as $\widetilde{\eta}$ acts as $0$ on $L$), leaving only $d_{n - q}$ and the base-changed connecting map $\overline{\sigma}_{n - q}$ acting on $\mathrm{H}_r(L \otimes_{L^{\mathrm{e}}} P) \cong L \otimes_K \mathrm{HH}_r^{\mathrm{norm}}(b_K)$ as shuffle multiplication by $[a]$. Filtering $L \otimes_{L^{\mathrm{e}}} T_\bullet$ by $q$ immediately yields two sharp dimension bounds:
+
+   - \emph{Subcase 3a ($da = 0$ in $\Omega^1_{K/k}$, i.e., $a \in k K^p$)}: unconditionally (when $\overline{\sigma}$ is ignored in the spectral sequence),
+\begin{equation}\label{eq:65}
+\begin{split}
+\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L)
+&\le \sum_{q = 0}^n \dim_K \mathrm{HH}_{n - q}^{\mathrm{norm}}(b_K) \\
+&= \sum_{j = 0}^{\lfloor n / 2 \rfloor} \bigl(\dim_K \mathrm{HH}_{n - 2 j}^{\mathrm{norm}}(b_K) + \dim_K \mathrm{HH}_{n - 2 j - 1}^{\mathrm{norm}}(b_K)\bigr),
+\end{split}
+\end{equation}
+which corresponds to adjoining one new differential generator $d\theta$ (exterior degree $1$) and one new Cartier generator (polynomial degree $2$).
+
+   - \emph{Subcase 3b ($da \neq 0$ in $\Omega^1_{K/k}$, i.e., $a \notin k K^p$)}: when $[a] \star (-)$ is exact on $\mathrm{HH}_\bullet^{\mathrm{norm}}(b_K)$ (injective in degree $0$ and $\ker([a] \star) = \mathrm{im}([a] \star)$ in all positive degrees, which holds whenever $\mathrm{HH}_\bullet^{\mathrm{norm}}(b_K)$ has its exterior-polynomial basis with $a$ as its first $p$-basis element), all $q \ge 2$ rows of $L \otimes_{L^{\mathrm{e}}} T_\bullet$ cancel out in homology, leaving only $q = 0, 1$:
+\begin{equation}\label{eq:66}
+\begin{split}
+\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L)
+&\le \dim_L \mathrm{coker}(\overline{\sigma}_{n - 1}) + \dim_L \mathrm{coker}(\overline{\sigma}_{n - 2}) \\
+&= \dim_K \mathrm{HH}_n^{\mathrm{norm}}(b_K),
+\end{split}
+\end{equation}
+corresponding to replacing the exterior generator $da$ by the exterior generator $d\theta$ without adding any Cartier generator.
+
+\subsection{Proof of Theorem 1.10 and characteristic-zero exterior spanning}
+
+\begin{proof}[Proof of Theorem 1.10]
+Fix $\mathrm{char}(k) = p \ge 2$, any adapted $p$-basis $\mathcal{A}$ of $k \subset F$ (with differential index set $J$, generators $s_J : J \to F$, absolute $p$-basis $t_0 : I_0 \to k$ and $t_1 : I_1 \to k$ of $k$ such that $t_0(I_0) \sqcup s_J(J)$ is an absolute $p$-basis of $F$, and expansions $t_1(i) = \sum_\alpha c_{i, \alpha}^p t_0^\alpha$ with $c_{i, \alpha} \in F$ and $y_i = c_{i, 0}$), a total order on $J$, and a unital $k$-basis $b$ of $F$. For each $j \in J$, let $D_j \in \mathrm{Der}_k(F, F)$ be the coordinate derivation satisfying $D_j(s_J(j')) = \delta_{j, j'}$, and for each $i \in I_1$, let $w_i \in \ker \delta^2$ be a symmetric normalized Witt $2$-cocycle representing $\mathcal{W}_{k, F}(\omega_i^*)$ from \eqref{eq:50}, so that $\langle w_{i'}, z_i \rangle_b = \delta_{i', i}$ by \eqref{eq:52}. Notice that for each $i \in I_1$, only finitely many $c_{i, \alpha}$ are nonzero and each involves only finitely many elements of $s_J(J)$, so the active set $J(i) := \{j \in J : \exists \alpha,\, D_j(c_{i, \alpha}) \neq 0\}$ is finite. Define the modified Cartier $2$-cycle $\widetilde{z}_i \in C_2^{\mathrm{norm}}(b)$ by $\widetilde{z}_i := z_i$ for $p \ge 3$ and, for $p = 2$,
+\begin{equation}\label{eq:67}
+\widetilde{z}_i := z_i + \sum_{\substack{j_1, j_2 \in J(i) \\ j_1 < j_2}} \Bigl(\sum_\alpha t_0^\alpha \, D_{j_1}(c_{i, \alpha}) D_{j_2}(c_{i, \alpha})\Bigr) \bigl([s_J(j_1)] \star [s_J(j_2)]\bigr).
+\end{equation}
+
+Since $\partial_1(z_i) = 0$ and $\partial_1([u] \star [v]) = 0$, we have $\widetilde{z}_i \in \ker \partial_1$ for all $p \ge 2$. Let $\Theta_{S, \mu} \in \mathrm{HH}_n^{\mathrm{norm}}(b)$ be the homology class \eqref{eq:16} formed from the ordered shuffle product of $[s_J(j)]$ ($j \in S$) and $\gamma_{\mu(i)}(\widetilde{z}_i)$ ($i \in \mathrm{supp}(\mu)$) (the latter factors commute by Theorem 1.2(b), since each $\gamma_m(\widetilde{z}_i)$ has even degree $2 m$). Note that for $p = 2$, modifying $z_i$ by \eqref{eq:67} simply applies an upper-unitriangular change of basis that eliminates the cross-pairing with $D_{j_1} \smile D_{j_2}$ ($j_1 < j_2$).
+
+\textbf{Step 1 (Biorthogonal cocycles and universal $F$-linear independence).} For every $(S, \mu) \in \mathcal{I}_n(J, I_1)$ with $S = \{j_1 < \dots < j_r\}$, consider the normalized $n$-cocycle
+\begin{equation}\label{eq:68}
+f_{S, \mu} := (D_{j_1} \smile \dots \smile D_{j_r}) \smile \sideset{}{^{\smile}}\prod_{i \in \mathrm{supp}(\mu)} w_i^{\smile \mu(i)} \in \ker \delta^n.
+\end{equation}
+
+We claim that for all $(S, \mu), (T, \nu) \in \mathcal{I}_n(J, I_1)$, the Kronecker pairing satisfies
+\begin{equation}\label{eq:69}
+\langle f_{S, \mu}, \Theta_{T, \nu} \rangle_b = \begin{cases} 1, & (S, \mu) = (T, \nu), \\ 0, & (S, \mu) \neq (T, \nu). \end{cases}
+\end{equation}
+
+Indeed, by the cochain-level cup-shuffle identity
+\begin{equation}\label{eq:70}
+\langle \alpha \smile \beta, x \star y \rangle_b = \langle \alpha, x \rangle_b \, \langle \beta, y \rangle_b \qquad (\deg \alpha = \deg x,\ \deg \beta = \deg y)
+\end{equation}
+
+(verified by decomposing every $(p + q)$-shuffle splitting into a $p$-prefix and a $q$-suffix: a shuffle of the normalized chain factors $x$ and $y$ matches the first $p$ inputs of $\alpha$ and last $q$ inputs of $\beta$ with a \emph{single} unit-sign permutation when $\alpha, \beta$ are paired against the individual factors, and more generally when $\alpha = D_j$ is a derivation or $\alpha = w_i$ is a symmetric $2$-cocycle obeys the derivation/coalgebra Leibniz pairing rule on $x \star y$ and on $\gamma_m(\widetilde{z}_i)$):
+
+\begin{enumerate}
+\item Each $D_j$ pairs to $\delta_{j, j'}$ with $[s_J(j')]$; therefore $D_{j_1} \smile \dots \smile D_{j_r}$ pairs to $\delta_{S, T}$ with $\bigstar_{j' \in T} [s_J(j')]$ (for ordered $S$ and $T$ of the same size $r$), and for $j_1 < j_2$ we have $\langle D_{j_1} \smile D_{j_2}, \widetilde{z}_i \rangle_b = 0$: for $p \ge 3$, $\langle D_{j_1} \smile D_{j_2}, \zeta_b(c) \rangle_b = \sum_{a = 1}^{p - 1} c^{p - 1 - a} D_{j_1}(c) \cdot a c^{a - 1} D_{j_2}(c) = \binom{p}{2} c^{p - 2} D_{j_1}(c) D_{j_2}(c) = 0$ because $p \mid \binom{p}{2}$; for $p = 2$, $\langle D_{j_1} \smile D_{j_2}, z_i \rangle_b = \sum_\alpha t_0^\alpha D_{j_1}(c_{i, \alpha}) D_{j_2}(c_{i, \alpha})$, which cancels the correction term in \eqref{eq:67} modulo $2$.
+\item Each symmetric $2$-cocycle $w_i$ annihilates $[u] \star [v] = 1 \otimes ([u | v] - [v | u])$ and satisfies $\langle w_i, \widetilde{z}_{i'} \rangle_b = \langle w_i, z_{i'} \rangle_b = \delta_{i, i'}$ by \eqref{eq:52}.
+\item Expanding a shuffle product of $|T|$ degree-$1$ factors and divided powers $\gamma_{\nu(i)}(\widetilde{z}_i)$ against the $|S|$ distinct derivations $D_{j_1}, \dots, D_{j_r}$ ($j_1 < \dots < j_r$) and the symmetric $2$-cocycles $w_i$: a block inside $\gamma_m(\widetilde{z}_{i'})$ cannot split as $1 + 1$ across two distinct factors because every $2$-slot of $\widetilde{z}_{i'}$ pairs to $0$ against $D_{j_a} \smile D_{j_b}$ ($a < b$), while splitting one slot into $D_j$ and one into $w_i$ leaves an odd leftover parity forcing another $1 + 1$ split across distinct $D_{j_a}, D_{j_b}$ (with vanishing symmetric contraction against $w_i$). Hence every nonzero contribution matches $D_{j_1}, \dots, D_{j_r}$ bijectively onto the $|T|$ degree-$1$ factors (forcing $T = S$, with factor $1$) and matches the remaining factors $\prod_i w_i^{\smile \mu(i)}$ against $\bigstar_{i'} \gamma_{\nu(i')}(\widetilde{z}_{i'})$, which equals $\delta_{\mu, \nu}$ by Theorem 1.2(c) and $\langle w_i, \widetilde{z}_{i'} \rangle_b = \delta_{i, i'}$. This establishes \eqref{eq:69}, and immediately implies that $\{\Theta_{S, \mu} : (S, \mu) \in \mathcal{I}_n(J, I_1)\}$ is $F$-linearly independent in $\mathrm{HH}_n^{\mathrm{norm}}(b)$ for \emph{every} field extension $k \subset F$ in $\mathrm{char}(k) = p \ge 2$.
+\end{enumerate}
+
+\textbf{Step 2 (Exact equality for finitely generated extensions $k \subset L$).} Suppose $L = k(\alpha_1, \dots, \alpha_m)$ is finitely generated over $k$. Then both invariants $d_1 := \dim_L \Omega^1_{L/k} = |J|$ and $d_2 := \dim_L \Gamma_{L/k} = |I_1|$ are finite (from the Jacobi--Zariski sequence $0 \to \Gamma_{L/k} \to \Omega^1_{k/\mathbb{F}_p} \otimes_k L \to \Omega^1_{L/\mathbb{F}_p} \to \Omega^1_{L/k} \to 0$, and the elementary degree identity $d_1 - d_2 = \mathrm{tr.deg}_k(L)$ proved by induction along a one-step tower). Inducting on $m$ from $L = k$ (where $\dim_k \mathrm{HH}_0 = 1$ and $\dim_k \mathrm{HH}_n = 0$ for $n \ge 1$): factor $k = K_0 \subset K_1 \subset \dots \subset K_s = L$ into steps of three kinds: (i) purely transcendental $K_{t + 1} = K_t(x)$ (which increases $d_1$ by $1$, leaves $d_2$ unchanged, and multiplies the Hilbert series upper bound by $1 + u$ via \eqref{eq:61}); (ii) finite separable $K_{t + 1} = K_t(\alpha)$ (which leaves both $d_1$ and $d_2$ unchanged and preserves the Hilbert series upper bound via \eqref{eq:60}); and (iii) simple radicial $K_{t + 1} = K_t(\theta)$ with $\theta \notin K_t$, $\theta^p = a \in K_t$. For (iii):
+
+\begin{itemize}
+\item if $da = 0$ in $\Omega^1_{K_t/k}$, then $d_1$ increases by $1$ and $d_2$ increases by $1$, and \eqref{eq:65} multiplies the Hilbert series bound $\sum_{n \ge 0} (\dim \mathrm{HH}_n) u^n$ by $(1 + u)/(1 - u^2)$, matching $|\mathcal{I}_n(d_1 + 1, d_2 + 1)| =\allowbreak \sum_{q = 0}^n |\mathcal{I}_{n - q}(d_1, d_2)|$;
+\item if $da \neq 0$ in $\Omega^1_{K_t/k}$, then $d_1$ and $d_2$ are both unchanged, and $a$ extends to the first element of an adapted $p$-basis of $K_t/k$; by the induction hypothesis on $K_t$, $\{\Theta_{S, \mu}\}$ is already a $K_t$-basis of $\mathrm{HH}_\bullet^{\mathrm{norm}}(b_{K_t})$ on which $[a] \star (-)$ sends $\Theta_{S, \mu}$ to $\Theta_{\{j_0\} \cup S, \mu}$ for $j_0 \notin S$ and to $0$ for $j_0 \in S$ (because $[a] \star [a] = \overline{\sigma}_1(\overline{\sigma}_0(1)) = 0$ holds in \emph{all} characteristics including $p = 2$), so $[a] \star (-)$ is exact and \eqref{eq:66} gives $\dim_{K_{t + 1}} \mathrm{HH}_n^{\mathrm{norm}}(b_{K_{t + 1}}) \le |\mathcal{I}_n(d_1, d_2)|$.
+\end{itemize}
+
+Comparing this upper bound $\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L) \le |\mathcal{I}_n(J_L, I_{1, L})|$ with the lower bound $\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L) \ge |\mathcal{I}_n(J_L, I_{1, L})|$ from Step 1 forces \emph{equality} at every step, proving that $\{\Theta_{S, \mu}\}$ is an $L$-basis of $\mathrm{HH}_n^{\mathrm{norm}}(b_L)$ for every finitely generated extension $k \subset L$ in every prime characteristic $p \ge 2$.
+
+\emph{(Characteristic-$0$ counterpart, completing Section 3.2.)} When $\mathrm{char}(k) = 0$ and $L/k$ is finitely generated, only steps (i) and (ii) occur (every algebraic step is separable), giving $\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L) \le \binom{d}{n}$ where $d = \mathrm{tr.deg}_k(L) = \dim_L \Omega^1_{L/k}$, while the antisymmetrized exterior cycles $\Theta_S = [\bigstar_{j \in S} [s_J(j)]]$ pair biorthogonally with $D_{j_1} \smile \dots \smile D_{j_n}$ ($|S| = n$), forcing $\dim_L \mathrm{HH}_n^{\mathrm{norm}}(b_L) = \binom{d}{n}$ and showing that the exterior cycles span $\mathrm{HH}_n^{\mathrm{norm}}(b_L)$. Passing to a general extension $k \subset F$ in $\mathrm{char}(k) = 0$ by filtered colimit over finitely generated subextensions $L = k(E)$ (every cycle $z \in \ker \partial_{n - 1}$ has finite support, hence lifts to a cycle over a finitely generated intermediate field $L \subset F$ obtained by adjoining the finitely many entries of $z$ and the coefficients expressing $\partial_{n - 1}(z) = 0$) shows that $\mathrm{HH}_n^{\mathrm{norm}}(b_F)$ is generated over $F$ by exterior cycles $[\bigstar_{r = 1}^n [a_r]]$ ($a_r \in F$). Expanding each $da_r = \sum_j c_{r, j} ds_J(j)$ in a K\"{a}hler basis and observing the degree-$2$ relation $[x y] \equiv x [y] + y [x] \pmod{\mathrm{im}\, \partial_1}$ completes the characteristic-zero spanning step for Theorems 1.3 and 1.4 in Section 3.2. (Indeed, for $n = 2$ in $\mathrm{char}(k) = 0$, every $k \subset F$ satisfies $\mathrm{H}^2_{\mathrm{bar}}(k, F) \cong \mathrm{Alt}^2_F(\Omega^1_{F/k})$: any symmetric normalized $2$-cocycle gives a commutative square-zero $k$-algebra extension $0 \to F \to E \to F \to 0$, which splits over $k$ via Zorn's lemma using separability in characteristic $0$, proving that all normalized cycles are generated by exterior cycles.)
+
+\textbf{Step 3 (Filtered colimit to arbitrary extensions $k \subset F$ in $\mathrm{char}(k) = p \ge 2$).} Let $z \in \ker \partial_{n - 1} \subset C_n^{\mathrm{norm}}(b)$ be any normalized $n$-cycle for an arbitrary field extension $k \subset F$ in $\mathrm{char}(k) = p \ge 2$. Since $z$ is a finite $F$-linear combination of normalized basis tuples $[b(u_1) | \dots | b(u_n)]$, there is a finitely generated subextension $L = k(E) \subset F$ containing all scalar coefficients and all bar entries appearing in $z$ such that $z$ is the pushforward along $L \hookrightarrow F$ of a normalized $n$-cycle $z_L \in \ker \partial_{n - 1}^L \subset C_n^{\mathrm{norm}}(b_L)$ (choose any unital $k$-basis $b_L$ of $L$ extending $1$ and note that pushforward of normalized homology is independent of the choice of unital $k$-basis). Applying Step 2 to $k \subset L$ with an adapted $p$-basis $\mathcal{A}_L$ writes $[z_L]$ as a finite $L$-linear combination of shuffle products of $[u]$ ($u \in L$) and divided powers $\gamma_m(z_{L, r})$ of Cartier $2$-cycles attached to relations $t_r = \sum_\beta e_{r, \beta}^p a_\beta \in k$ ($e_{r, \beta} \in L$, $a_\beta \in k$). Pushing forward along $L \hookrightarrow F$ sends every $[u]$ into the $F$-span of $\{[s_J(j)] : j \in J\}$ (since $[u v] - u [v] - v [u] = -\partial_1(1 \otimes [u | v])$ implies $[x^p] = p x^{p - 1} [x] = 0$ in $\mathrm{HH}_1^{\mathrm{norm}}(b)$ and expresses every $[s^\alpha]$ as an $F$-linear combination of $\{[s_J(j)] : j \in J\}$), and sends every $L$-Cartier $2$-cycle $z_{L, r}$ into the $F$-span of $\{\widetilde{z}_i : i \in I_1\} \cup \{[s_J(j_1)] \star [s_J(j_2)] : j_1 < j_2\}$ modulo $\mathrm{im}\, \partial_2$: indeed, the difference between $z_{L, r}$ and the corresponding $F$-linear combination of $\{\widetilde{z}_i : i \in I_1\}$ has zero pairing with every Witt $2$-cocycle $w_i$ ($i \in I_1$) and expands via the divided-power addition and scalar-multiplication identities
+\begin{equation}\label{eq:71}
+\begin{split}
+\gamma_m(x + y) &= \sum_{a + c = m} \gamma_a(x) \star \gamma_c(y), \qquad
+\gamma_m(c \, x) = c^m \, \gamma_m(x), \\
+\gamma_m(x + \partial_2 w) &\equiv \gamma_m(x) \pmod{\mathrm{im}\, \partial_{2 m}}
+\end{split}
+\end{equation}
+
+(where the $n = 2$ decomposition follows by duality from square-zero extension splitting: every normalized $2$-cocycle annihilating all $[s_J(j_1)] \star [s_J(j_2)]$ ($j_1 < j_2$) and all $\widetilde{z}_i$ ($i \in I_1$) is cohomologous to a symmetric $2$-cocycle whose commutative square-zero extension $E_f$ obeys \eqref{eq:45} with vanishing Cartier obstruction on $t_1(I_1)$, hence splits as a $k$-algebra and is a coboundary; moreover, for every $m \ge 2$ and all $u, v \in F$, $\gamma_m([u] \star [v]) \in \mathrm{im}\, \partial_{2 m}$ in \emph{every} characteristic including $p = 2$, obtained by specializing the universal cycle $\gamma_m([X_1] \star [X_2])$ along $k[X_1, X_2] \to F$, $X_1 \mapsto u$, $X_2 \mapsto v$, and using Koszul vanishing $\mathrm{HH}_{2 m}^k(k[X_1, X_2]) = 0$ for $2 m \ge 4 > 2$, while $\gamma_m(\partial_2 w) \in \mathrm{im}\, \partial_{2 m}$ holds directly by the universal divided-power boundary identity). Consequently $[z]$ lies in the $F$-span of $\{\Theta_{S, \mu} : (S, \mu) \in \mathcal{I}_n(J, I_1)\}$. Combined with Step 1, $\{\Theta_{S, \mu} : (S, \mu) \in \mathcal{I}_n(J, I_1)\}$ is an $F$-basis of $\mathrm{HH}_n^{\mathrm{norm}}(b)$ in every degree $n \ge 0$, establishing Theorem 1.10 in full generality.
+\end{proof}
+
+\section{Hochschild Cohomology Algebra for Inseparable Extensions}
+
+With Theorem 1.10 in hand, both structure theorems for $\mathrm{HH}^*_k(F, F)$ of an arbitrary field extension $k \subset F$ in prime characteristic $p \ge 2$ follow cleanly and without cardinality restrictions by combining universal coefficient duality (Theorem 1.2(a)) with the exact pairing against the homology basis $\Theta_{S, \mu}$.
+
+Fix an arbitrary field extension $k \subset F$ of prime characteristic $p \ge 2$, an adapted $p$-basis $\mathcal{A}$ of $F/k$ with any total order on $J$, and a unital $k$-basis $b$ of $F$. For each degree $n \ge 0$, combine Theorems 1.1, 1.2(a), and 1.10 to define the $F$-linear bijection
+\begin{equation}\label{eq:72}
+\Xi_n : \mathrm{HH}^n_k(F, F) \xrightarrow{\sim} \mathrm{H}^n_{\mathrm{bar}}(k, F) \xrightarrow{\sim} \mathrm{Hom}_F\bigl(\mathrm{HH}_n^{\mathrm{norm}}(b), F\bigr) \xrightarrow{\sim} \prod_{(S, \mu) \in \mathcal{I}_n(J, I_1)} F,
+\end{equation}
+sending $[f] \in \mathrm{H}^n_{\mathrm{bar}}(k, F)$ ($f$ a normalized $n$-cocycle) to the function $(S, \mu) \mapsto \langle f, \Theta_{S, \mu} \rangle_b$. For every $\alpha \in \prod_{(S, \mu) \in \mathcal{I}_n(J, I_1)} F$, the unique cohomology class $\Xi_n^{-1}(\alpha)$ is represented on any \emph{finite} subset $\mathcal{F} \subset \mathcal{I}_n(J, I_1)$ by the finite $F$-linear combination of the biorthogonal cocycles \eqref{eq:68},
+\begin{equation}\label{eq:73}
+f_{\alpha, \mathcal{F}} := \sum_{(S, \mu) \in \mathcal{F}} \alpha(S, \mu) \, f_{S, \mu} \in \ker \delta^n.
+\end{equation}
+
+Crucially, to compute $(\Xi_{m + n}([f] \smile [g]))(U, \nu) = \langle f \smile g, \Theta_{U, \nu} \rangle_b$ for a \emph{single} target index $(U, \nu) \in \mathcal{I}_{m + n}(J, I_1)$, let $J_0 \subset J$ be the finite set
+\begin{equation}\label{eq:74}
+J_0 := U \cup \bigcup_{i \in \mathrm{supp}(\nu)} J(i), \qquad I_{1, 0} := \mathrm{supp}(\nu) \subset I_1,
+\end{equation}
+where $J(i)$ is the finite active set of $i$ in \eqref{eq:67}, and let $\mathcal{F}_m := \{(S, \mu) \in \mathcal{I}_m(J, I_1) : S \subseteq J_0,\ \mathrm{supp}(\mu) \subseteq I_{1, 0}\}$ and similarly $\mathcal{F}_n \subset \mathcal{I}_n(J, I_1)$. Notice that both $\mathcal{F}_m$ and $\mathcal{F}_n$ are \emph{finite} sets. We prove the finite-truncation principle: for any normalized $m$-cocycle $f$ with $\alpha = \Xi_m([f])$ and any normalized $n$-cocycle $g$ with $\beta = \Xi_n([g])$,
+\begin{equation}\label{eq:75}
+\langle f \smile g, \Theta_{U, \nu} \rangle_b = \bigl\langle f_{\alpha, \mathcal{F}_m} \smile f_{\beta, \mathcal{F}_n},\, \Theta_{U, \nu} \rangle_b.
+\end{equation}
+
+Indeed, by the definition of $\Theta_{U, \nu}$ as a shuffle product of $[s_J(j)]$ ($j \in U$) and $\gamma_{\nu(i)}(\widetilde{z}_i)$ ($i \in I_{1, 0}$), every bar chain occurring in $\Theta_{U, \nu}$ splits under the Alexander--Whitney diagonal $\Delta_{m, n} : C_{m + n}^{\mathrm{norm}}(b) \to C_m^{\mathrm{norm}}(b) \otimes_F C_n^{\mathrm{norm}}(b)$ (defined by $\Delta_{m, n}(1 \otimes [u_1 | \dots | u_{m + n}]) = \sum (\text{prefix of length } m) \otimes (\text{suffix of length } n)$, which is a chain map obeying $\langle f \smile g, z \rangle_b = (f \otimes g)(\Delta_{m, n}(z))$ and is a homomorphism for the shuffle product $\star$ \cite{EilenbergZilber1953}, \cite[Chapter VIII, Section 8]{MacLane1963}) into a linear combination of pure tensors $x \otimes y \in \mathrm{HH}_m^{\mathrm{norm}}(b) \otimes_F \mathrm{HH}_n^{\mathrm{norm}}(b)$ evaluated via the K\"{u}nneth pairing:
+
+\begin{enumerate}
+\item On each exterior factor $[s_J(j)]$ ($j \in U$), $\Delta([s_J(j)]) = [s_J(j)] \otimes 1 + 1 \otimes [s_J(j)]$.
+\item On each modified Cartier $2$-cycle $\widetilde{z}_i$ ($i \in I_{1, 0}$), let us compute its homology coproduct $\overline{\Delta}(\widetilde{z}_i) \in \bigoplus_{a + c = 2} \mathrm{HH}_a^{\mathrm{norm}}(b) \otimes_F \mathrm{HH}_c^{\mathrm{norm}}(b)$ directly by evaluating against the biorthogonal basis:
+\begin{itemize}
+\item the $(2, 0)$ and $(0, 2)$ components are $[\widetilde{z}_i] \otimes 1$ and $1 \otimes [\widetilde{z}_i]$;
+\item the $(1, 1)$ component belongs to $\mathrm{HH}_1^{\mathrm{norm}}(b) \otimes_F \mathrm{HH}_1^{\mathrm{norm}}(b) \cong \Omega^1_{F/k} \otimes_F \Omega^1_{F/k}$, whose $(j_1, j_2)$ coordinate is $\langle D_{j_1} \smile D_{j_2}, \widetilde{z}_i \rangle_b$.
+\begin{itemize}
+\item When $p \ge 3$: for \emph{all} $j_1, j_2 \in J$ (both $j_1 \neq j_2$ and $j_1 = j_2$), $\langle D_{j_1} \smile D_{j_2}, \zeta_b(c) \rangle_b = \binom{p}{2} c^{p - 2} D_{j_1}(c) D_{j_2}(c) = 0$ since $p \mid \binom{p}{2}$ for every odd prime $p$. Hence the $(1, 1)$ component vanishes identically:
+\begin{equation}\label{eq:76}
+\overline{\Delta}\bigl([\widetilde{z}_i]\bigr) = [\widetilde{z}_i] \otimes 1 + 1 \otimes [\widetilde{z}_i] \qquad (p \ge 3),
+\end{equation}
+and more generally $\overline{\Delta}([\gamma_m(\widetilde{z}_i)]) = \sum_{a + c = m} [\gamma_a(\widetilde{z}_i)] \otimes [\gamma_c(\widetilde{z}_i)]$.
+\item When $p = 2$: for $j_1 < j_2$, $\langle D_{j_1} \smile D_{j_2}, \widetilde{z}_i \rangle_b = 0$ by \eqref{eq:67}, and since $D_{j_1} \smile D_{j_2} + D_{j_2} \smile D_{j_1} = \delta^1(D_{j_1} \circ D_{j_2})$ is a coboundary, $\langle D_{j_2} \smile D_{j_1}, \widetilde{z}_i \rangle_b = \langle D_{j_1} \smile D_{j_2}, \widetilde{z}_i \rangle_b = 0$ as well. For $j_1 = j_2 = j$, \eqref{eq:57}--\eqref{eq:58} give $\langle D_j \smile D_j, \widetilde{z}_i \rangle_b = \langle w_{\mathfrak{c}_2(D_j)}, \widetilde{z}_i \rangle_b = \mathfrak{c}_2(D_j)(\omega_i) = C_{i, j}$, which vanishes outside the \emph{finite} set $J(i)$. Therefore the $(1, 1)$ component is the \emph{exact} finite diagonal sum
+\begin{equation}\label{eq:77}
+\overline{\Delta}\bigl([\widetilde{z}_i]\bigr) = [\widetilde{z}_i] \otimes 1 + 1 \otimes [\widetilde{z}_i] + \sum_{j \in J(i)} C_{i, j} \, [s_J(j)] \otimes [s_J(j)] \qquad (p = 2),
+\end{equation}
+and on each divided power $\gamma_m(\widetilde{z}_i)$ ($m \ge 0$), the map $\overline{\Delta}$ respects divided powers:
+\begin{equation}\label{eq:78}
+\begin{split}
+\overline{\Delta}\bigl([\gamma_m(\widetilde{z}_i)]\bigr)
+= \sum_{\substack{a + c + |K_i| = m \\ K_i \subseteq J(i)}}
+  \Bigl(\prod_{j \in K_i} C_{i, j}\Bigr)
+  &\Bigl([\gamma_a(\widetilde{z}_i)] \star \bigstar_{j \in K_i} [s_J(j)]\Bigr) \\
+  &\otimes \Bigl([\gamma_c(\widetilde{z}_i)] \star \bigstar_{j \in K_i} [s_J(j)]\Bigr),
+\end{split}
+\end{equation}
+where subsets $K_i \subseteq J(i)$ with repeated $j$ drop out automatically because $[s_J(j)] \star [s_J(j)] = 0$ in characteristic $2$.
+\end{itemize}
+\end{itemize}
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem 1.11]
+Assume $\mathrm{char}(k) = p \ge 3$. Taking the graded direct sum of the $F$-linear isomorphisms $\Xi_n$ of \eqref{eq:72} gives an $F$-linear isomorphism $\Xi : \mathrm{HH}^*_k(F, F) \xrightarrow{\;\sim\;} \widehat{\Lambda}_F(J, I_1)$ sending $1 \in \mathrm{HH}^0_k(F, F)$ to $1$ (as $\Theta_{\emptyset, 0} = [1]$). For homogeneous $x \in \mathrm{HH}^m_k(F, F)$ and $y \in \mathrm{HH}^n_k(F, F)$ represented by normalized cocycles $f$ and $g$, and any $(U, \nu) \in \mathcal{I}_{m + n}(J, I_1)$, expanding $\overline{\Delta}(\Theta_{U, \nu})$ via \eqref{eq:76} and the graded-commutativity of the shuffle product yields
+\begin{equation}\label{eq:79}
+\overline{\Delta}(\Theta_{U, \nu}) = \sum_{\substack{S \sqcup T = U \\ \mu_1 + \mu_2 = \nu}} \varepsilon(S, T) \, \Theta_{S, \mu_1} \otimes \Theta_{T, \mu_2},
+\end{equation}
+where only the degree-$(m, n)$ summands ($(S, \mu_1) \in \mathcal{I}_m(J, I_1)$, $(T, \mu_2) \in \mathcal{I}_n(J, I_1)$) pair nontrivially with $f \otimes g$, and the Koszul sign between $\Theta_{S, \mu_1}$ and $\Theta_{T, \mu_2}$ reduces purely to $\varepsilon(S, T)$ because every factor $\gamma_{\mu(i)}(\widetilde{z}_i)$ has even degree $2 \mu(i)$. Applying $f \otimes g$ to \eqref{eq:79} gives
+\begin{equation}\label{eq:80}
+\begin{split}
+\Xi_{m + n}(x y)(U, \nu)
+= \sum_{\substack{(S, \mu_1) \in \mathcal{I}_m(J, I_1),\ (T, \mu_2) \in \mathcal{I}_n(J, I_1) \\ S \cap T = \emptyset,\ S \cup T = U,\ \mu_1 + \mu_2 = \nu}}
+  &\varepsilon(S, T) \, \Xi_m(x)(S, \mu_1) \\
+  &\cdot \Xi_n(y)(T, \mu_2),
+\end{split}
+\end{equation}
+which is verbatim the product \eqref{eq:6} in $\widehat{\Lambda}_F(J, I_1)$. By bilinearity, $\Xi$ is an isomorphism of graded $F$-algebras, proving \eqref{eq:17}. When $I_1 = \emptyset$, the only $\mu \in \mathbb{N}^{(\emptyset)}$ is $\mu = 0$, giving $\mathcal{I}_n(J, \emptyset) \cong \mathcal{P}_n(J)$ and $\widehat{\Lambda}_F(J, \emptyset) \cong \widehat{\Lambda}_F(J)$ canonically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.12]
+Assume $\mathrm{char}(k) = 2$. First, for each $i \in I_1$, the row $j \mapsto C_{i, j} = \mathfrak{c}_2(D_j)(\omega_i) = \sum_\alpha t_0^\alpha D_j(c_{i, \alpha})^2$ (see \eqref{eq:57}) vanishes outside the finite set $J(i)$, so $C : I_1 \to F^{(J)}$ is row-finite and the completed Clifford-polynomial series algebra $\widehat{\mathrm{Cl}}_F(J, I_1, C)$ is well defined (associativity, unitality, and the generator square law $e_j^2 = \sum_{i \in I_1} C_{i, j} T_i$ of \eqref{eq:8} hold directly from the explicit sum over disjoint overlap splittings in characteristic $2$, where all signs equal $+1$). Note also that $J$ requires no order to define $\widehat{\mathrm{Cl}}_F(J, I_1, C)$, while choosing any well-ordering on $J$ constructs the homology basis $\Theta_{S, \mu}$ and the degreewise $F$-linear isomorphism $\Xi_n$ of \eqref{eq:72}.
+
+For homogeneous $x \in \mathrm{HH}^m_k(F, F)$ and $y \in \mathrm{HH}^n_k(F, F)$ represented by normalized cocycles $f$ and $g$, and any $(U, \nu) \in \mathcal{I}_{m + n}(J, I_1)$, take the product of $\overline{\Delta}([s_J(j)]) = [s_J(j)] \otimes 1 + 1 \otimes [s_J(j)]$ over $j \in U$ and $\overline{\Delta}([\gamma_{\nu(i)}(\widetilde{z}_i)])$ from \eqref{eq:78} over $i \in \mathrm{supp}(\nu)$ in characteristic $2$ (where all shuffle signs equal $+1$). In a product term indexed by $S \subseteq U$ (with $T = U \setminus S$) and subsets $K_i \subseteq J(i)$ ($i \in \mathrm{supp}(\nu)$) with $a_i + c_i + |K_i| = \nu(i)$, the tensor factor vanishes whenever two distinct $K_i, K_{i'}$ overlap or whenever some $K_i$ intersects $S$ or $T$ (again because $[s_J(j)] \star [s_J(j)] = 0$ in characteristic $2$). Thus the surviving terms are indexed precisely by finite subsets $K = \bigsqcup_{i \in \mathrm{supp}(\nu)} K_i \subseteq J \setminus U$ equipped with the map $\tau : K \to \mathrm{supp}(\nu)$ assigning each $j \in K_i$ to $i$, and decompositions $\mu_1(i) + \mu_2(i) + |\tau^{-1}(i)| = \nu(i)$ with $(S \cup K, \mu_1) \in \mathcal{I}_m(J, I_1)$ and $((U \setminus S) \cup K, \mu_2) \in \mathcal{I}_n(J, I_1)$:
+\begin{equation}\label{eq:81}
+\begin{split}
+\overline{\Delta}(\Theta_{U, \nu})
+= \sum_{S \subseteq U} \sum_{K \subseteq J \setminus U}
+  \sum_{\tau : K \to \mathrm{supp}(\nu)} \sum_{\mu_1 + \mu_2 + \tau_* 1 = \nu}
+  &\Bigl(\prod_{j \in K} C_{\tau(j), j}\Bigr) \\
+  &\cdot \Theta_{S \cup K, \mu_1} \otimes \Theta_{(U \setminus S) \cup K, \mu_2}.
+\end{split}
+\end{equation}
+
+Only finitely many pairs $(K, \tau)$ have $\prod_{j \in K} C_{\tau(j), j} \neq 0$, because each $j \in K$ must belong to the finite support of $C_{\tau(j), -}$ and $\tau(j)$ ranges over the finite set $\mathrm{supp}(\nu)$. Evaluating $f \otimes g$ on \eqref{eq:81} gives
+\begin{equation}\label{eq:82}
+\begin{split}
+\Xi_{m + n}(x y)(U, \nu)
+= \sum_{S, K, \tau, \mu_1, \mu_2}
+  &\Bigl(\prod_{j \in K} C_{\tau(j), j}\Bigr) \\
+  &\cdot \Xi_m(x)(S \cup K, \mu_1) \, \Xi_n(y)\bigl((U \setminus S) \cup K, \mu_2\bigr),
+\end{split}
+\end{equation}
+which agrees term for term with the Clifford-polynomial product $(\Xi_m(x) \cdot_C \Xi_n(y))(U, \nu)$ of \eqref{eq:7}. Notice that every nonzero summand in \eqref{eq:82} has $S \cup K \subseteq J_0$ and $(U \setminus S) \cup K \subseteq J_0$, matching the finite truncation \eqref{eq:75} as well (where evaluating $f_{S_1, \mu_1} \smile f_{S_2, \mu_2}$ directly using $D_j \smile D_j = w_{\mathfrak{c}_2(D_j)} = \sum_i C_{i, j} w_i$ on $K = S_1 \cap S_2$ and $D_{j_1} \smile D_{j_2} \equiv D_{j_2} \smile D_{j_1}$ modulo coboundaries produces the identical identity \eqref{eq:82}). By bilinearity, $\Xi : \mathrm{HH}^*_k(F, F) \xrightarrow{\;\sim\;} \widehat{\mathrm{Cl}}_F(J, I_1, C)$ is an isomorphism of graded $F$-algebras sending the coordinate derivation class $[D_j]$ to the generator $e_j$ with $e_j^2 = \sum_{i \in I_1} C_{i, j} T_i$, proving \eqref{eq:18}. Finally, when $C = 0$, only the term $K = \emptyset$ survives in \eqref{eq:82} (since the empty product equals $1$ and every nonempty $K$ vanishes), collapsing $\widehat{\mathrm{Cl}}_F(J, I_1, 0)$ to $\widehat{\Lambda}_F(J, I_1)$ (where $\varepsilon(S, T) = 1$ in characteristic $2$); and when $I_1 = \emptyset$, necessarily $\nu = 0$ and $K = \emptyset$, collapsing $\widehat{\mathrm{Cl}}_F(J, \emptyset, C)$ to $\widehat{\Lambda}_F(J)$. This completes the proof of Theorem 1.12 and of all twelve theorems of Section 1.
+\end{proof}
+
+\section{Formal Verification}
+
+All definitions, intermediate lemmas, and main results of Sections 1--6 have been formally verified in Lean in the self-contained module \leandecl{Mathoverflow490678.lean} within the \leandecl{Mathoverflow490678} namespace, depending solely on the standard axioms \leandecl{propext}, \leandecl{Classical.choice}, and \leandecl{Quot.sound} with zero unproven assumptions. All graded Hochschild cohomology groups and products are built directly from the categorical Yoneda \leandecl{Ext} functor on the diagonal $(F \otimes_k F)$-module, uniformly across arbitrary universe levels, characteristics, and extension cardinalities. Table 3 records the correspondence between the definitions and theorems of this paper and the principal public declarations in \leandecl{Mathoverflow490678.lean}.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\caption{Principal formalized declarations in \texttt{Mathoverflow490678.lean}.}\label{tab:lean}\\
+\toprule
+Paper item & Formalized declarations in \texttt{Mathoverflow490678.lean} \\
+\midrule
+\endfirsthead
+\toprule
+Paper item & Formalized declarations in \texttt{Mathoverflow490678.lean} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sec. 1, $\mathrm{HH}^*_k(F, F)$ and $k(x_i)$ & \leandecl{diagonalModule} (\texttt{\#L40}), \leandecl{HH} (\texttt{\#L43}), \leandecl{instGRingHH} (\texttt{\#L49}), \leandecl{GenRatFunc} (\texttt{\#L78}), \leandecl{InfRatFunc} (\texttt{\#L80}) \\
+\addlinespace[3pt]
+Theorem 1.1 (Yoneda--bar algebra) & \leandecl{BarHH} (\texttt{\#L151}), \leandecl{yonedaAlgebraEquivBarCohomology} (\texttt{\#L650}), \leandecl{yonedaLinearEquivBarHH} (\texttt{\#L653}) \\
+\addlinespace[3pt]
+Theorem 1.2 (duality, shuffle, $\gamma_m$) & \leandecl{barHH\_normalized\_rep\_and\_exact} (\texttt{\#L660}), \leandecl{NormHH} (\texttt{\#L790}), \leandecl{normShuf} (\texttt{\#L854}), \leandecl{normShuf\_comm} (\texttt{\#L1065}), \leandecl{normShuf\_assoc} (\texttt{\#L1070}), \leandecl{normDiff\_normShuf} (\texttt{\#L1074}), \leandecl{normDivPow} (\texttt{\#L1117}), \leandecl{normDivPow\_cycle} (\texttt{\#L1129}), \leandecl{symmetric\_cocycle\_dividedPower\_pairing} (\texttt{\#L1167}), \leandecl{barHHEquivDualNormHH} (\texttt{\#L1240}), \leandecl{symmetric\_cocycle\_not\_isNilpotent} (\texttt{\#L1244}) \\
+\addlinespace[3pt]
+Sec. 1, graded target algebras & \leandecl{AltForm} (\texttt{\#L1367}), \leandecl{ExtPolyIdx} (\texttt{\#L1467}), \leandecl{CompletedExtPolySeries} (\texttt{\#L1571}), \leandecl{CompletedExteriorSeries} (\texttt{\#L1631}), \leandecl{AltAlgebra} (\texttt{\#L1753}), \leandecl{altAlgebraEquivSeries} (\texttt{\#L1758}), \leandecl{symplecticSeries} (\texttt{\#L1886}), \leandecl{symplecticSeries\_pow} (\texttt{\#L1889}), \leandecl{exteriorDualToAlt\_injective} (\texttt{\#L2023}), \leandecl{exteriorDualToAlt\_bijective\_and\_generation} (\texttt{\#L2098}), \leandecl{AltMultiderivation} (\texttt{\#L2174}), \leandecl{altFormKaehlerToMultideriv\_bijective} (\texttt{\#L2185}), \leandecl{CliffordExtPolySeries} (\texttt{\#L2399}), \leandecl{cliffordExtGen\_sq} (\texttt{\#L2404}) \\
+\addlinespace[3pt]
+Secs. 3 and 5, adapted $p$-bases & \leandecl{IsMacLaneSeparable} (\texttt{\#L2517}), \leandecl{isMacLaneSeparable\_genRatFunc} (\texttt{\#L2534}), \leandecl{isMacLaneSeparable\_infRatFunc} (\texttt{\#L2555}), \leandecl{genRatFuncKaehlerBasis} (\texttt{\#L2601}), \leandecl{PBasis} (\texttt{\#L2652}), \leandecl{AdaptedPBasis} (\texttt{\#L2811}), \leandecl{exists\_adaptedPBasis} (\texttt{\#L2821}), \leandecl{ImperfectionModule} (\texttt{\#L2855}), \leandecl{adaptedKaehlerBasis} (\texttt{\#L2903}), \leandecl{adaptedImperfBasis} (\texttt{\#L2967}), \leandecl{isMacLaneSeparable\_iff\_imperfection} (\texttt{\#L2971}) \\
+\addlinespace[3pt]
+Theorem 1.9 (Witt and degree $1$) & \leandecl{derivationEquivHHOne} (\texttt{\#L3113}), \leandecl{HasOrderTwoHasseSchmidt} (\texttt{\#L3116}), \leandecl{wittEmbed} (\texttt{\#L3164}), \leandecl{wittEmbed\_injective\_and\_not\_isNilpotent} (\texttt{\#L3260}), \leandecl{degreeOne\_hasseSchmidt\_dichotomy\_odd} (\texttt{\#L3277}), \leandecl{frobeniusCartierSq} (\texttt{\#L3322}), \leandecl{degreeOne\_hasseSchmidt\_dichotomy\_charTwo} (\texttt{\#L3325}), \leandecl{charTwo\_height\_contrast} (\texttt{\#L3383}) \\
+\addlinespace[3pt]
+Prop. 3.1 and Theorem 1.10 ($\mathrm{HH}_*$) & \leandecl{barHHToAltForm} (\texttt{\#L3652}), \leandecl{hhToAltAlg} (\texttt{\#L3686}), \leandecl{thetaClass} (\texttt{\#L3775}), \leandecl{thetaClass\_linearIndependent} (\texttt{\#L3778}), \leandecl{frobeniusCartierMatrix} (\texttt{\#L3955}), \leandecl{frobeniusCartierMatrix\_apply} (\texttt{\#L3959}), \leandecl{thetaClass\_top\_le\_span} (\texttt{\#L6487}), \leandecl{hochschildHomology\_general\_charP} (\texttt{\#L6654}), \leandecl{barHHToAltForm\_bijective} (\texttt{\#L6672}) \\
+\addlinespace[3pt]
+Theorems 1.3 and 1.4 (HKR) & \leandecl{hhEquivAltForm} (\texttt{\#L6705}), \leandecl{hhEquivAltMultideriv} (\texttt{\#L6710}), \leandecl{hochschildCohomology\_hkr\_algebra} (\texttt{\#L6735}) \\
+\addlinespace[3pt]
+Theorems 1.11 and 1.12 (char. $p$) & \leandecl{hochschildCohomology\_general\_oddCharP} (\texttt{\#L7523}), \leandecl{hochschildCohomology\_general\_charTwo} (\texttt{\#L7530}) \\
+\addlinespace[3pt]
+Theorem 1.5 (function fields) & \leandecl{hochschildCohomology\_genRatFunc} (\texttt{\#L7590}), \leandecl{hochschildCohomology\_genRatFunc\_degree} (\texttt{\#L7596}), \leandecl{hochschildCohomology\_infRatFunc} (\texttt{\#L7603}), \leandecl{separable\_kaehlerZero\_hh\_vanishing} (\texttt{\#L7610}), \leandecl{perfect\_target\_hh\_vanishing} (\texttt{\#L7615}) \\
+\addlinespace[3pt]
+Theorem 1.6 (finite-degree gen.) & \leandecl{exteriorDerToHH} (\texttt{\#L7624}), \leandecl{exteriorDerToHH\_injective\_and\_generation} (\texttt{\#L7634}), \leandecl{infRatFunc\_not\_finitely\_deg\_generated} (\texttt{\#L7673}) \\
+\addlinespace[3pt]
+Theorems 1.7 and 1.8 (nilpotence) & \leandecl{separable\_charP\_pow\_prime\_zero} (\texttt{\#L7680}), \leandecl{separable\_charP\_nilpotence} (\texttt{\#L7704}), \leandecl{separable\_charTwo\_sq\_zero} (\texttt{\#L7708}), \leandecl{nonNilpotent\_iff\_general} (\texttt{\#L7712}), \leandecl{augmentationIdeal\_nilpotent\_iff} (\texttt{\#L7728}), \leandecl{augmentationIdeal\_bounded\_nilpotence\_iff} (\texttt{\#L7741}), \leandecl{infRatFuncSymplectic} (\texttt{\#L7757}), \leandecl{infRatFuncSymplectic\_properties} (\texttt{\#L7785}), \leandecl{infRatFunc\_nonNilpotent\_iff} (\texttt{\#L7798}) \\
+\end{longtable}
+}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Cartier1958}
+P.~Cartier, \emph{Questions de rationalit\'{e} des diviseurs en g\'{e}om\'{e}trie alg\'{e}brique}, Bull. Soc. Math. France \textbf{86} (1958), 177--251, \url{https://doi.org/10.24033/bsmf.1503}.
+
+\bibitem{EilenbergZilber1953}
+S.~Eilenberg and J.~A.~Zilber, \emph{On products of complexes}, Amer. J. Math. \textbf{75} (1953), no.~1, 200--204, \url{https://doi.org/10.2307/2372629}.
+
+\bibitem{Gerstenhaber1963}
+M.~Gerstenhaber, \emph{The cohomology structure of an associative ring}, Ann. of Math. (2) \textbf{78} (1963), no.~2, 267--288, \url{https://doi.org/10.2307/1970343}.
+
+\bibitem{Grothendieck1964}
+A.~Grothendieck, \emph{\'{E}l\'{e}ments de g\'{e}om\'{e}trie alg\'{e}brique. IV. \'{E}tude locale des sch\'{e}mas et des morphismes de sch\'{e}mas. I}, Inst. Hautes \'{E}tudes Sci. Publ. Math. \textbf{20} (1964), 5--259, \url{https://doi.org/10.1007/BF02684747}.
+
+\bibitem{HKR1962}
+G.~Hochschild, B.~Kostant, and A.~Rosenberg, \emph{Differential forms on regular affine algebras}, Trans. Amer. Math. Soc. \textbf{102} (1962), no.~3, 383--408, \url{https://doi.org/10.1090/S0002-9947-1962-0142598-8}.
+
+\bibitem{Loday1998}
+J.-L.~Loday, \emph{Cyclic Homology}, 2nd ed., Grundlehren der mathematischen Wissenschaften, vol.~301, Springer-Verlag, Berlin, 1998, \url{https://doi.org/10.1007/978-3-662-11389-9}.
+
+\bibitem{MacLane1939}
+S.~Mac~Lane, \emph{Modular fields. I. Separating transcendence bases}, Duke Math. J. \textbf{5} (1939), no.~2, 372--393, \url{https://doi.org/10.1215/S0012-7094-39-00532-6}.
+
+\bibitem{MacLane1963}
+S.~Mac~Lane, \emph{Homology}, Die Grundlehren der mathematischen Wissenschaften, vol.~114, Springer-Verlag, Berlin, 1963, \url{https://doi.org/10.1007/978-3-642-62029-4}.
+
+\bibitem{MajadasRodicio2010}
+J.~Majadas and A.~G.~Rodicio, \emph{Smoothness, Regularity and Complete Intersection}, London Mathematical Society Lecture Note Series, vol.~373, Cambridge University Press, Cambridge, 2010, \url{https://doi.org/10.1017/CBO9781139107181}.
+
+\bibitem{Matsumura1989}
+H.~Matsumura, \emph{Commutative Ring Theory}, translated by M.~Reid, Cambridge Studies in Advanced Mathematics, vol.~8, Cambridge University Press, Cambridge, 1989, \url{https://doi.org/10.1017/CBO9781139171762}.
+
+\bibitem{Muro2025}
+Fernando Muro, \emph{What is the Hochschild cohomology algebra of a function field of infinite transcendence degree?}, MathOverflow Question 490678, April 7, 2025, \url{https://mathoverflow.net/questions/490678}.
+
+\bibitem{Naslund2020}
+E.~Naslund, \emph{The partition rank of a tensor and $k$-right corners in $\mathbb{F}_q^n$}, J. Combin. Theory Ser. A \textbf{174} (2020), 105190, \url{https://doi.org/10.1016/j.jcta.2019.105190}.
+
+\bibitem{Quillen1970}
+D.~Quillen, \emph{On the (co-)homology of commutative rings}, Applications of Categorical Algebra (New York, 1968), Proc. Sympos. Pure Math., vol.~17, Amer. Math. Soc., Providence, RI, 1970, pp.~65--87, \url{https://doi.org/10.1090/pspum/017/0257068}.
+
+\bibitem{Tate1957}
+J.~Tate, \emph{Homology of Noetherian rings and local rings}, Illinois J. Math. \textbf{1} (1957), no.~1, 14--27, \url{https://doi.org/10.1215/ijm/1255378502}.
+
+\bibitem{Weibel1994}
+C.~A.~Weibel, \emph{An Introduction to Homological Algebra}, Cambridge Studies in Advanced Mathematics, vol.~38, Cambridge University Press, Cambridge, 1994, \url{https://doi.org/10.1017/CBO9781139644136}.
+
+\end{thebibliography}
+
+\end{document}
