@@ -2652,8 +2652,21 @@ def IsPIndep (s : Set K) : Prop :=
 structure PBasis (I : Type u) where
   (val : I → K) (basis : Basis {α : I →₀ ℕ // IsPExp p α} (pthPowerSubfield K p) K)
   basis_apply : ∀ α, basis α = pMonom val α.1
-noncomputable def pSpanSubmodule (s : Set K) : Submodule (pthPowerSubfield K p) K :=
- .span _ (.range fun α : {α : s →₀ ℕ // IsPExp p α} => pMonom (·.1) α.1)
+noncomputable def pSpanSubmodule (s : Set K) :
+  let sr := (pthPowerSubfield K p).toField.toSemifield.toDivisionSemiring.toSemiring
+  let ac := (@Field.toSemifield K _).toDivisionSemiring.toSemiring.toAddCommMonoid
+  let md := @Subfield.instModuleSubtypeMem K Field.toDivisionRing K ac
+    (@Semiring.toModule K Field.toDivisionRing.toDivisionSemiring.toSemiring) (pthPowerSubfield K p)
+  @Submodule (pthPowerSubfield K p) K sr ac md :=
+ @Submodule.span (pthPowerSubfield K p) K
+  (pthPowerSubfield K p).toField.toSemifield.toDivisionSemiring.toSemiring
+  (@Field.toSemifield K _).toDivisionSemiring.toSemiring.toAddCommMonoid
+  (@Subfield.instModuleSubtypeMem K Field.toDivisionRing K
+    (@Field.toSemifield K _).toDivisionSemiring.toSemiring.toAddCommMonoid
+    (@Semiring.toModule K Field.toDivisionRing.toDivisionSemiring.toSemiring) (pthPowerSubfield K p))
+  (@Set.range K {α : @Finsupp (@Set.Elem K s) ℕ Nat.instMulZeroClass.toZero // IsPExp p α}
+    fun α => @pMonom K (@Set.Elem K s)
+      (@Field.toSemifield K _).toCommGroupWithZero.toCommMonoidWithZero (·.1) α.1)
 end
 private lemma j2 {R K M I} [CommSemiring R] [CommRing K] [Algebra R K]
     [AddCommGroup M] [Module K M] [Module R M] [IsScalarTower R K M] (d : Derivation R K M)
