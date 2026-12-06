@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.Kaehler.JacobiZariski
 public import Mathlib.RingTheory.Polynomial.Eisenstein.IsIntegral
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 namespace Mathoverflow490678
 open CategoryTheory Limits MonoidalCategory
 open scoped DirectSum TensorProduct
@@ -526,7 +527,7 @@ variable (F J I₁) (c : I₁ → J →₀ F)
 instance instAddCommGroupCliffordTerm (n : ℕ) : AddCommGroup (CliffordExtPolyTerm F J I₁ c n) :=
  Equiv.addCommGroup ⟨(·.1), .mk, fun ⟨_⟩ => rfl, fun _ => rfl⟩
 instance instModuleCliffordTerm (n : ℕ) : Module F (CliffordExtPolyTerm F J I₁ c n) := Equiv.module
- F (⟨CliffordExtPolyTerm.coeff, .mk, fun ⟨_⟩ => rfl, fun _ => rfl⟩ : _ ≃ ExtPolyTerm F J I₁ n)
+ F (⟨(·.1), .mk, fun _ => rfl, fun _ => rfl⟩ : CliffordExtPolyTerm F J I₁ c n ≃ ExtPolyTerm F J I₁ n)
 variable {F J I₁} in
 lemma cpx : GAl (CliffordExtPolyTerm F J I₁ c) (fun a => ⟨fun _ => a⟩) (cliffordPolyMul c) ∧ ∀ x y :
  GradedMonoid (CliffordExtPolyTerm F J I₁ c), wB _ (cliffordPolyMul c x.2 y.2) = wB _

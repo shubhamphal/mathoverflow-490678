@@ -1518,9 +1518,9 @@ private lemma sb [vB K] {u : K →₀ ℕ} (f : (K →₀ ℕ) × (K →₀ ℕ)
   le_self_add)) (fun _ m => by simp [add_tsub_cancel_of_le (ms.mp m)]) (fun _ => e) (by simp)
   fun _ m => by rw [e m]
 private lemma eC {n} {u v : K →₀ ℕ} (h : v ≤ u) (f : qP F J K n) (A) :
- coeff v (eU u f A) = pE f A v := by classical simp [eU, vC, coeff_monomial, ms, h]
-private lemma eK {u : K →₀ ℕ} {a b c d : vM K F} (p : ∀ v ≤ u, coeff v a = coeff v c)
- (q : ∀ v ≤ u, coeff v b = coeff v d) : coeff u (a * b) = coeff u (c * d) := by
+ (eU u f A).coeff v = pE f A v := by classical simp [eU, vC, coeff_monomial, ms, h]
+private lemma eK {u : K →₀ ℕ} {a b c d : vM K F} (p : ∀ v ≤ u, a.coeff v = c.coeff v)
+ (q : ∀ v ≤ u, b.coeff v = d.coeff v) : (a * b).coeff u = (c * d).coeff u := by
  classical simp only [vK, sb]; exact vN rfl fun _ m => by rw [p _ (ms.mp m), q _ tsub_le_self]
 private lemma e0 [vB J] (u : K →₀ ℕ) (c : F) (A : Finset J) :
  eU u (n := 0) (fun _ => c) A = if A = ∅ then C c else 0 := by
@@ -1528,9 +1528,9 @@ private lemma e0 [vB J] (u : K →₀ ℕ) (c : F) (A : Finset J) :
  rw [pE, dif_neg fun h => n <| Finsupp.ext fun x => by_contra fun z => z <| sum_eq_zero_iff.mp
   (by omega : dg w = 0) x (Finsupp.mem_support_iff.mpr z), map_zero]
 private lemma cr {n} (r : F) (f : qP F J K n) (S u) :
- r * coeff u (eU u f S) = pE (r • f) S u := by rw [eC le_rfl]; dsimp [pE]; split_ifs <;> simp
+ r * (eU u f S).coeff u = pE (r • f) S u := by rw [eC le_rfl]; dsimp [pE]; split_ifs <;> simp
 private lemma pe [vP J] {a b} {u v : K →₀ ℕ} (h : v ≤ u) (f : qP F J K a)
- (g : qP F J K b) (S) : pE (extPolyMul f g) S v = coeff v (eM (eU u f) (eU u g) S) := by
+ (g : qP F J K b) (S) : pE (extPolyMul f g) S v = (eM (eU u f) (eU u g) S).coeff v := by
  classical simp only [eM, pE, extPolyMul, vC, coeff_smul, vK, sb]; split_ifs with g
  · simp_rw [sum_coe_sort_eq_attach, smul_sum]; rw [← sum_attach S.powerset]
    refine vN rfl fun A _ => (vN rfl fun w _ => ?_).trans (sum_attach ..)
@@ -1551,8 +1551,8 @@ lemma epx [LinearOrder J] : GAl (ExtPolyTerm F J K) (fun c _ => c) extPolyMul :=
    rw [pe (u := u) le_rfl, eM, vL S (by simp [e0, sdiff_eq_empty_iff_subset]; grind)
     (by simp)]; simpa [e0, finsetInvCount, mul_comm _ (C r)] using cr r x.2 S u,
   fun _ _ _ => k (add_assoc ..) fun S u => ?_⟩
- have c {P Q R T : _ → vM K F} (p : ∀ A, ∀ v ≤ u, coeff v (P A) = coeff v (Q A))
-  (q : ∀ A, ∀ v ≤ u, coeff v (R A) = coeff v (T A)) : coeff u (eM P R S) = coeff u (eM Q T S) :=
+ have c {P Q R T : _ → vM K F} (p : ∀ A, ∀ v ≤ u, (P A).coeff v = (Q A).coeff v)
+  (q : ∀ A, ∀ v ≤ u, (R A).coeff v = (T A).coeff v) : (eM P R S).coeff u = (eM Q T S).coeff u :=
   by simp only [eM, vC, coeff_smul]; congr! 2; exact eK (p _) (q _)
  rw [pe (u := u) le_rfl, pe (u := u) le_rfl, c (fun _ _ l => (eC l ..).trans (pe l ..))
   fun _ _ _ => rfl, c (fun _ _ _ => rfl) fun _ _ l => (eC l ..).trans (pe l ..)]
@@ -2239,7 +2239,7 @@ private noncomputable def wU (c : I₁ -> J →₀ F) (R : Finset I₁) (B : Fin
 section
 variable [DecidableEq J] [DecidableEq I₁]
 private lemma cw (c : I₁ -> J →₀ F) (B : Finset J) {t : I₁ →₀ ℕ} {R} (u : t.support ⊆ R) :
- cliffordWeight c B t = coeff t (wU c R B) := by
+ cliffordWeight c B t = (wU c R B).coeff t := by
  simp only [wU, ← prod_coe_sort B, prod_univ_sum (fun _ : B => R), vC, ← monomial_sum_prod,
   coeff_monomial, ← sum_filter, cliffordWeight]; congr 1; ext f
  simp only [qZ, mem_piFinset, Finsupp.ext_iff, Finsupp.finsetSum_apply, single_apply, sum_boole,
@@ -2311,7 +2311,7 @@ private lemma mU {R} {U S : Finset J} (h : S ⊆ U) (X Y : Finset J -> vM I₁ F
   rw [symmDiff_symmDiff_cancel_right, show A ∆ S \ S = A \ S by ext; simp, mul_left_comm]
 private lemma ce {a d} {u v : I₁ →₀ ℕ} (l : v ≤ u) {S U} (O : S ∪ cliffordActive c v ⊆ U)
  (f : qT F J I₁ c a) (g : qT F J I₁ c d) :
- pE (cliffordPolyMul c f g).1 S v = coeff v (kU c u.support U (eU u f.1) (eU u g.1) S) := by
+ pE (cliffordPolyMul c f g).1 S v = (kU c u.support U (eU u f.1) (eU u g.1) S).coeff v := by
  classical
  have s {p q} : v - p - q ≤ v := tsub_le_self.trans tsub_le_self; let V := S ∪ cliffordActive c v
  have r {p q} A := (cw c A (support_mono (s.trans l : v - p - q ≤ u))).symm
@@ -2342,7 +2342,7 @@ variable (F J I₁) (c : I₁ → J →₀ F)
 instance instAddCommGroupCliffordTerm (n : ℕ) : AddCommGroup (CliffordExtPolyTerm F J I₁ c n) :=
  Equiv.addCommGroup ⟨(·.1), .mk, fun ⟨_⟩ => rfl, fun _ => rfl⟩
 instance instModuleCliffordTerm (n : ℕ) : Module F (CliffordExtPolyTerm F J I₁ c n) := Equiv.module
- F (⟨CliffordExtPolyTerm.coeff, .mk, fun ⟨_⟩ => rfl, fun _ => rfl⟩ : _ ≃ ExtPolyTerm F J I₁ n)
+ F (⟨(·.1), .mk, fun _ => rfl, fun _ => rfl⟩ : CliffordExtPolyTerm F J I₁ c n ≃ ExtPolyTerm F J I₁ n)
 variable {F J I₁} in
 lemma cpx : GAl (CliffordExtPolyTerm F J I₁ c) (fun a => ⟨fun _ => a⟩) (cliffordPolyMul c) ∧ ∀ x y :
  GradedMonoid (CliffordExtPolyTerm F J I₁ c), wB _ (cliffordPolyMul c x.2 y.2) = wB _
@@ -2370,7 +2370,7 @@ lemma cpx : GAl (CliffordExtPolyTerm F J I₁ c) (fun a => ⟨fun _ => a⟩) (cl
   fun r x => (C x ⟨0, _⟩).trans (L r x), fun x y z => k (add_assoc ..) fun S u => ?_⟩, C⟩
  let U := S ∪ cliffordActive c u; let R := u.support
  have H {p q r} (f : T p) (g : T q) (h : T r) : pE (M (M f g) h).1 S u =
-  coeff u (kU c R U (kU c R U (eU u f.1) (eU u g.1)) (eU u h.1) S) := (ce le_rfl subset_rfl
+  (kU c R U (kU c R U (eU u f.1) (eU u g.1)) (eU u h.1) S).coeff u := (ce le_rfl subset_rfl
   ..).trans <| by
    simp only [kU, vC]; exact vN rfl fun _ m => eK (fun _ l =>
     (eC l ..).trans (ce l (union_subset (qB.mp m) ((al l).trans qO)) ..)) fun _ _ => rfl
@@ -2549,7 +2549,7 @@ theorem isMacLaneSeparable_genRatFunc (k I : Type u) [Field k] :
       rw [map_mul, map_pow, show g (P j) = g d.1 * y j by simpa [smul_def] using hP j]
       change algebraMap k _ _ * _ = _; ring, ← mul_sum, s, mul_zero]
   have z : P i = 0 := MvPolynomial.ext _ _ fun m => h (fun j => (P j).coeff m)
-    (by simp only [← cp, mul_comm _ (a _), ← coeff_C_mul, ← coeff_sum, h0, coeff_zero]) i
+    (by simp only [← cp, mul_comm _ (a _), ← coeff_C_mul, ← coeff_sum, h0]; rfl) i
   simpa [z, smul_def, (map_ne_zero_iff g inj).mpr (nonZeroDivisors.ne_zero d.2)] using hP i
 /-- `InfRatFunc` separability. -/
 theorem isMacLaneSeparable_infRatFunc (k : Type u) [Field k] :
@@ -4007,7 +4007,7 @@ private abbrev d9:=@linearCombination_single
 private abbrev gZ:=@smul_single_one
 private abbrev dK:=@congrArg₂
 private abbrev f9:=@mapRange.linearMap_apply
-private abbrev gC:=@mapDomain_apply
+private abbrev gC:=@mapDomain_apply_of_injective
 private abbrev iz:=@Module.finrank_eq_card_basis
 private noncomputable abbrev fB:=@linearCombination
 private noncomputable abbrev gY:=@mapRange.linearMap
@@ -4276,7 +4276,7 @@ private noncomputable def FreeRes.baseChange {R₀ M₀ R N γ : Type u} [CommRi
  ⟨P.idx,fun n=>ad (P.d n),e,
   fun n=>by rw[<-d3,P.d_comp_d];exact cV fun _=>by simp[ad],
   cV fun _=>by rw[fq,ad,d9,el];exact(E _).trans (by simp[fp P]),
-  fun n=>let⟨t,h⟩:=eN.surjective n;h▸induction_on t ⟨0,by simp⟩
+  fun n=>let⟨t,h⟩:=eN.surjective n;h▸TensorProduct.inductionOn t
    (fun r m=>let⟨x,h⟩:=P.ε_surj m;⟨r•eu S R x,by rw[cS,E,h,<-cS];simp[smul_tmul']⟩)
    fun _ _ ⟨x,a⟩ ⟨y,b⟩=>⟨x+y,by simp[a,b]⟩,
   fun x G=>D x _ fun c=>P.exact_zero _<|(bM (show P.ε∘ₗ_=(TensorProduct.lid R₀ M₀).toLinearMap∘ₗ
@@ -4601,7 +4601,7 @@ private noncomputable def g0 :@LinearMap _ _ _ _ (.id _) (cO K L) L _ _ (h4 k K 
  L).toModule:=
  let _:=dJ k L;let _:=h4 k K L
  ⟨⟨lmul' K,c7 _⟩,fun r s=>show lmul' K (d6 r*s)=lmul' k r*lmul' K s from(dZ ..).trans<|z4 (·*_)<|
-  induction_on r (by simp)
+  TensorProduct.inductionOn r
    (fun _ _=>by simp[d6]) fun _ _ a b=>by simp[c7,a,b]⟩
 section
 variable (L)
@@ -4614,13 +4614,13 @@ private noncomputable def gj :∀(b:Basis (Option ιK) k K),b none=1-> @FreeRes 
   let H:=d.repr.restrictScalars k;let e:=(TensorProduct.congr H H).trans (finsuppTensorFinsupp k k K
    K _ _)
   let p:(_×_→₀E)→ₗ[E]R:=fB E fun i=>d i.1⊗ₜd i.2
-  have G w:e (p w)=w:=induction_linear w (by simp) (fun _ _ a c=>by simp[a,c]) fun i r=>induction_on
-   r (by simp) (fun a c=>by
+  have G w:e (p w)=w:=induction_linear w (by simp) (fun _ _ a c=>by simp[a,c]) fun i r=>
+   TensorProduct.inductionOn r (fun a c=>by
     rw[<-gZ i (a⊗ₜ[k]c),cS,d9,el];change e (er (a⊗ₜc)*_)=_
     simp[er,<-gU,e,H,smul_single,finsuppTensorFinsupp_single]) fun _ _ u v=>by
      simp[single_add,u,v]
   let T:=TensorProduct E R K;let j:=dq K L
-  have C r:(j (lmul' k r)⊗ₜ[K]1:S)=d6 (er r):=induction_on r (by simp) (fun x y=>by
+  have C r:(j (lmul' k r)⊗ₜ[K]1:S)=d6 (er r):=TensorProduct.inductionOn r (fun x y=>by
    simp[j,d6,er,fv (j x)])
     fun _ _ u v=>by simp[add_tmul,u,v]
   let f:T→ₐ[R]S:=lift (Algebra.ofId R S) ⟨includeLeftRingHom.comp j,C⟩ fun _ _=> .all ..
@@ -4636,12 +4636,12 @@ private noncomputable def gj :∀(b:Basis (Option ιK) k K),b none=1-> @FreeRes 
  have D r c:f.toLinearMap (r⊗ₜc)=d6 r*(j c⊗ₜ1):=show f _=_ from lift_tmul ..
  (e4 b o).baseChange (.ofRepr (.symm<| .ofBijective p ⟨LeftInverse.injective G,fun _=>⟨_,
   e.injective (G _)⟩⟩)) (.ofBijective f.toLinearMap<|bijective_iff_has_inverse.mpr ⟨q,fun t=>
-  induction_on t (by simp) (fun z c=>by
-    rw[D,dZ,B,show q (d6 z)=z⊗ₜ1 from induction_on z (by simp)
+  TensorProduct.inductionOn t (fun z c=>by
+    rw[D,dZ,B,show q (d6 z)=z⊗ₜ1 from TensorProduct.inductionOn z
       (fun _ _=>by simp[B,d6]) fun _ _ u v=>by simp[add_tmul,u,v],
      show(j c⊗ₜ[k]1:R)⊗ₜ[E](1:K)=er (c⊗ₜ1)⊗ₜ1 by simp[j,er],A,e9];simp)
     fun _ _ u v=>by rw[c7,c7,u,v],
-   fun s=>induction_on s (by simp)
+   fun s=>TensorProduct.inductionOn s
     (fun _ _=>by simp[B,D,d6,<-one_def]) fun _ _ u v=>by rw[c7,c7,u,v]⟩)
 private lemma iT :∀(b:Basis (Option ιK) k K) (o:b none=1),
  let _:=dJ k L;let _:=h4 k K L;let P:=gj L b o
@@ -4653,7 +4653,7 @@ private lemma iT :∀(b:Basis (Option ιK) k K) (o:b none=1),
  let q:=normDiff b;let p {r}:NormChain b r→ₗ[K]_:=eu K L;have D m:P.bdry L m=ad (q m):=by
   let O:=((dq K L).comp (lmul' k (S:=K)).toRingHom).toAlgebra
   have:=@gS _ _ _ _ _ _ T (dJ k L) O<|RingHom.ext fun r=>
-   induction_on r (cj _) (fun _ _=>dZ (dq K L) ..) fun _ _ u v=>by simp[u,v]
+   TensorProduct.inductionOn r (fun _ _=>dZ (dq K L) ..) fun _ _ u v=>by simp[u,v]
   have:=@gS _ K L _ _ _ (dJ k K) _ O rfl
   let _:=dJ k K;exact(gi _).trans<|(gi (F:=K) _).symm.trans<|z4 ad (jd b o m)
  have g {A} n (c:Basis A K (NormHH b n)) (z:A->_) (B:∀t,z t∈normCycles b n) (M:∀t,c t=mkQ _ ⟨z t,B
@@ -4724,7 +4724,7 @@ private lemma cy [FiniteDimensional K L] [Algebra.IsSeparable K L]
  let _:=dJ k L;let _:=h4 k K L;let Q:=e4 bL hbL;let P:=gj L bK hbK
  have⟨_,G⟩:=(iT L bK hbK).1 n;have a:=gk Q P ⟨⟨(d ·*s),fun _ _=>by
   simp[d,add_tmul,add_mul]⟩,fun r y=>
-  induction_on r (by simp[d]) (fun u v=>by
+  TensorProduct.inductionOn r (fun u v=>by
    change d (u*v*y)*s=d u*c v*(d y*s);rw[gT (d u),fO (c v),D v,<-gT,<-gT];dsimp only[d];rw[e9,
     eX,e9,eX,mul_right_comm u v y])
    fun _ _ a b=>by simp only[d,add_smul,add_tmul,add_mul,c7];exact dK (·+·) a b⟩
@@ -4759,7 +4759,7 @@ private lemma cD [algR : Algebra k (RatFunc K)]
  let m (q:K[X]):=q.map (dq K L);have M q:d q=f (m q):=by
   rw[aeval_map_algebraMap,<-RatFunc.algebraMap_X,<-includeRight_apply (R:=K),aeval_algHom_apply,
    aeval_algebraMap_apply,aeval_X_left_apply];rfl
- have N s:∃q≠0,∃p,d q*s=f p:=induction_on s ⟨1,one_ne_zero,0,by simp⟩ (fun a y=>
+ have N s:∃q≠0,∃p,d q*s=f p:=TensorProduct.inductionOn s (fun a y=>
    let⟨⟨r,q,h⟩,e⟩:=IsLocalization.mk'_surjective (nonZeroDivisors K[X]) y
    ⟨q,nonZeroDivisors.ne_zero h,C a*m r,by
     rw[dZ,<-M,aeval_C,T];dsimp only[d];rw[e9,e9,eW,eW,eX,<-e];exact z4 (a⊗ₜ[K] ·)
@@ -4890,7 +4890,7 @@ private lemma kx :∀{p}[Fact p.Prime][CharP K p](o:L) (b:Basis (Fin p) K L),
  have F:r w=1⊗ₜo-o⊗ₜ1:=by simp[r,w];rfl
  have D:d6 (K:=K) x= -r w:=by simp[d6,x,F]
  have:CharP S p:=jB;have:=j.out.pos
- have B:Surjective r:=fun s=>induction_on s ⟨0,cj _⟩ (fun u z=>⟨∑i,C (u*dq K L (b.repr z
+ have B:Surjective r:=fun s=>TensorProduct.inductionOn s (fun u z=>⟨∑i,C (u*dq K L (b.repr z
   i))*X^i.1,by
    have c y i:r (C y*X^i)=y⊗ₜ(o^i):=by
     rw[dZ,map_pow,aeval_C,aeval_X,tmul_pow];exact(e9 ..).trans (by simp)
@@ -4940,7 +4940,7 @@ private lemma cT {p : ℕ} [hp : Fact p.Prime] [CharP k p] [CharP K p] [CharP L 
   rw[<-pow_succ',Nat.sub_add_cancel I,sub_pow_char,tmul_pow,tmul_pow,one_pow,ha];simp[t,er,dU]
  have⟨M,O,Q,d⟩:=kP bK hbK a;have⟨Y,G⟩:=kx (k:=k) θ bθ hbθ a ha
  have J:dq R L x=0:=show lmul' k x=0 by simp[x]
- let h:=fJ bK a;let B r:(v r→₀R)→ₗ[R]v (r+1)→₀R:=ad (h r);let y:=x^(p-1)
+ let h:=fJ bK a;let B r:(v r→₀R)→ₗ[R]v (r+1)→₀R:=ad (R:=k) (F:=R) (h r);let y:=x^(p-1)
  have E r:=gi (F:=cO k K) (E:=R) (h r)
  have V' r z:ad (B r) (eu K L z)=eu K L (ad (h r) z):=(bM ((gi (h r)).trans (gi (F:=K)
   (h r)).symm) _).trans (bM (ft _) z)
@@ -5313,7 +5313,7 @@ private lemma jH {I : Type*} {u : I -> L ⊗[k] Ω[k⁄ZMod p]} (d : LinearIndep
    algebraMap_apply k L E]) _).trans (m i)⟩, linearIndependent_iff'.mpr fun s c o i l => ?_⟩
  obtain ⟨v, e⟩ := ((lapply i).comp d.repr).exists_extend
  let z := liftBaseChange E (r.comp ((v.restrictScalars k).comp (TensorProduct.mk k L _ 1)))
- have q t : z (g t) = algebraMap L E (v t) := TensorProduct.induction_on t (by simp) (fun x w => by
+ have q t : z (g t) = algebraMap L E (v t) := TensorProduct.inductionOn t (fun x w => by
   rw [rTensor_tmul, show x ⊗ₜ[k] w = x • (1 : L) ⊗ₜ[k] w by simp [TensorProduct.smul_tmul']]
   simp [z, r, liftBaseChange_tmul]) fun _ _ a b => by simp [a, b]
  have f j : v (u j) = if j = i then 1 else 0 := by simpa [← Finsupp.single_apply] using
@@ -6248,7 +6248,7 @@ private lemma l2 {k F ι : Type u} [Field k] [Field F] [Algebra k F] [CharZero k
   exact hne ((eD.apply_symm_apply ψ).symm.trans (by
    rw [show eD.symm ψ = 0 from (Submodule.eq_bot_iff _).mp (finrank_eq_zero.mp
     (Nat.le_zero.mp (Nat.le_of_add_le_add_left (a := d.choose n)
-     (hk.le.trans (hle.trans (Nat.add_zero _).symm.le))))) _ hc0, map_zero]))
+     (hk.le.trans (hle.trans (Nat.add_zero _).symm.le))))) _ hc0]; exact eD.map_zero))
  obtain ⟨g, hgm, hgs⟩ := lh E.val hE hb n
  rw [show (mk ⟨z, hz⟩ : NormHH b n) = g (ae bE zE hzE) from
   (eq_of_sub_eq_zero ((Quotient.mk_eq_zero (normBoundaries b n)).mpr hdf)).symm.trans
@@ -7283,7 +7283,7 @@ private lemma pD (hb : b none = 1) z (df : A.J →₀ F)
  have M {a} (S : Finset a) (g : a -> ZE b ⧸ IE b) (h : ∀ x y, g x * g y = 0) :
   lP (∑ x ∈ S, g x) = ∏ x ∈ S, lP (g x) := ((p2 S 1 (fun x => C (g x) * Polynomial.X) fun _ _ => by
    let _ : CommRing (Polynomial (ZE b ⧸ IE b)) := Polynomial.commRing
-   rw [mul_mul_mul_comm, <- C_mul, h]; simp).trans (by simp [lP, map_sum, fM])).symm
+   rw [mul_mul_mul_comm, <- C_mul, h, C_0, zero_mul]).trans (by simp [lP, map_sum, fM])).symm
  have Q {x} (hx : W0 x ⊆ U) y := pDQ hb U hx y
  have B t : c1 0 t (u0 b) = g1 b (b (some t)) := aI b hb fun f fn => by
   simp only [g1, nK, pG hb fn, pS, one_mul]
